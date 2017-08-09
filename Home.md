@@ -2,8 +2,9 @@ Article at [CodeProject.com](http://www.codeproject.com/Articles/256466/MySqlBac
 
 Install via NuGet: **PM> Install-Package MySqlBackup.NET**  
 [https://www.nuget.org/packages/MySqlBackup.NET/](https://www.nuget.org/packages/MySqlBackup.NET/)
-## Backup/Export a MySQL Database
-```C#
+
+## Simple Example: Backup/Export a MySQL Database
+```
 string constring = "server=localhost;user=root;pwd=qwerty;database=test;";
 
 // Important Additional Connection Options
@@ -24,8 +25,8 @@ using (MySqlConnection conn = new MySqlConnection(constring))
     }
 }
 ```
-Import/Restore
-```C#
+## Simple Example: Import/Restore a MySQL Database
+```
 string constring = "server=localhost;user=root;pwd=qwerty;database=test;";
 
 // Important Additional Connection Options
