@@ -1,3 +1,9 @@
+This project is moved from [https://mysqlbackupnet.codeplex.com/](https://mysqlbackupnet.codeplex.com/).
+
+# MySqlBackupNet
+
+A tool to backup and restore MySQL database in C#/VB.NET/ASP.NET.
+
 Article at [CodeProject.com](http://www.codeproject.com/Articles/256466/MySqlBackup-NET)
 
 Install via NuGet: **PM> Install-Package MySqlBackup.NET**  
@@ -64,7 +70,7 @@ The most common way to backup a MySQL Database is by using MySqlDump and MySQL W
 
 MySQL Workbench is good for developers, but, when comes to client or end-user, the recommended way is to get every parameter preset and all they need to know is press the big button "Backup" and everything is done. Using MySQL Workbench as a backup tool is not a suitable solution for client or end-user.
 
-On the other hand, MySqlDump.exe cannot be used for Web applications. As most providers forbid that, MySqlBackup will be helpful in building a web-based (ASP.NET) backup tool. 
+On the other hand, MySqlDump.exe cannot be executed directly from the Web Server. As most providers forbid that, MySqlBackup will be helpful in building a web-based (ASP.NET) backup tool. 
 
 ## Features
 
