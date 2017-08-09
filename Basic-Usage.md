@@ -131,7 +131,7 @@ using (MySqlConnection conn = new MySqlConnection(constring))
 | ExportRoutinesWithoutDefiner | bool | true | Gets or Sets a value indicates whether the exported Scripts (Procedure, Functions, Events, Triggers, Events) should include DEFINER. |
 | ExcludeTables (v2.0.5) | List<string> | _Empty_ | Gets or Sets the tables (black list) that will be excluded for export. The rows of the these tables will not be exported too. |
 | GetDocumentHeaders<br /> (MySqlCommand) (v2.0.5) | List<string> | _see demo app_ | Gets the list of document headers. |
-| SetDocumentHeaders<br />(List<string>) (v2.0.5) | List<string> | _see demo app__ | Sets the document headers. |
+| SetDocumentHeaders<br /> (List<string>) (v2.0.5) | List<string> | _see demo app__ | Sets the document headers. |
 | GetDocumentFooters() (v2.0.5) | List<string> | _see demo app_ | Gets the document footers. |
 | SetDocumentFooters<br />(List<string>) (v2.0.5) | List<string> | _see demo app_ | Sets the document footers. |
 | RowsExportMode (v2.0.7) | Enum | Insert | Gets or Sets a enum value indicates how the rows of each table should be exported.<br /> *INSERT* = Terminate the process if duplicate key existed;<br /> *INSERT IGNORE* = If the primary key existed, skip it;<br /> *REPLACE* = If the primary key existed, delete the row and insert new data;<br /> *OnDuplicateKeyUpdate* = If the primary key existed, update the row; *UPDATE* = If the primary key is not existed, skip it. |
