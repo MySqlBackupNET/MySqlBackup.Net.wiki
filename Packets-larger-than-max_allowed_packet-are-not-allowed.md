@@ -22,7 +22,7 @@ The default maximum length in single SQL query is **1MB** (1024 x 1024 bytes).
 
 You can solve this problem in 3 ways:
 
-## 1st way: Execute A SQL Query/Statement
+## 1st way: Execute A SQL Query/Statement to Modify The Limit
 
 Set the length limit to **32MB**:
 
