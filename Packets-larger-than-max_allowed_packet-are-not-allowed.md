@@ -22,7 +22,7 @@ The default maximum length in single SQL query is **1MB** (1024 x 1024 bytes).
 
 You can solve this problem in 3 ways:
 
-## 1st way: Execute the Query to modify the value
+## 1st way: Execute A SQL Query/Statement
 
 Set the length limit to **32MB**:
 
@@ -119,5 +119,3 @@ show variables like 'max_allowed_packet';
 ## Who defines the value of `max_allowed_packet`?
 
 The owner or administrator of the MySQL server.
-
-By default, for new/fresh installation of MySQL server, the limit is **1MB** (1024 x 1024 bytes).
