@@ -1,6 +1,6 @@
 This guide assumes that you have already familiar with MySQL Dot Net Connector with the minimum knowledge of performing **SELECT**, **INSERT**, **UPDATE**, **DELETE** by using **MySql.Data.DLL**.
 
-Add this using statement before coding
+Add this `using statement` before coding
 
 ```C#
 using MySql.Data.MySqlClient;
@@ -49,12 +49,12 @@ Above examples will export and import a MySQL database with default options.
 
 ## Customize Export and Import Behavior
 
-There are some options that can modify the export and import behavior. These options are defined in
+There are some options that can be modified the export and import behavior. These options are defined in
 
 * `MySqlBackup.ExportInfo`
 * `MySqlBackup.ImportInfo`
 
-Example of customize export behavior: You want to:
+Example of customized export behavior: You want to:
 * Create new database
 * Only export table's structures
 * Don't export rows of data
@@ -81,7 +81,7 @@ using (MySqlConnection conn = new MySqlConnection(constring))
 }
 ```
 
-Example of customize import behavior: You want to:
+Example of customized import behavior: You want to:
 * Import to new (non-existed) database
 * Set default character of new database to utf8
 
@@ -137,7 +137,7 @@ using (MySqlConnection conn = new MySqlConnection(constring))
 | RowsExportMode (v2.0.7)<br />Data Type: `Enum`<br />Default Value: `Insert` | Gets or Sets a enum value indicates how the rows of each table should be exported.<br /> *INSERT* = Terminate the process if duplicate key existed;<br /> *INSERT IGNORE* = If the primary key existed, skip it;<br /> *REPLACE* = If the primary key existed, delete the row and insert new data;<br /> *OnDuplicateKeyUpdate* = If the primary key existed, update the row; *UPDATE* = If the primary key is not existed, skip it. |
 | WrapWithinTransaction (v2.0.7)<br />Data Type: `bool`<br />Default Value: `false` | Gets or Sets a value indicates whether the rows dump should be wrapped with transaction. Recommended to set this value to TRUE if using RowsExportMode = "INSERT" or "INSERTIGNORE" or "REPLACE", else FALSE. |
 
-*** Full List of ImportInfo Options
+### Full List of ImportInfo Options
 
 | Options | Descriptions |
 | --- | --- |
