@@ -110,7 +110,7 @@ private void btCancel_Click(object sender, EventArgs e)
 
 Now we are going to fill in codes into the methods and events handlers.
 
-First, we start from the *btExport*. When a user click on the *{"[Export]"}* button, the Form executes the following codes:
+First, we start from the `btExport`. When a user click on the `Export` button, the Form executes the following codes:
 
 ```C#
 private void btExport_Click(object sender, EventArgs e)
