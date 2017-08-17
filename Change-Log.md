@@ -142,14 +142,14 @@
 * (Change) ProgressChanged is split and replaced by ImportProgressChanged and ExportProgressChanged.
 * (New) Error informations is collected during import if IgnoreSqlErrors is set to true.
 
-**V1.3.1 (09 Aug 2012) **
+**V1.3.1 (09 Aug 2012)**
 
 * (Fix Bugs) MySQL data type of "Date" and "Time" is not handled. 
 * TextReader and TextWriter is not closed if exception occur. 
 * (New) Implement iDisposal. Automatic close all streams in any condition during Export or Import halted.
 * (New) New option: AddCreateDatabase (Used in Export process), Default value = false
 
-* V1.3
+**V1.3**
 
 * (Fix bug) The symbol "." (dot) might not be used as default decimal point separator when custom System.Globalization.NumberFormatInfo or custom Application's Culture applied. The will cause a SQL syntax error. 
 * (New) Export and Import process are now run asynchronously.
