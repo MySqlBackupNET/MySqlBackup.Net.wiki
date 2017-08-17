@@ -136,3 +136,15 @@ using (MySqlConnection conn = new MySqlConnection(constring))
 | SetDocumentFooters(List<string>) (v2.0.5)<br />Data Type: `List<string>`<br />Default Value: see demo app | Sets the document footers. |
 | RowsExportMode (v2.0.7)<br />Data Type: `Enum`<br />Default Value: `Insert` | Gets or Sets a enum value indicates how the rows of each table should be exported.<br /> *INSERT* = Terminate the process if duplicate key existed;<br /> *INSERT IGNORE* = If the primary key existed, skip it;<br /> *REPLACE* = If the primary key existed, delete the row and insert new data;<br /> *OnDuplicateKeyUpdate* = If the primary key existed, update the row; *UPDATE* = If the primary key is not existed, skip it. |
 | WrapWithinTransaction (v2.0.7)<br />Data Type: `bool`<br />Default Value: `false` | Gets or Sets a value indicates whether the rows dump should be wrapped with transaction. Recommended to set this value to TRUE if using RowsExportMode = "INSERT" or "INSERTIGNORE" or "REPLACE", else FALSE. |
+
+*** Full List of ImportInfo Options
+
+| Options | Descriptions |
+| --- | --- |
+| EnableEncryption<br />Data Type: `bool`<br />Default Value: `false` | Gets or Sets a value indicates whether the Imported Dump File is encrypted. |
+| EncryptionPassword<br />Data Type: `string`<br />Default Value: Empty | Sets the password used to decrypt the exported dump file. |
+| IntervalForProgressReport<br />Data Type: `int`<br />Default Value: 100 | Gets or Sets a value indicates the interval of time (in miliseconds) to raise the event of ExportProgressChanged. |
+| TargetDatabase<br />Data Type: `string`<br />Default Value: Empty | Gets or Sets the name of target database. If the database is not existed, it will be created. |
+| DatabaseDefaultCharSet<br />Data Type: `string`<br />Default Value: Empty | Gets or Sets the default character set of the target database. This will only take effect if creating new TargetDatabase. |
+| IgnoreSqlError<br />Data Type: `bool`<br />Default Value: `false` | Gets or Sets a value indicates whether SQL errors occurs in import process should be ignored. |
+| ErrorLogFile<br />Data Type: `string`<br />Default Value: Empty | Gets or Sets the file path used to log error messages. |
