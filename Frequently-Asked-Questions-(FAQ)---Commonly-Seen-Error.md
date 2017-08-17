@@ -44,8 +44,7 @@ Read More: [http://dev.mysql.com/doc/refman/5.6/en/connector-net-connection-opti
 
 ## 5. Error - Packets larger than `max_allowed_packet` are not allowed.
 
-Read more >> Error - Packets larger than `max_allowed_packet` are not allowed
-
+Read more >> [Error - Packets larger than `max_allowed_packet` are not allowed](https://github.com/adriancs2/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed)
 
 ## 6. Pre-compiled or NuGet package is not signed. Can I get a signed version of DLL of MySqlBackup.NET?
 
