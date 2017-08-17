@@ -1,5 +1,3 @@
-# Example of Using in MemoryStream, Zip and ASP.NET
-
 **Possible Routes**
 1. Export, Save as File, Transmit for Download
 1. Export, Save as File, Zip as another File, Transmit for Download
