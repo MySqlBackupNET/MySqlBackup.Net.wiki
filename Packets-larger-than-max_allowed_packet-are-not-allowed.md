@@ -42,9 +42,9 @@ SET SESSION max_allowed_packet=1024*1024*1024;
 ```
 
 Somethings you need to aware:
-1. The USER that you used to connect to MySQL Server need to have the privilege (Administration Rights) to modify any GLOBAL variables.
+1. The **USER** that you used to connect to MySQL Server need to have the privilege (Administration Rights) to modify any GLOBAL variables.
 1. `SET GLOBAL` will take effect on **New** connection, not on **Current** connection.
-1. 1SET SESSION1 will take effect on **Current** connection.
+1. `SET SESSION` will take effect on **Current** connection.
 1. The changes will reset once the MySQL Server is restarted.
 
 Sample C# codes for modifying `max_allowed_packet` by using `SET GLOBAL`:
@@ -85,7 +85,7 @@ max_allowed_packet=32M
 Read more at MySQL Official Documentation: 
 [http://dev.mysql.com/doc/refman/5.7/en/packet-too-large.html](http://dev.mysql.com/doc/refman/5.7/en/packet-too-large.html)
 
-## 3rd way, set `MaxSqlLength`
+## 3rd way, set `MaxSqlLength` in `MySqlBackup.ExportInfo`
 
 If you are not allowed or don't have the privilege to modify `max_allowed_packet` in MySQL, then, you have the limit the maximum length of single combined SQL dumped queries that `MySqlBackup.NET` will be generated:
 
