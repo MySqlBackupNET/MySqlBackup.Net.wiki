@@ -87,7 +87,7 @@ Read more at MySQL Official Documentation:
 
 ## 3rd way, set `MaxSqlLength` in `MySqlBackup.ExportInfo`
 
-If you are not allowed or don't have the privilege to modify `max_allowed_packet` in MySQL, then, you have the limit the maximum length of single combined SQL dumped queries that `MySqlBackup.NET` will be generated:
+If you are not allowed or don't have the privilege to modify `max_allowed_packet` in MySQL, then, you have to set the limit of the maximum length of single combined SQL dumped queries that `MySqlBackup.NET` will be generated:
 
 Example: Limit the maximum length to 1MB:
 ```C#
