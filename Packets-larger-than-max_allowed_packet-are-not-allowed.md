@@ -8,7 +8,7 @@ Take this SQL query for example:
 ```
 SELECT * FROM member;
 ```
-The length of above query is: 21 bytes.
+The length of above query is: 21 characters.
 
 There are cases that the length of the query becomes very long. For example, inserting LONGBLOB or LONGTEXT, or joining several `INSERT`s. For example:
 ```
