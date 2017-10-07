@@ -18,7 +18,7 @@ INSERT INTO member(code,name,age) values
 ```
 Above query inserts 6 rows into the table, 144 characters, still considered short, but if you combine a large amount `INSERT`s into single query, you will be able to reach the length limit, which is called: `max_allowed_packet`
 
-The default maximum length in single SQL query is **1MB** (1024 x 1024 bytes). 
+The default maximum length in single SQL query is **1MB** (1024 x 1024). 
 
 You can solve this problem in 3 ways:
 
