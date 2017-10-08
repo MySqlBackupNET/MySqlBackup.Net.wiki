@@ -4,7 +4,7 @@ Therefore I am thinking of dropping this function in future release.
 
 The recommended way to do this is encrypt the file externally after the export/import completed. Additionally, you can also compress the data which results in 50%-70% smaller in size.
 
-In this wiki page I demonstrate 2 different method:
+In this wiki page I demonstrate 2 different methods:
 
 Method 1: Encrypt the file external after the export/import completed
 Method 2: The original build-in encryption of MySqlBackup.NET (not recommended)
