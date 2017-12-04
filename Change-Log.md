@@ -1,3 +1,7 @@
+**V2.0.10 - 30 Nov 2017**
+
+* Fix bug: "Generated Column" is not handled. Read more about "Generated Column" at https://dev.mysql.com/doc/refman/5.7/en/create-table-generated-columns.html
+
 **V2.0.9.2 - 8 August 2015**
 
 * Fix Bug: An error will occur where in an unknown condition the value TALBE_ROWS from information_schema.tables will return as DBNULL and resulting value conversion error to System.Int64. (This bug is introduced in 2.0.9)
