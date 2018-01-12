@@ -1,3 +1,8 @@
+**V2.0.11 - 12 Jan 2018**
+
+* Fix Bug 1: Export Procedure & Function - If the MySQL user is different than definer, the create command is blank. MySqlBackup will export it with "DROP" but without "CREATE". Now, if the create command is empty, no "DROP" will be generated.
+* Fix Bug 2: When ImportInfo.IgnoreSqlError = true and an error occur, the current error SQL statement is not cleared and resulting the following whole sql document to be error.
+
 **V2.0.10 - 30 Nov 2017**
 
 * Fix bug: "Generated Column" is not handled. Read more about "Generated Column" at https://dev.mysql.com/doc/refman/5.7/en/create-table-generated-columns.html
