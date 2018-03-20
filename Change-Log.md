@@ -1,17 +1,21 @@
-**V2.0.11 - 12 Jan 2018**
+**V2.0.12 - March 20, 2018**
+
+* Fix Bug: While importing a large dump file, a possible exception of OutOfMemory will occur due to immutable behavior of string in .NET causing too many strings accumulated in memory. This bug is fixed by manually calling garbage collector to clear the unuse strings each time the SQL query is sent to MySQL server.
+
+**V2.0.11 - Jan 12, 2018**
 
 * Fix Bug 1: Export Procedure & Function - If the MySQL user is different than definer, the create command is blank. MySqlBackup will export it with "DROP" but without "CREATE". Now, if the create command is empty, no "DROP" will be generated.
 * Fix Bug 2: When ImportInfo.IgnoreSqlError = true and an error occur, the current error SQL statement is not cleared and resulting the following whole sql document to be error.
 
-**V2.0.10 - 30 Nov 2017**
+**V2.0.10 - Nov 30, 2017**
 
 * Fix bug: "Generated Column" is not handled. Read more about "Generated Column" at https://dev.mysql.com/doc/refman/5.7/en/create-table-generated-columns.html
 
-**V2.0.9.2 - 8 August 2015**
+**V2.0.9.2 - August 8, 2015**
 
 * Fix Bug: An error will occur where in an unknown condition the value TALBE_ROWS from information_schema.tables will return as DBNULL and resulting value conversion error to System.Int64. (This bug is introduced in 2.0.9)
 
-**V2.0.9 - 19 July 2015**
+**V2.0.9 - July 19, 2015**
 
 * Improve Performance - Modify GetTotalRows() in MySqlDatabase.cs
 * Modify: The default value of ExportInfo.GetTotalRowsBeforeExport has changed to "TRUE". This is because coding for this section has changed. The time required to get total rows of all tables is only less than 1 second.
@@ -21,17 +25,17 @@
 * MySqlBackupTestApp 1.6
 * Added new tool: Query Broswer 2 which able to load millions of rows.
 
-**V2.0.8 - 25 Feb 2015**
+**V2.0.8 - Feb 25, 2015**
 
 * Fix bug: Parsing error occur when exporting timestamp value. This problem occured after adding the support for exporting time fraction.
 * Modify: Change export behavior for exporting tables that contain only primary keys when using RowsExportMode = OnDuplicateKeyUpdate
 
-**V2.0.7.1 - 26 Jan 2015**
+**V2.0.7.1 - Jan 26, 2015**
 
 * All functions are same as V2.0.7
 * Minor intellisense update.
 
-**V2.0.7 -25 Jan 2015**
+**V2.0.7 - Jan 25, 2015**
 
 * New ExportInfo option - RowsExportMode. See discussion, See discussion
 * New ExportInfo option - WrapWithinTransaction
@@ -39,42 +43,42 @@
 * Able to reset or remain memory stream position while exporting to memory stream.
 * Added support for exporting Time Fraction (Microseconds).
 
-**V2.0.6 - 17 Nov 2014**
+**V2.0.6 - Nov 17, 2014**
 
 * Fix bug: Percentage Completed in Progress Report of Import is incorrect.
 
-**V2.0.5 - 20 Oct 2014 (see demo app for more information)**
+**V2.0.5 - Oct 20, 2014 (see demo app for more information)**
 
 * Fix a bug, after 1st export or import, the subsequent new export process is unable to carry out.
 * Add Feature - Able to export/import from/to MemoryStream directly.
 * Add Feature - Able to change document's headers and footers for export process.
 * Add Feature - Able to exclude tables for export process.
 
-**V2.0.4 - 12 May 2014**
+**V2.0.4 - May 12, 2014**
 
 * Remove "SET GLOBAL max_allowed_packet. It will take effect on new connection, not on current.
 * Clean up. Remove old and inappropriate IntelliSense.
 * Minor update.
 
-**V2.0.3 - 11 May 2014**
+**V2.0.3 - May 11, 2014**
 
 * Fix bug: In older MySQL server, "SHOW CREATE TABLE" will return byte[] in stead of string.
 * See discussion: https://mysqlbackupnet.codeplex.com/discussions/544783
 
-**11 Apr 2014**
+**Apr 11, 2014**
 
 * MySqlBackup.NET is available at NuGet.
 
-**V2.0.2 (07 Feb 2014)**
+**V2.0.2 (Feb 7, 2014)**
 
 * Fix bug: MySqlBackup.NET will decrypt an empty line when encryption is enable and this causes exception.
 
-**V2.0.1 (26 Dec 2013)**
+**V2.0.1 (Dec 26, 2013)**
 
 * Fix bug: TimeStamp is affected by TimeZone during import.
 * Fix bug: Exported Table Columns is not correct when manually specified in TablesToBeExportedDic or TablesToBeExportedList
 
-**V2.0 (24 Dec 2013)**
+**V2.0 (Dec 24, 2013)**
 
 * Add - Able to Export/Import To/From MemoryStream, without saving as physical file.
 * Modify/Enhance - Encryption process is simplified. Thus, time required to complete a task is decrease. Internal encryption of V2.0 is not compatible with previous/older version.
@@ -82,11 +86,11 @@
 * Drop the internal functionality of Zipping the dump file. This makes MySqlBackup.NET less dependencies. Developers can choose their own solutions for zipping the dump files externally.
 * Drop the single functionality of Exporting BLOB as files.
 
-**V1.5.7 (25 Jan 2013)**
+**V1.5.7 (Jan 25, 2013)**
 
 * Fix Bug: An error will occur when ExportInfo.AsynchronousMode = true and ExportIfo.CalculateTotalRowsFromDatabase = false are set at the same time.
 
-**V1.5.6 (14 Dec 2012)**
+**V1.5.6 (Dec 14, 2012)**
 
 * Fix Bug: If encryption is applied in Export Process, the generated encrypted SQL file is not able to import Stored Procedures, Functions, Triggers, Events and View.
 * > Discussion: MySqlBackup.dll
@@ -98,29 +102,29 @@
 * New option: ExportInfo.ZipOutputFile.
 * MySqlBackup.NET can import a compressed SQL dump file in zip format.
 
-**V1.5.5 (11 Dec 2012)**
+**V1.5.5 (Dec 11, 2012)**
 
 * Fix Bug: max_allowed_packet is modified to 1GB, but does not take effect in import & export process. This bug is fixed by re-initialize the MySqlConnection. Modified max_allowed_packet will only take effect on new connection, not on current connection.
 
-**V1.5.4 (23 Now 2012)**
+**V1.5.4 (Now 23, 2012)**
 
 * Fix bug: When setting AddCreateDatabase = true, the database name in CREATE DATABASE sql statement is converted into Upper Case. (It should not).
 * Fix minor bug: When exporting with custom SELECT sql statements, total rows calculation is not based on new specified conditioned SELECT sql statement. 
 
-**V1.5.3 (20 Nov 2012)**
+**V1.5.3 (Nov 20, 2012)**
 
 * MySqlBackup can be initialized without specifying an initial database in Connection String.
 * Non-super admin MySQL user can be used with MySqlBackup.NET. In previous version, only super admin users are allowed to be used with MySqlBackup.NET, or else, user privilege exception will raise. If a non-super admin MySQL user is used with MySqlBackup.NET, the backup process will proceed but has a high possibility not exporting Stored Procedure, Stored Functions, Events, Triggers and Stored View.
 
-**V1.5.2 (21 Oct 2012)**
+**V1.5.2 (Oct 21, 2012)**
 
 * Fix a bug. Data Type of System.Guid is not handled.
 
-**V1.5.1 (16 Oct 2012)**
+**V1.5.1 (Oct 16, 2012)**
 
 * Fix a bug. If MySqlBackup is constructed (initialized) with an object of MySqlConnection, DatabaseInfo is not initialize and resulting a null reference exception.
 
-**V1.5 (14 Oct 2012)**
+**V1.5 (Oct 14, 2012)**
 
 * New: Able to run in both Asynchronous and Synchronous mode.
 * New: Able to restore to another/new database.
@@ -128,21 +132,21 @@
 * Fix bug: A SQL syntax error will occur when Importing with dump file that is encrypted with Stored Procedure, Function, Event, Trigger or View.
 * Fix bug: A null exception occur when cancelling a process.
 
-**V1.4.5 (29 Aug 2012)**
+**V1.4.5 (Aug 29, 2012)**
 
 * Fix bug: wrong cast type of sbyte in GetSqlValueString(), error will occur when handling MySQL datatype of SIGNED TINYINT
 
-**V1.4.4 (14 Aug 2012)**
+**V1.4.4 (14 Aug 14, 2012)**
 
 * Fix bug: If the target database's default character set is not UTF8, UTF8 character will be encoded wrongly during Import. Now, database default character set will be recorded into Dump File at line of "SET NAMES". During import(restore), MySqlBackup will again detect and use the target database default character char set.
 
-**V1.4.2 (14 Aug 2012)**
+**V1.4.2 (Aug 14, 2012)**
 
 * Fix bug: MySqlConnection is not closed with AutoCloseConnection set to true after Export or Import completed/halted.
 * V1.4.1 (13 Aug 2012)
 * Disable a function of writting a log file on D:\Log2.txt during Import process. This function is used by the authors to detect bugs and is not needed on real operation of Import(Restore).
 
-**V1.4 (13 Aug 2012)**
+**V1.4 (Aug 13, 2012)**
 
 * (New) Able to export Stored Procedures, Functions, Events, Triggers, Views
 * (Change) Implementation of IDisposal is dropped.
@@ -151,7 +155,7 @@
 * (Change) ProgressChanged is split and replaced by ImportProgressChanged and ExportProgressChanged.
 * (New) Error informations is collected during import if IgnoreSqlErrors is set to true.
 
-**V1.3.1 (09 Aug 2012)**
+**V1.3.1 (Aug 9, 2012)**
 
 * (Fix Bugs) MySQL data type of "Date" and "Time" is not handled. 
 * TextReader and TextWriter is not closed if exception occur. 
