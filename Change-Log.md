@@ -1,6 +1,6 @@
 **V2.0.12 - March 20, 2018**
 
-* Fix Bug: While importing a large dump file, a possible exception of OutOfMemory will occur due to immutable behavior of string in .NET causing too many strings accumulated in memory. This bug is fixed by manually calling garbage collector to clear the unuse strings each time the SQL query is sent to MySQL server.
+* Fix Bug: While importing a large dump file, a possible exception of OutOfMemory will occur due to immutable behavior of string in .NET causing too many strings accumulated in memory. This bug is fixed by manually calling garbage collector to clear the unuse strings each time the SQL query is sent to MySQL server. View issue: [https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/18](https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/18)
 
 **V2.0.11 - Jan 12, 2018**
 
