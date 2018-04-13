@@ -6,7 +6,7 @@ The recommended way to do this is encrypt the file externally after the export/i
 
 In this wiki page I demonstrate 2 different methods:
 
-Method 1: Encrypt the file external after the export/import completed<br />
+Method 1: Encrypt the file externally after the export/import completed<br />
 Method 2: Using the original build-in encryption of MySqlBackup.NET (not recommended)
 
 ## Method 1: Encrypt the file externally after the export/import completed
