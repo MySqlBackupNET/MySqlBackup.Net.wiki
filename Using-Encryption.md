@@ -1,10 +1,10 @@
-Originally when I write this library, I had included the encryption algorithm (AES). The encryption process is carried out line by line execution. This will slow down the whole process a lot.
+Originally when I wrote this library, I had included the encryption algorithm (AES). The encryption process is carried out line by line execution. This will slow down the whole process a lot.
 
 Therefore, I am thinking of dropping this function in future release.
 
-The recommended way to do this is encrypt the file externally after the export/import completed. Additionally, you can also compress the data which results in 50%-70% smaller in size.
+The recommended way to do this is encrypting the file externally after the export/import completed. Additionally, you can also compress the data which results in 50%-70% smaller in size.
 
-In this wiki page I demonstrate 2 different methods:
+In this wiki page I demonstrated 2 different methods:
 
 Method 1: Encrypt the file externally after the export/import completed.
 Method 2: Using the original build-in encryption of MySqlBackup.NET (not recommended)
