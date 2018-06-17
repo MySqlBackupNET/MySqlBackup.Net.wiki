@@ -34,8 +34,11 @@ using (MySqlConnection conn = new MySqlConnection(connectionString))
     }
 }
 
+System.IO.FileInfo fi = new System.IO.FileInfo(filePhysicalPath);
+
 Response.ContentType = "text/plain";
 Response.AppendHeader("Content-Disposition", "attachment; filename=backup.sql");
+Response.AppendHeader("Content-Length", fi.Length.ToString());
 Response.TransmitFile(filePhysicalPath);
 Response.End();
 ```
@@ -67,8 +70,11 @@ using (ZipStorer zip = ZipStorer.Create(fileZip, "MySQL Backup"))
     zip.AddFile(ZipStorer.Compression.Deflate, filePhysicalPath, "backup.sql", "MySQL Backup");
 }
 
+System.IO.FileInfo fi = new System.IO.FileInfo(fileZip);
+
 Response.ContentType = "application/zip";
 Response.AppendHeader("Content-Disposition", "attachment; filename=backup.zip");
+Response.AppendHeader("Content-Length", fi.Length.ToString());
 Response.TransmitFile(fileZip);
 Response.End();
 ```
@@ -91,6 +97,7 @@ using (MySqlConnection conn = new MySqlConnection(connstr))
 }
 Response.ContentType = "text/plain";
 Response.AppendHeader("Content-Disposition", "attachment; filename=backup.sql");
+Response.AppendHeader("Content-Length", ms.Length.ToString());
 Response.BinaryWrite(ms.ToArray());
 Response.End();
 ```
@@ -121,6 +128,7 @@ zip.Close();
 
 Response.ContentType = "application/zip";
 Response.AppendHeader("Content-Disposition", "attachment; filename=backup.zip");
+Response.AppendHeader("Content-Length", msZip.Length.ToString());
 Response.BinaryWrite(msZip.ToArray());
 Response.End();
 ```
