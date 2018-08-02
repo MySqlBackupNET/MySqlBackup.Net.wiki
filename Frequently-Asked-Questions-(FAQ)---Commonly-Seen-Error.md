@@ -5,6 +5,7 @@
 1. Error - Packets larger than {"max_allowed_packet"} are not allowed.
 1. Pre-compiled or NuGet package is not signed. Can I get a signed version of DLL of MySqlBackup.NET?
 1. UTF8 characters are not shown properly
+1. How to add this library into my project? What is the recommended way?
 
 ***
 
@@ -63,3 +64,11 @@ Example of unicode characters:
 `MySql.Data.DLL` only handles well with unicode characters in **UTF8**.
 
 The solution is use UTF8 encoding database.
+
+## 8. How to add this library into my project? What is the recommended way?
+
+The most recommended way: **Add the source code directly** into your project.
+
+Alternative, you may download it via NUGET.
+
+3rd, you may download it through the release in the project site, the link is [here](https://github.com/MySqlBackupNET/MySqlBackup.Net/releases)
