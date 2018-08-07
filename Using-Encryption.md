@@ -6,8 +6,8 @@ The recommended way to do this is encrypting the file externally after the expor
 
 In this wiki page I demonstrated 2 different methods:
 
-Method 1: Encrypt the file externally after the export/import completed.
-Method 2: Using the original build-in encryption of MySqlBackup.NET (not recommended)
+* Method 1: Encrypt the file externally after the export/import completed.
+* Method 2: Using the original build-in encryption of MySqlBackup.NET (not recommended)
 
 ## Method 1: Encrypt the file externally after the export/import completed.
 There are many encryption algorithms out there. Here is one of the example of implementing AES 256 bit encryption. The source code can be found at:  https://www.codeproject.com/Articles/769741/Csharp-AES-bits-Encryption-Library-with-Salt
