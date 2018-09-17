@@ -1,3 +1,5 @@
+# Basic Usage
+
 This guide assumes that you have already familiar with MySQL Dot Net Connector with the minimum knowledge of performing **SELECT**, **INSERT**, **UPDATE**, **DELETE** by using **MySql.Data.DLL**.
 
 Add this `using statement` before coding
