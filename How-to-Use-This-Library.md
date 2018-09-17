@@ -1,0 +1,19 @@
+The simplest and ultimate pain free method is by **including the source code** directly into your project.
+
+Why?
+
+1 big issue is the target framework and platform.  The development environments are difference among developers. Some requested the release and support for the following platform/framework:
+
+- .NET Framework 2.0, 3.5, 4.0, 4.5, 4.6.1, 4.7... etc...
+- a signed version
+- .NET Standard version
+- for other connector provider other than MySql.Data.DLL
+- different version of MySql.Data.DLL
+
+I really would like to release this library to cover as much platforms as possible, but the recompilation work consumes me quite a lot of time. and I need to redo the recompilation almost every release of this library.
+
+So guys, lets go to the pain free version >> copy paste the source code into your project, simple and build error free.
+
+I even recommend you to download the source code of **MySql.Data.DLL** directly into your project too, to eliminate the build errors that might occur. Source code of **MySql.Data.DLL** can be found at their website.
+
+Lastly, if due to some reason that you can't include the source code into your project (maybe you are using VB.NET,F#, etc), then you can download it via Nuget or Release page in this repository.
