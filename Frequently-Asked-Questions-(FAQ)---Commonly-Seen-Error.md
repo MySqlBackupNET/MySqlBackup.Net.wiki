@@ -7,7 +7,7 @@
 1. UTF8 characters are not shown properly
 1. How to add this library into my project? What is the recommended way?
 1. Out of memory exception
-1. Tables or Columns' name wrapped with double quotes in stead of single quote
+1. Table or Column's name wrapped with double quotes in stead of single quote
 
 ***
 
@@ -87,6 +87,6 @@ Alternative, you may download it via NUGET.
 </configuration>
 ```
 
-## 10. Tables or Columns' name wrapped with double quotes in stead of single quote
+## 10. Table or Column's name wrapped with double quotes in stead of single quote
 
 Read: [https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
