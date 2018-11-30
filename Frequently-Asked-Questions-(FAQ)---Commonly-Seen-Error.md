@@ -6,6 +6,7 @@
 1. Pre-compiled or NuGet package is not signed. Can I get a signed version of DLL of MySqlBackup.NET?
 1. UTF8 characters are not shown properly
 1. How to add this library into my project? What is the recommended way?
+1. Out of memory exception
 
 ***
 
@@ -72,3 +73,15 @@ The most recommended way: **Add the source code directly** into your project.
 Alternative, you may download it via NUGET.
 
 3rd, you may download it through the release in the project site, the link is [here](https://github.com/MySqlBackupNET/MySqlBackup.Net/releases)
+
+## 9. Out of memory exception
+
+1st, compile your program in x64 bit, including MySqlBackup.NET. (run in x64 bit mode)
+2nd, at the app.config, add the following:
+```
+<configuration>
+  <runtime>
+    <gcAllowVeryLargeObjects enabled="true" />
+  </runtime>
+</configuration>
+```
