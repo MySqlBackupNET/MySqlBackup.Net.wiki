@@ -12,10 +12,8 @@ Why?
 
 I really would like to release this library to cover as much platforms as possible, but the recompilation work consumes me quite a lot of time. and I need to redo the recompilation almost every release of this library.
 
-So guys, lets go to the pain free version >> copy paste the source code into your project, simple and build error free.
-
-and that's it, you can run the library on ANY platform you like.
+So guys, lets go to the pain free version >> copy paste the source code into your project, simple and build error free. The whole source code does not consist of hundreds of files, just a few files and folders. It's not hard to include the source files into your project, right? Yes, unless, of course, if you are using VB.NET, then you end up no choice but to reference the DLL.
 
 I even recommend you to download the source code of **MySql.Data.DLL** directly into your project too, to eliminate the build errors that might occur. Source code of **MySql.Data.DLL** can be found at their website.
 
-Lastly, if due to some reason that you can't include the source code into your project (maybe you are using VB.NET,F#, etc), then you can download it via Nuget or Release page in this repository.
+Lastly, if due to some reason that you can't include the source code into your project (as mentioned above, maybe you are using VB.NET,F#, etc), then you can download it via Nuget or Release page in this repository.
