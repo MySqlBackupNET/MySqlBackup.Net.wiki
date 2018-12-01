@@ -1,4 +1,4 @@
-The simplest and ultimate pain free method is by **including the source code** directly into your project.
+The simplest and ultimate pain free method is by **merging the source code** directly into your project.
 
 Why?
 
@@ -13,6 +13,8 @@ Why?
 I really would like to release this library to cover as much platforms as possible, but the recompilation work consumes me quite a lot of time. and I need to redo the recompilation almost every release of this library.
 
 So guys, lets go to the pain free version >> copy paste the source code into your project, simple and build error free.
+
+and that's it, you can run the library on ANY platform you like.
 
 I even recommend you to download the source code of **MySql.Data.DLL** directly into your project too, to eliminate the build errors that might occur. Source code of **MySql.Data.DLL** can be found at their website.
 
