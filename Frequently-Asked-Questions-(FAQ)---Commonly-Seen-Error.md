@@ -69,11 +69,7 @@ The solution is use UTF8 encoding database.
 
 ## 8. How to add this library into my project? What is the recommended way?
 
-The most recommended way: **Add the source code directly** into your project.
-
-Alternative, you may download it via NUGET.
-
-3rd, you may download it through the release in the project site, the link is [here](https://github.com/MySqlBackupNET/MySqlBackup.Net/releases)
+Read more: https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project
 
 ## 9. Out of memory exception
 
@@ -89,4 +85,4 @@ Alternative, you may download it via NUGET.
 
 ## 10. Table or Column's name wrapped with double quotes in stead of single quote
 
-Read: [https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
+Read More: [https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
