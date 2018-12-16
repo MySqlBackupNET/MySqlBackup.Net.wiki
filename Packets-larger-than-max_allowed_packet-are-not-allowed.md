@@ -13,8 +13,12 @@ The length of above query is: 21 characters.
 There are cases that the length of the query becomes very long. For example, inserting LONGBLOB or LONGTEXT, or joining several `INSERT`s. For example:
 ```
 INSERT INTO member(code,name,age) values
-('A1','John',30),('B1','Smith',32),('C1','Adam',31),
-('D1','Cane',28),('E1','Irene',25),('F1','Boo',21);
+('A1','John',30),
+('B1','Smith',32),
+('C1','Adam',31),
+('D1','Cane',28),
+('E1','Irene',25),
+('F1','Boo',21);
 ```
 Above query inserts 6 rows into the table, 144 characters, still considered short, but if you combine a large amount `INSERT`s into single query, you will be able to reach the length limit, which is called: `max_allowed_packet`
 
