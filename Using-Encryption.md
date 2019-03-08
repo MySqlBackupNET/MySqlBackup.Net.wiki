@@ -2,7 +2,7 @@ Originally when I wrote this library, I had included the encryption algorithm (A
 
 Therefore, I am thinking of dropping this function in future release.
 
-The recommended way to do this is encrypting the file externally after the export/import completed. Additionally, you can also compress the data which results in 50%-70% smaller in size.
+The recommended way to do this is by encrypting the file externally after the export/import completed. Additionally, you can also compress the data which results in 50%-70% smaller in size.
 
 In this wiki page I demonstrated 2 different methods:
 
