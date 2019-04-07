@@ -2,7 +2,7 @@
 
 * Added support for Foreign key reference by rearranging the sequence of CREATE TABLE and INSERTs. Issue: https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/31
 * Drop the support for handling dependecies of procedure, functions, triggers and views. This had introduce new error of not appropriately handling delimiters which causes SQL syntax error. Issue: https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/38
-* Remove an unnecessary debugging line (MySqlBackup.cs line 134), which might create an unnecessary text file in some occasion. Issue: https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/37
+* Remove an unnecessary debugging line (MySqlBackup.cs line 134), which might creates an unnecessary tiny text file in some occasion. The text file is used in one of the pass debugging attempt. Issue: https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/37
 
 **V2.1 - Dec 01, 2018**
 
