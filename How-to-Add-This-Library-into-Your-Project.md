@@ -16,4 +16,6 @@ So guys, lets go to the pain free version >> copy paste the source code into you
 
 I even recommend you to download the source code of **MySql.Data.DLL** directly into your project too, to eliminate the build errors that might occur. Source code of **MySql.Data.DLL** can be found at their website.
 
-Lastly, if due to some reason that you can't include the source code into your project (as mentioned above, maybe you are using VB.NET,F#, etc), then you can download it via Nuget or Release page in this repository.
+Lastly, if due to some reason that you can't include the source code into your project (as mentioned above, maybe you are using VB.NET,F#, etc), then you can download it via Nuget or Release page in this repository. But, keep reminded that, pre-build version of MySqlBackup.NET tied to the very specific version of MySql.Data.DLL.
+
+For example, if the downloaded MySqlBackup.NET is bond with MySql.Data.DLL v6.7.9, then this MySqlBackup.NET will not work with MySql.Data.DLL v8.0 or MySql.Data.DLL v5.10. You must use the version of MySql.Data.DLL comes with the downloaded MySqlBackup.NET.
