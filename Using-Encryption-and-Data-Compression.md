@@ -2,14 +2,14 @@ Originally when I wrote this library, I had included the encryption algorithm (A
 
 Therefore, I am thinking of dropping this function in future release.
 
-The recommended way to do this is by encrypting the file externally after the export/import completed. Additionally, you can also compress the data which results in 50%-70% smaller in size.
+The recommended way to do this is by encrypting the file externally after the export/import completed. Additionally, you can also **compress the data** which results in 50%-70% smaller in size.
 
 In this wiki page I demonstrated 2 different methods:
 
-* Method 1: Encrypt the file externally after the export/import completed.
+* Method 1: Encrypt the file externally (and compress it) after the export/import completed.
 * Method 2: Using the original build-in encryption of MySqlBackup.NET (not recommended)
 
-## Method 1: Encrypt the file externally after the export/import completed.
+## Method 1: Encrypt the file externally (and compress it) after the export/import completed.
 There are many encryption algorithms out there. Here is one of the example of implementing AES 256 bit encryption. The source code can be found at:  https://www.codeproject.com/Articles/769741/Csharp-AES-bits-Encryption-Library-with-Salt
 
 Example:
