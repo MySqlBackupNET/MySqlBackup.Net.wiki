@@ -1,4 +1,4 @@
-**V2.3 - UTC Time: June 23, 2019
+**V2.3 - UTC Time: June 23, 2019**
 
 *Drop Internal build-in encryption
 *Drop feature: ExportInfo.EnableEncryption
