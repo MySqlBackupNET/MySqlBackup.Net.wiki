@@ -1,3 +1,7 @@
+**V2.3.1 - UTC Time: Aug 23, 2019**
+
+* fix delimeter detection for compatibility with MySqlDump. Issue: https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/52
+
 **V2.3 - UTC Time: June 23, 2019**
 
 * Drop Internal build-in encryption
