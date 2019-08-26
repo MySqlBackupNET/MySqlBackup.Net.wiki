@@ -72,9 +72,7 @@ The solution is use UTF8 encoding database.
 Read more: https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project
 
 ## 9. Out of memory exception
-
-1st, compile your program in x64 bit, including MySqlBackup.NET. (run in x64 bit mode)
-2nd, at the app.config, add the following:
+At the app.config, add the following:
 ```
 <configuration>
   <runtime>
@@ -82,6 +80,7 @@ Read more: https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-Thi
   </runtime>
 </configuration>
 ```
+Read more about "[gcAllowVeryLargeObjects](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcallowverylargeobjects-element)"
 
 ## 10. Table or Column's name wrapped with double quotes in stead of single quote
 
