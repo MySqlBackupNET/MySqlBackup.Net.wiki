@@ -61,12 +61,8 @@ using (MySqlConnection conn = new MySqlConnection(connectionString))
         cmd.Connection = conn;
         conn.Open();
 
-        cmd.CommandText = "SET GLOBAL max_allowed_packet=32*1024*1024;";
+        cmd.CommandText = "SET SESSION max_allowed_packet=32*1024*1024;";
         cmd.ExecuteNonQuery();
-
-        // Close and Reopen the Connection
-        conn.Close();
-        conn.Open();
 
         // Start to take effect here...
         // Do something....
