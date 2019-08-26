@@ -80,7 +80,7 @@ At the app.config, add the following:
   </runtime>
 </configuration>
 ```
-Read more about "[gcAllowVeryLargeObjects](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcallowverylargeobjects-element)"
+Read more about "[gcAllowVeryLargeObjects - Microsoft .NET Documentation](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcallowverylargeobjects-element)"
 
 ## 10. Table or Column's name wrapped with double quotes in stead of single quote
 
