@@ -4,7 +4,7 @@
 1. Connection Timeout Error - Timeout expired. The timeout period elapsed prior to completion of the operation or the server is not responding.
 1. Error - Packets larger than {"max_allowed_packet"} are not allowed.
 1. Pre-compiled or NuGet package is not signed. Can I get a signed version of DLL of MySqlBackup.NET?
-1. UTF8 characters are not shown properly
+1. Unicode characters are not shown properly
 1. How to add this library into my project? What is the recommended way?
 1. Out of memory exception
 1. Table or Column's name wrapped with double quotes in stead of single quote
