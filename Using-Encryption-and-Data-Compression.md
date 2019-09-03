@@ -194,7 +194,8 @@ static byte[] AES_Decrypt(byte[] cipherData, byte[] Key, byte[] IV)
 ```
 
 ## Method 2: The original build-in encryption of MySqlBackup.NET (not recommended)
-**Note: Encryption of v2.0 is not compatible with older version.**
+_**Note: Encryption of v2.0 is not compatible with older version.**_<br />
+_**Note: The build-in encryption function was dropped. The following guide is left here for historical and reference purpose. It is not applicable any more.**_
 
 Example of Exporting with Encryption:
 
