@@ -67,6 +67,9 @@ Example of unicode characters:
 
 The solution is use UTF8 encoding database.
 
+Here is a showcase that explained why UTF8 is the solution for storing unicode characters:<br />
+https://nicj.net/mysql-converting-an-incorrect-latin1-column-to-utf8/
+
 ## 8. How to add this library into my project? What is the recommended way?
 
 Read more: https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project
