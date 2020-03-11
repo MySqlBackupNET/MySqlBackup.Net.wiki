@@ -1,9 +1,9 @@
 For .NET 4.5.2 and above, or .NET Standard 2.0 compatible projects, you may use the Nuget Version:
 [https://www.nuget.org/packages/MySqlBackup.NET/](https://www.nuget.org/packages/MySqlBackup.NET/)
 
-Besides nuget, the simplest and ultimate pain free method is by **merging the source code** directly into your project.
+Besides nuget, the simplest and ultimate pain free method that you should always consider is..... by **merging the source code directly into your project**.
 
-Why?
+Why??
 
 1 big issue is the target framework and platform.  The development environments are difference among developers. Some requested the release and support for the following platform/framework:
 
