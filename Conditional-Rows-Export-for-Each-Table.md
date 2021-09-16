@@ -34,3 +34,7 @@ Explain:
 1. tableC - Only rows with _membershipid = 1_ will be exported.
 1. tableD - Only 4 columns (id, name, address, tel) of data will be exported for all rows.
 1. tableE - Only export rows which the dateregister is within specific date range.
+
+## Case Study 1: Export Table's Structure Only to Individual File
+
+https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/79
