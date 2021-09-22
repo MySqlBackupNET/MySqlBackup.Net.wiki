@@ -1,3 +1,13 @@
+**V2.3.5 - UTC Time: Sep 22, 2021**
+
+* [New] ExportInformation.EnableComment = true. (new option)
+* [New] Added support for MySqlConnector (MIT)
+* [New] ExportToFile(), if the directory is not existed. MySqlBackup will attempt to create it.
+* [Improve] ImportInfo.ErrorLogFile = true. Now will include the query that causes the error.
+* [Improve] For non delimeter changed query execution, using MySqlCommand in stead of MySqlScript, slightly increase overall import speed.
+Minor clean up.
+* Special thanks to souchprod for suggesting the solution to support MySqlConnector.
+
 **V2.3.1 - UTC Time: Aug 23, 2019**
 
 * fix delimeter detection for compatibility with MySqlDump. Issue: https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/52
