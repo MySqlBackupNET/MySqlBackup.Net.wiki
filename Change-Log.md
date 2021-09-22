@@ -250,3 +250,7 @@ View issue: [https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/21](https:
 * Able to export (backup) selected tables, columns and rows.
 * Able to encrypt and decrypt SQL Dump File.
 * Encryption is enhanced by adding salt. 
+
+**V1.0 (Sep 19, 2011)**
+
+* https://www.codeproject.com/script/Articles/ArticleVersion.aspx?aid=256466&av=380145
