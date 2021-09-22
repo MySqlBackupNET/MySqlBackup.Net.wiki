@@ -8,6 +8,15 @@
 Minor clean up.
 * Special thanks to souchprod for suggesting the solution to support MySqlConnector.
 
+**V2.3.4 - UTC Time: Mar 10, 2021**
+
+* Fix bug: MySql Time > Large hour is truncated.
+
+**V2.3.3 - UTC Time: Jul 16, 2020**
+
+* Compatibility with Linux: Change AppendLine to Append for Import. AppendLine will cause problem while import in Linux.
+* Provide new method to export and import from Stream
+
 **V2.3.1 - UTC Time: Aug 23, 2019**
 
 * fix delimeter detection for compatibility with MySqlDump. Issue: https://github.com/MySqlBackupNET/MySqlBackup.Net/issues/52
