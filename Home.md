@@ -247,6 +247,11 @@ InformationSchema = Fast, but approximate value;<br />
 SelectCount = Slow but accurate;<br />
 Skip = Skip obtaining total rows. Use this option if you are not doing any progress report.
 
+**`ExportInfo.EnableComment- Boolean`**
+
+default value: True<br />
+Gets or Sets a value indicates whether the comments should be included in the dump content.
+
 ### Full List of ImportInfo Options
 
 **`ImportInfo.IntervalForProgressReport - int`**
