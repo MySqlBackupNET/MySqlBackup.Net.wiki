@@ -1,16 +1,7 @@
-Originally when I wrote this library, I had included the encryption algorithm (AES). The encryption process is carried out line by line execution. This will slow down the whole process a lot.
+There are many encryption algorithms out there. AES algorithm is used in this example.
 
-Therefore, I am thinking of dropping this function in future release.
-
-The recommended way to do this is by encrypting the file externally after the export/import completed. Additionally, you can also **compress the data** which results in 50%-70% smaller in size.
-
-In this wiki page I demonstrated 2 different methods:
-
-* Method 1: Encrypt the file externally (and compress it) after the export/import completed.
-* Method 2: Using the original build-in encryption of MySqlBackup.NET (not recommended)
-
-## Method 1: Encrypt the file externally (and compress it) after the export/import completed.
-There are many encryption algorithms out there. Here is one of the example of implementing AES 256 bit encryption. The source code can be found at:  https://www.codeproject.com/Articles/769741/Csharp-AES-bits-Encryption-Library-with-Salt
+I have written an article about AES at:<br />
+https://adriancs.com/c-sharp/216/c-aes-256-bits-encryption-library-with-salt/
 
 Example:
 
@@ -43,6 +34,7 @@ using (MySqlConnection conn = new MySqlConnection(connstr))
 byte[] ba = ms.ToArray();
 
 // 1st Compress the file data
+// The size is 50%-70% smaller
 ba = CompressData(ba);
 
 // 2nd Encrypt the file data
@@ -193,9 +185,8 @@ static byte[] AES_Decrypt(byte[] cipherData, byte[] Key, byte[] IV)
 }
 ```
 
-## Method 2: The original build-in encryption of MySqlBackup.NET (not recommended)
-_**Note: Encryption of v2.0 is not compatible with older version.**_<br />
-_**Note: The build-in encryption function was dropped. The following guide is left here for historical and reference purposes. It is not applicable any more.**_
+**The old build-in encryption of MySqlBackup.NET**
+_**Note: The original built-in encryption function was dropped. The following guide is left here for historical and reference purposes. It is not applicable any more.**_
 
 Example of Exporting with Encryption:
 
