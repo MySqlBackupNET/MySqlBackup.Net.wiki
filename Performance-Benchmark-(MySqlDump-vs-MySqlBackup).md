@@ -5,7 +5,7 @@ First of all, here's the testing environment/parameters:
 * OS: Windows 10 Pro x64 (version 21H1, build: 19043.1237)
 * CPU: Intel Core i5-3570 CPU @ 3.40GHz
 * RAM: 12GB DDR3
-* Hard Disk: Samsung SSD Evo 860
+* Hard Disk: Samsung SSD Evo 860 (550 MB/sec read, 520 MB/sec write)
 * MySQL Community Server v5.7.26, installed by using [MySql Installer 5.7.26](https://downloads.mysql.com/archives/installer/)
 * MySql.EXE v5.7.26 (Import)
 * MySqlDump v8.0.26 (Export)
@@ -68,7 +68,56 @@ VALUES('GtEva4ijqGoLnFvffBO3dPK1cLT9dWpQ56pzrt4vAkJr0','10UQ0F9MDuUM95KOcrED4Goy
 '00000000000000000000000000000000',0x00000000000000000000000000000000,243.234,456.456,
 0x00000000000000000000000000000000,1);
 ```
-Here's the code for executing MySqlBackup in Console App:
+The code for executing Backup (MySqlBackup.NET) in Console App:
+```csharp
+List<TimeSpan> lstDate = new List<TimeSpan>();
+
+for (int i = 0; i < 3; i++)
+{
+    int round = 1 + i;
+    Console.WriteLine($"round {round} started...");
+    DateTime datestart = DateTime.Now;
+
+    string constr = $"server=127.0.0.1;user=root;pwd=1234;database=test1;sslmode=none;default command timeout=90000000;";
+
+    using (MySqlConnection conn = new MySqlConnection(constr))
+    {
+        using (MySqlCommand cmd = new MySqlCommand())
+        {
+            conn.Open();
+            cmd.Connection = conn;
+
+            string filepath = System.IO.Path.Combine(Environment.CurrentDirectory, $"{round}.sql");
+            datestart = DateTime.Now;
+            cmd.CommandTimeout = 9000;
+
+            using (MySqlBackup mb = new MySqlBackup(cmd))
+            {
+                mb.ExportInfo.GetTotalRowsMode = GetTotalRowsMethod.Skip;
+                mb.ExportToFile(filepath);
+
+                conn.Close();
+            }
+        }
+    }
+
+    DateTime dateend = DateTime.Now;
+    var ts = dateend - datestart;
+    lstDate.Add(ts);
+}
+
+StringBuilder sb = new StringBuilder();
+
+foreach (var ts in lstDate)
+{
+    string s = $"{ts.Hours}h {ts.Minutes}m {ts.Seconds}s {ts.Milliseconds}ms";
+    Console.WriteLine($"{ts.Hours}h {ts.Minutes}m {ts.Seconds}s {ts.Milliseconds}ms");
+    sb.AppendLine(s);
+}
+
+System.IO.File.WriteAllText("report_backup.txt", sb.ToString());
+```
+Here's the code for executing Restore (MySqlBackup.NET) in Console App:
 ```csharp
 List<TimeSpan> lstDate = new List<TimeSpan>();
 
@@ -100,7 +149,7 @@ for (int i = 0; i < 3; i++)
             using (MySqlBackup mb = new MySqlBackup(cmd))
             {
                 mb.ExportInfo.GetTotalRowsMode = GetTotalRowsMethod.Skip;
-                mb.ImportFromFile(@"D:\Documents\dumps\mysql_data1.sql");
+                mb.ImportFromFile(@"D:\dumps\mysql_data1.sql");
 
                 conn.Close();
             }
@@ -122,7 +171,4 @@ foreach (var ts in lstDate)
 }
 
 System.IO.File.WriteAllText("report.txt", sb.ToString());
-
-Console.ReadKey();
-Console.ReadKey();
 ```
