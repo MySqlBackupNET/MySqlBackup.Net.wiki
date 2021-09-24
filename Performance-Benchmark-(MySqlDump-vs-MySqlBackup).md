@@ -15,7 +15,7 @@ First of all, here's the testing environment/parameters:
 * MySqlBackup 2.3.5 (with MYSQL.DATA.DLL v8.0.26)
 * max_allowed_packet = 999M
 * MySql server and backup/restore dump file saving location are both executed on the same hard disk.
-* MySqlDump (Export) and MySql.exe (Import) and executed through MySqlWorkBench v8.0.26
+* MySqlDump (Export) and MySql.exe (Import) are executed through MySqlWorkBench v8.0.26
 * MySqlBackup is executed through a Console App (.NET Framework 4.8)
 * Total database size: 3.50 GB (3,762,407,157 bytes)
 * Total rows: 15,350,000 Rows (15 millions)
