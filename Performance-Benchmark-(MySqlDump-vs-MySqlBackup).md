@@ -20,6 +20,11 @@ First of all, here's the testing environment/parameters:
 * Total database size: 3.50 GB (3,762,407,157 bytes)
 * Total rows: 15,350,000 Rows (15 millions)
 
+*There are some other elements that have a great impact on the processing speed:*
+
+* The hard disk type and model
+* The distance between MySql Server and the Software Application (that runs the backup/restore). The speed is significantly slower if both are separated on different machine and different region of geographical location.
+
 Here is the benchmark result:
 ```
 Process      Tools              Time      File Size
