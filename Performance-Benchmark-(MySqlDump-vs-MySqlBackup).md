@@ -17,6 +17,27 @@ First of all, here's the testing environment/parameters:
 * Total database size: 3.50 GB (3,762,407,157 bytes)
 * Total rows: 15,350,000 Rows (15 millions)
 
+Here is the benchmark result:
+```
+Process      Tools              Time
+-------      ---------          --------
+Backup 1     MySqlDump          2m 36s
+Backup 2     MySqlDump          2m 33s
+Backup 3     MySqlDump          2m 35s
+
+Backup 4     MySqlBackup.NET    7m 48s
+Backup 5     MySqlBackup.NET    7m 46s
+Backup 6     MySqlBackup.NET    7m 50s
+
+Restore 1    MySql.exe          8m 42s
+Restore 2    MySql.exe          8m 23s
+Restore 3    MySql.exe          8m 57s
+
+Restore 4    MySqlBackup.NET    9m 43s 535ms
+Restore 5    MySqlBackup.NET    9m 39s 125ms
+Restore 6    MySqlBackup.NET    9m 39s 428ms
+```
+
 Here is the `CREATE TABLE` statement:
 ```sql
 CREATE TABLE `tableA` (
@@ -104,24 +125,4 @@ System.IO.File.WriteAllText("report.txt", sb.ToString());
 
 Console.ReadKey();
 Console.ReadKey();
-```
-Here is the benchmark result:
-```
-Process
------
-Export 1    MySqlDump          2m 36s
-Export 2    MySqlDump          2m 33s
-Export 3    MySqlDump          2m 35s
-
-Export 4    MySqlBackup.NET    6m 42s
-Export 5    MySqlBackup.NET    6m 44s
-Export 6    MySqlBackup.NET    6m 45s
-
-Import 1    MySql.exe          8m 42s
-Import 2    MySql.exe          8m 23s
-Import 3    MySql.exe          8m 57s
-
-Import 4    MySqlBackup.NET    9m 43s 535ms
-Import 5    MySqlBackup.NET    9m 39s 125ms
-Import 6    MySqlBackup.NET    9m 39s 428ms
 ```
