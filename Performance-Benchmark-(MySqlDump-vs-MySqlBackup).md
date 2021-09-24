@@ -1,3 +1,5 @@
+Date: Sep 24, 2021
+
 Today I have decided to take some time to do a performance benchmark and I'm pleased to share the result.
 
 First of all, here's the testing environment/parameters:
