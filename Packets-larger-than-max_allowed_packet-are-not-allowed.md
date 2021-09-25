@@ -78,6 +78,7 @@ using (MySqlConnection conn = new MySqlConnection(connectionString))
 2. Open MySQL option file on the server - `my.ini`. In Windows, this file might located at:
 ```
 %ProgramData%\MySQL\MySQL Server x.x\my.ini
+C:\ProgramData\MySQL\MySQL Server x.x\my.ini
 ```
 On UNIX-like system, the file might located at:
 ```
