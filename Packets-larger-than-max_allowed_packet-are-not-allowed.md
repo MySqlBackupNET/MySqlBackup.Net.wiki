@@ -2,7 +2,7 @@
 Packets larger than "max_allowed_packet" are not allowed
 ```
 
-This is one of the Exception message (error) that is raised by `MySql.Data.DLL` in the condition that the length of query is larger than the maximum length limit.
+This is one of the Exception message (error) that is raised in the condition that the length of query is larger than the maximum length limit.
 
 Take this SQL query for example:
 ```
