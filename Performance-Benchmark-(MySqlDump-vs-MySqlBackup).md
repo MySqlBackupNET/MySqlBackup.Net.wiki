@@ -1,9 +1,6 @@
 Date: Sep 24, 2021
 
-Today I have decided to take some time to do a performance benchmark and I'm pleased to share the result.
-
-First of all, here's the testing environment/parameters:
-
+Testing environment/parameters:
 * OS: Windows 10 Pro x64 (version 21H1, build: 19043.1237)
 * CPU: Intel Core i5-3570 CPU @ 3.40GHz
 * RAM: 12GB DDR3
