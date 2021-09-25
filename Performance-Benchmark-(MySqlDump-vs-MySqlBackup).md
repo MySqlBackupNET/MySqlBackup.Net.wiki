@@ -23,7 +23,7 @@ First of all, here's the testing environment/parameters:
 *There are some other elements that have a great impact on the processing speed:*
 
 * The hard disk type and model
-* The distance between MySql Server and the Software Application (that runs the backup/restore). The speed is significantly slower if both are separated on different machine and different region of geographical location.
+* The distance between MySql Server and the Software Application (that runs the backup/restore).
 
 Here is the benchmark result:
 ```
