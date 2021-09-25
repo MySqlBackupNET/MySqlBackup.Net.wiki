@@ -183,9 +183,9 @@ System.IO.File.WriteAllText("report.txt", sb.ToString());
 
 ## MySqlCommand vs MySqlScript
 
-Before MySqlBackup.NET 2.3.5, `MySqlScript` is used as the primary tool to send import/restore queries to MySQL database. The reason of doing this is `MySqlScript` can handle both `INSERT`s and routines creation (like CREATE STORE PROCEDURE, CREATE FUNCTIONS, etc).
+Before MySqlBackup.NET 2.3.5, `MySqlScript` is used as the primary tool to send import/restore queries to MySQL database. The reason of doing this is `MySqlScript` can handle both `INSERT`s and routines creation (like `CREATE STORE PROCEDURE`, `CREATE FUNCTIONS`, etc).
 
-I decided to carry out another benchmark between the performance of MySqlCommand and MySqlScript. I found that `MySqlCommand` is faster than `MySqlScript`. The result shows that `MySqlCommand` is faster than `MySqlScript`. Therefore, start from v2.3.5, `MySqlCommand` is used as the primary tool and `MySqlScript` will handle routine creations which requires delimeter changed.
+I decided to carry out another benchmark between the performance of MySqlCommand and MySqlScript. I found that `MySqlCommand` is faster than `MySqlScript`. Therefore, start from v2.3.5, `MySqlCommand` is used to handle `INSERT`s and `MySqlScript` will handle routine creations which requires delimeter changed.
 
 Here's the benchmark results:
 
