@@ -75,12 +75,22 @@ using (MySqlConnection conn = new MySqlConnection(connectionString))
 ## 2nd way: Modify the option file my.ini
 
 1. Stop MySQL Server.
-2. Open MySQL option file on the server - `my.ini` , under the section of `mysqld`, add this line:
+2. Open MySQL option file on the server - `my.ini`. In Windows, this file might located at:
+```
+%ProgramData%\MySQL\MySQL Server x.x\my.ini
+```
+On UNIX-like system, the file might located at:
+```
+/etc/mysql/my.cnf
+```
+Read More: [https://dev.mysql.com/doc/refman/8.0/en/option-files.html](https://dev.mysql.com/doc/refman/8.0/en/option-files.html)
+
+under the section of `[mysqld]`, edit or add this line:
 ```
 max_allowed_packet=32M
 ```
-3. Restart MySQL Server.
-4. This will change the value of `max_allowed_packet` permanent for all connections.
+3. Restart MySQL Server. (If you installed as service, restart the service)
+4. This will change the value of `max_allowed_packet` permanently.
 
 Read more at MySQL Official Documentation: 
 [http://dev.mysql.com/doc/refman/5.7/en/packet-too-large.html](http://dev.mysql.com/doc/refman/5.7/en/packet-too-large.html)
