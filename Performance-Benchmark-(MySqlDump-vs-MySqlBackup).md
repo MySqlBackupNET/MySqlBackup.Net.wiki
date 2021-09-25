@@ -24,23 +24,29 @@ Testing environment/parameters:
 
 Here is the benchmark result:
 ```
-Process      Tools              Time      File Size
--------      ---------          ------    ----------
-Backup 1     MySqlDump          2m 36s    4.66 GB (5,008,487,275 bytes)
-Backup 2     MySqlDump          2m 33s
-Backup 3     MySqlDump          2m 35s
+Process     Tools              Time
+-------     ---------          ------
+Backup 1    MySqlDump         2m 36s
+Backup 2    MySqlDump         2m 33s
+Backup 3    MySqlDump         2m 35s
 
-Backup 4     MySqlBackup.NET    7m 48s    4.59 GB (4,931,743,894 bytes)
-Backup 5     MySqlBackup.NET    7m 46s
-Backup 6     MySqlBackup.NET    7m 50s
+File size: 
+4.66 GB (5,008,487,275 bytes)
 
-Restore 1    MySql.exe          8m 42s
-Restore 2    MySql.exe          8m 23s
-Restore 3    MySql.exe          8m 57s
+Backup 4    MySqlBackup.NET   7m 48s
+Backup 5    MySqlBackup.NET   7m 46s
+Backup 6    MySqlBackup.NET   7m 50s
 
-Restore 4    MySqlBackup.NET    9m 44s
-Restore 5    MySqlBackup.NET    9m 39s
-Restore 6    MySqlBackup.NET    9m 39s
+File size:
+4.59 GB (4,931,743,894 bytes)
+
+Restore 1   MySql.exe         8m 42s
+Restore 2   MySql.exe         8m 23s
+Restore 3   MySql.exe         8m 57s
+
+Restore 4   MySqlBackup.NET   9m 44s
+Restore 5   MySqlBackup.NET   9m 39s
+Restore 6   MySqlBackup.NET   9m 39s
 ```
 Server Default Character Set. `UTF8` and `LATIN1` are 2 commons character set being used. MySqlDump might have different performance benchmark on both character set. In MySQL, UTF8 is generally refers to utf8bm3. In MySQL 8.0, utf8bm4 is used as the default character set.
 
