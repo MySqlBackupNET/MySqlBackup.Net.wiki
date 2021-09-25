@@ -46,6 +46,8 @@ Restore 5    MySqlBackup.NET    9m 39s
 Restore 6    MySqlBackup.NET    9m 39s
 ```
 Server Default Character Set. `UTF8` and `LATIN1` are 2 commons character set being used. MySqlDump might have different performance benchmark on both character set. In MySQL, UTF8 is generally refers to utf8bm3. In MySQL 8.0, utf8bm4 is used as the default character set.
+
+Below shows the character set being used in this test:
 ```
 SHOW VARIABLES LIKE '%character%';
 
