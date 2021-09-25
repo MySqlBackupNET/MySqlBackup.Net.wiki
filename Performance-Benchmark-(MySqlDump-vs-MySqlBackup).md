@@ -60,7 +60,7 @@ character_set_server      = utf8
 character_set_system      = utf8 
 ```
 
-Here is the `CREATE TABLE` statement:
+Here is the `CREATE TABLE` statement used in this test:
 ```sql
 CREATE TABLE `tableA` (
   `int` INTEGER UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -81,7 +81,7 @@ CREATE TABLE `tableA` (
 )
 ENGINE = InnoDB;
 ```
-Here's the `INSERT` statement:
+Here's the `INSERT` statement
 ```sql
 INSERT INTO `tableA` (`varchar`,`text`,`datetime`,`date`,`time`,`decimal`,
 `tinyint`,`timestamp`,`char36`,`binary16`,`float`,`double`,`blob`,`bool`) 
