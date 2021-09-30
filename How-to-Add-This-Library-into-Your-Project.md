@@ -17,6 +17,7 @@ https://github.com/MySqlBackupNET/MySqlBackup.Net/releases
 Supports: .NET Framework 4.5.2 and above, .NET Standard 2.0
 
 ## Merging Source Code
-You can also merge the source code of MySqlBackup.NET directly into your project. This method can overcome any build errors or dependencies related issues that might be arising. This issue occurs due to the official release of MySqlBackup.NET is not catching up the new releases of the dependencies.
+Include the source code of MySqlBackup.NET directly into your project. This method can overcome any build errors or dependencies related issues that might be arising, such as:
 
-If your project is built on lower .NET Framework version (below v4.5.2), then merging source code allows you to use any version of it's dependency's DLL.
+* The project is built on lower .NET Framework version (below .NET Framework 4.5.2),
+* The project requires to use older/newer version of the dependencies.
