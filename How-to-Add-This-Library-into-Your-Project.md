@@ -19,5 +19,5 @@ Supports: .NET Framework 4.5.2 and above, .NET Standard 2.0
 ## Method 3: Merging Source Code
 Include the source code of MySqlBackup.NET directly into your project. This method can overcome any build errors or dependencies related issues that might be arising, such as:
 
-* The project is built on lower .NET Framework version (below .NET Framework 4.5.2),
-* The project requires to use older/newer version of the dependency DLLs.
+* Your project is built on lower .NET Framework version (below .NET Framework 4.5.2),
+* Your project requires to use older/newer version of the dependency DLLs.
