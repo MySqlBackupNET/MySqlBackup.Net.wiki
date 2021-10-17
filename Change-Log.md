@@ -1,3 +1,8 @@
+**V2.3.6 - Oct 17, 2021**
+
+* [New] ExportInfo.InsertLineBreakBetweenInserts = false
+* [Fix Bug] MySql Data type, while "default value" = current_timestamp, is skipped and not exported into dump.
+
 **V2.3.5 - Sep 22, 2021**
 
 * [New] ExportInformation.EnableComment = true. (new option)
