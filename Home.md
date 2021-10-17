@@ -247,9 +247,14 @@ InformationSchema = Fast, but approximate value;<br />
 SelectCount = Slow but accurate;<br />
 Skip = Skip obtaining total rows. Use this option if you are not doing any progress report.
 
-**`ExportInfo.EnableComment- Boolean`**
+**`ExportInfo.EnableComment - Boolean`**
 
 default value: True<br />
+Gets or Sets a value indicates whether the comments should be included in the dump content.
+
+**`ExportInfo.InsertLineBreakBetweenInserts - Boolean`**
+
+default value: false<br />
 Gets or Sets a value indicates whether the comments should be included in the dump content.
 
 ### Full List of ImportInfo Options
@@ -257,7 +262,7 @@ Gets or Sets a value indicates whether the comments should be included in the du
 **`ImportInfo.IntervalForProgressReport - int`**
 
 default value: 100<br />
-Gets or Sets a value indicates the interval of time (in miliseconds) to raise the event of ExportProgressChanged.
+Gets or Sets a value indicates whether line breaks should be added in between multiple INSERTs.
 
 **`ImportInfo.IgnoreSqlError - bool`**
 
