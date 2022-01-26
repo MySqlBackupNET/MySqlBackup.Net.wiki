@@ -54,7 +54,7 @@ Above method requires CentOS to install the dotnet runtime by executing the foll
 sudo dnf install dotnet-sdk-3.1
 sudo dnf install dotnet-sdk-5.0
 ```
-On the other hand, the .NET Core App can also be run without installing dotnet runtime, which is by compiling the project into single "self-contained" binary.
+But however, the .NET Core App can also be run without installing dotnet runtime, which is by compiling the project into single "self-contained" binary.
 
 Here is the screenshot for publishing the "self-contained" binary:
 
@@ -74,3 +74,6 @@ Run the app:
 ```
 ./ConsoleApp2
 ```
+For more information on publishing "self-contained" binary, read more at:
+
+https://docs.microsoft.com/en-us/dotnet/core/deploying/single-file
