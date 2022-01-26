@@ -2,7 +2,7 @@ The idea is to build the project in .NET Core.
 
 We can test this out with a simple Console App.
 
-Starting by creating a .net core linux project:
+Starts by creating a .net core Console linux project:
 
 ![01](https://user-images.githubusercontent.com/646615/151099139-d84e64ce-9107-44c7-ba39-1f4103834480.png)
 
@@ -46,3 +46,31 @@ dotnet ConsoleApp.dll
 Here is the sample source code for your referrence:
 
 [ConsoleApp2.zip](https://github.com/MySqlBackupNET/MySqlBackup.Net/files/7938714/ConsoleApp2.zip)
+
+## Run .NET Core App without installing dotnet runtime
+
+Above method requires CentOS to install the dotnet runtime by executing the following command:
+```
+sudo dnf install dotnet-sdk-3.1
+sudo dnf install dotnet-sdk-5.0
+```
+On the other hand, the .NET Core App can also be run without installing dotnet runtime, which is by compiling the project into single "self-contained" binary.
+
+Here is the screenshot for publishing the "self-contained" binary:
+
+![05](https://user-images.githubusercontent.com/646615/151179683-ff2ab63f-3fdb-4233-8630-b2808359d76d.png)
+
+Here is the example of how it looks like after publishing, there is only 1 single file:
+
+![06](https://user-images.githubusercontent.com/646615/151179929-cab88c78-f5f7-466e-997d-e6702846e8a5.png)
+
+Copy the compiled binary to CentOS
+
+At the terminal, browse to the folder that contains the self-contained binary, for example:
+```
+cd /home/admin/testapp
+```
+Run the app:
+```
+./ConsoleApp2
+```
