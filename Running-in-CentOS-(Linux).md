@@ -70,6 +70,10 @@ At the terminal, browse to the folder that contains the self-contained binary, f
 ```
 cd /home/admin/testapp
 ```
+Next, is to assign execute permission to the file:
+```
+sudo chmod 777 ConsoleApp2
+```
 Run the app:
 ```
 ./ConsoleApp2
