@@ -16,7 +16,59 @@ Install Nuget Package of MySqlBackup.NET (with MySqlConnector):
 
 ![03](https://user-images.githubusercontent.com/646615/151099167-51975ae3-cafa-4a3b-85cf-201269e58f29.png)
 
+A simple sample code to test out:
+```c#
+static void Main(string[] args)
+{
+    try
+    {
+        Console.WriteLine("Enter the MySQL Connection String: ");
+        Console.WriteLine();
+
+        string constr = Console.ReadLine();
+
+        Console.WriteLine();
+        Console.WriteLine();
+
+        Console.WriteLine(("Begin MySQL backup process..."));
+
+        string folder = Environment.CurrentDirectory;
+        string file = Path.Combine(folder, "backup.sql");
+
+        using (MySqlConnection conn = new MySqlConnection(constr))
+        {
+            using (MySqlCommand cmd = new MySqlCommand())
+            {
+                using (MySqlBackup mb = new MySqlBackup(cmd))
+                {
+                    conn.Open();
+                    cmd.Connection = conn;
+
+                    mb.ExportToFile(file);
+
+                    conn.Close();
+                }
+            }
+        }
+
+        Console.WriteLine("MySQL backup file saved at: " + file);
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine();
+        Console.WriteLine("Error: " + ex.Message);
+    }
+
+    Console.WriteLine();
+    Console.WriteLine("Press any key to exit...");
+
+    Console.ReadKey();
+}
+```
+
 Next, is to publish the project for .NET Core (Linux):
+
+![08](https://user-images.githubusercontent.com/646615/151377226-a4d448e5-3496-442c-8e28-0920ba9eac63.png)
 
 ![04](https://user-images.githubusercontent.com/646615/151099175-01f836f8-03df-4366-a6b3-1c8196420982.png)
 
