@@ -21,3 +21,7 @@ Include the source code of MySqlBackup.NET directly into your project. This meth
 
 * Your project is built on lower .NET Framework version (below .NET Framework 4.5.2),
 * Your project requires to use older/newer version of the dependency DLLs.
+
+## Running on CentOS / Ubuntu / Linux
+
+Please read: https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux)
