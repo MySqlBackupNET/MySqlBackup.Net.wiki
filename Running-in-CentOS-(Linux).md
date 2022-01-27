@@ -2,6 +2,8 @@ The idea is to build the project in .NET Core.
 
 We can test this out with a simple Console App.
 
+![07](https://user-images.githubusercontent.com/646615/151374550-e07b17e8-e7d5-4b05-83f5-4acd42f7c7f2.png)
+
 Starts by creating a .net core Console linux project:
 
 ![01](https://user-images.githubusercontent.com/646615/151099139-d84e64ce-9107-44c7-ba39-1f4103834480.png)
