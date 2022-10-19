@@ -257,7 +257,7 @@ Gets or Sets a value indicates whether the comments should be included in the du
 **`ExportInfo.InsertLineBreakBetweenInserts - Boolean`**
 
 default value: false<br />
-Gets or Sets a value indicates whether the comments should be included in the dump content.
+Gets or Sets a value indicates whether the multiple combined inserts should be separated into multi lines.
 
 ### Full List of ImportInfo Options
 
