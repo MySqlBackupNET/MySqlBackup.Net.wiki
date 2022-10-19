@@ -264,7 +264,7 @@ Gets or Sets a value indicates whether the multiple combined inserts should be s
 **`ImportInfo.IntervalForProgressReport - int`**
 
 default value: 100<br />
-Gets or Sets a value indicates whether line breaks should be added in between multiple INSERTs.
+Gets or Sets a value the interval of miliseconds should MySqlBackup report the progress.
 
 **`ImportInfo.IgnoreSqlError - bool`**
 
