@@ -8,36 +8,28 @@ SHOW TABLES;
 
 In C#:
 ```c#
-using System;
-using System.Data;
-using MySql.Data.MySqlClient;
+string databaseName = "test";
+string constr = $"server=localhost;user=root;pwd=pwd;database={databaseName};convertzerodatetime=true;";
 
-class Program
+DataTable dt = new DataTable();
+
+using (MySqlConnection conn = new MySqlConnection(constr))
 {
-    static void Main(string[] args)
+    using (MySqlCommand cmd = new MySqlCommand())
     {
-        string connectionString = "Server=your_server; database=your_database; UID=your_username; password=your_password";
+        conn.Open();
+        cmd.Connection = conn;
 
-        DataTable dt = new DataTable();
+        cmd.CommandText = "show tables";
 
-        using (MySqlConnection conn = new MySqlConnection(connectionString))
-        {
-            conn.Open();
-
-            using (MySqlCommand cmd = new MySqlCommand("SHOW TABLES;", conn))
-            {
-                using (MySqlDataAdapter da = new MySqlDataAdapter(cmd))
-                {
-                    da.Fill(dt);
-                }
-            }
-        }
-
-        foreach (DataRow row in dt.Rows)
-        {
-            Console.WriteLine(row[0].ToString());
-        }
+        MySqlDataAdapter da = new MySqlDataAdapter(cmd);
+        da.Fill(dt);
     }
+}
+
+foreach (DataRow dr in dt.Rows)
+{
+    Console.WriteLine(dr[0] + "");
 }
 ```
 
