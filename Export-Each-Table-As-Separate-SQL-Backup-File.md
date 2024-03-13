@@ -1,4 +1,4 @@
-Obtain the list of tables from the database, then iterate over (perform a loop on) each table to export it to a SQL file.
+Obtain the list of tables from the database, then iterate over each table (or perform a loop on each table) to export it to a SQL file.
 
 SQL statement for getting the list of tables:
 
@@ -7,7 +7,7 @@ SHOW TABLES;
 ```
 
 In C#:
-```
+```c#
 using System;
 using System.Data;
 using MySql.Data.MySqlClient;
@@ -41,19 +41,20 @@ class Program
 }
 ```
 
-Above SQL statement is sufficient **IF** your database doesn't have any **VIEW**.
+The above SQL statement is sufficient **IF** your database does not contain any **VIEWS**.
 
-> _A **VIEW** is a way to present a virtual table based on the result-set of an SQL statement. You may ask ChatGPT/Gemini for more details about **VIEW** in MySQL context._
+> _A **VIEW** is a method to present a virtual table based on the result-set of an SQL statement. You may ask ChatGPT/Gemini for more details about VIEWS in the MySQL context._
 
-If you database does have **VIEW**, then you need to exclude them in the backup process.
+If your database does contain **VIEWS**, then you need to exclude them in the backup process.
 
-Use this SQL statement in stead:
+Use this SQL statement instead:
+
 ```
 SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES WHERE 
 TABLE_SCHEMA = 'databaseName' AND TABLE_TYPE = 'BASE TABLE';
 ```
 
-Here's a complete example that demonstrate the idea:
+Here's a complete example that demonstrates the idea:
 
 ```
 using System;
