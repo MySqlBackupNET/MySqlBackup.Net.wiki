@@ -95,6 +95,7 @@ namespace ConsoleApp_MySqlBackup
 
                             string sqlSelect = $"SELECT * FROM `{tableName}`;";
 
+                            mb.ExportInfo.TablesToBeExportedDic.Clear();
                             mb.ExportInfo.TablesToBeExportedDic[tableName] = sqlSelect;
                             mb.ExportToFile(sqlFile);
                         }
