@@ -56,7 +56,7 @@ TABLE_SCHEMA = 'databaseName' AND TABLE_TYPE = 'BASE TABLE';
 
 Here's a complete example that demonstrates the idea:
 
-```
+```c#
 using System;
 using System.Data;
 using MySqlConnector;
