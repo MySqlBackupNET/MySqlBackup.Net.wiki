@@ -29,7 +29,7 @@ server=localhost;user=root;pwd=qwerty;database=test;allowzerodatetime=true;
 ```
 2nd, by adding `convertzerodatetime` in MySQL connection string. Example: 
 ```
-server=localhost;user=root;pwd=qwerty;database=test;*convertzerodatetime=true;
+server=localhost;user=root;pwd=qwerty;database=test;convertzerodatetime=true;
 ```
 Using `convertzerodatetime` will convert null date in MySQL into `DateTime.MinValue` (0001-01-01 00:00:00) in .NET Language.
 
