@@ -31,11 +31,11 @@ class Program
                     da.Fill(dt);
                 }
             }
+        }
 
-            foreach (DataRow row in dt.Rows)
-            {
-                Console.WriteLine(row[0].ToString());
-            }
+        foreach (DataRow row in dt.Rows)
+        {
+            Console.WriteLine(row[0].ToString());
         }
     }
 }
