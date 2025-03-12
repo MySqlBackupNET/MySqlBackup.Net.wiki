@@ -1,3 +1,8 @@
+**V2.3.9 - March 12, 2025**
+
+* Introducing the `AdjustColumnValue` feature in `ExportInformations`. This new delegate `(Func<ColumnWithValue, object>)` allows users to dynamically modify column values during export. Paired with the new `ColumnWithValue` class (in `MySqlConnector.InfoObjects`), it provides table name, column name, data type, and value details for custom transformations. Ideal for data masking, formatting, or conditional adjustments, this enhances flexibility while maintaining default behavior when unused.
+
+
 **V2.3.6 - Oct 17, 2021**
 
 * [New] ExportInfo.InsertLineBreakBetweenInserts = false
