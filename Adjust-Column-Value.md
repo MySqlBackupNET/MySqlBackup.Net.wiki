@@ -1,5 +1,14 @@
 This is a new feature introduced in v2.3.9 (March 12, 2025). It allows users to dynamically adjust column values during export.
 
+This is a follow up update on a pull request performed by Tyler Pflueger (tpflueger) https://github.com/tpflueger
+
+A special thank for code contribution of Tyler Pflueger.
+
+For more information on the code changes on this release, please visit the pull/merge at:
+https://github.com/MySqlBackupNET/MySqlBackup.Net/pull/113
+
+***
+
 The `AdjustColumnValue` delegate in `ExportInformations` lets you transform column values during a MySQL database export without altering the source data. Whether you need to format numbers, mask sensitive information, or apply custom logic, this feature gives you full control over the exported SQL output.
 
 The new added info object (class):
@@ -584,6 +593,3 @@ Not necessarily! The "very long loop" can be avoided or optimized depending on t
 To-do:
 
 * By-pass `AdjustColumnValue` with a boolean check when it is not applicable to the table.
-
-
-
