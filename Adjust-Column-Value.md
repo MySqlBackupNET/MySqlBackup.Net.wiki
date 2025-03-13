@@ -377,6 +377,7 @@ backup.ExportInfo.AdjustColumnValue = (columnInfo) =>
 
 Let’s assume you have 9 specific table-column pairs where you want to apply custom transformations. Here’s how you could implement it:
 
+*Note: The following and the rest of C# example uses a lot tuple (multiple key) as the dictionary key. More on tuple with dictionary: https://makolyte.com/csharp-using-a-dictionary-with-tuples/*
 ```cs
 backup.ExportInfo.AdjustColumnValue = (ColumnWithValue columnInfo) =>
 {
