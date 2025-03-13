@@ -557,36 +557,80 @@ Does It Have to Loop Over All 20 Rules for Every Cell?
 
 Not necessarily! The "very long loop" can be avoided or optimized depending on the technique used. Let’s evaluate the options from the previous response in this context:
 
-### Performance Impact Comparison
+Performance Impact Comparison:
 
-**Baseline (No Rules):**
+### Baseline (No Rules):
 
 * 10 billion delegate calls with a simple return columnInfo.Value (minimal overhead).
 
 **With 20 Rules:**
 
-* **Switch**:
-  * The switch expression jumps directly to the matching case (or default) using a compiled jump table or equivalent mechanism in the CLR.
-  * 8 Adds ~10-20 billion lightweight comparisons—manageable on modern hardware (seconds to minutes extra).
-  * Average case: ~1-2 comparisons per cell (depends on switch implementation, but it’s optimized by the compiler).
-  * Total comparisons: ~10-20 billion (a massive improvement over 200 billion).
-  * A single, efficient lookup per cell. Still, it’s evaluated for all 10 billion cells.
+### Switch Expression with Tuples:
+```cs
+backup.ExportInfo.AdjustColumnValue = (columnInfo) => (columnInfo.TableName, columnInfo.ColumnName) switch
+{
+    ("table1", "col1") => Transform1(columnInfo.Value),
+    ("table2", "col2") => Transform2(columnInfo.Value),
+    // ... 18 more cases ...
+    ("table20", "col20") => Transform20(columnInfo.Value),
+    _ => columnInfo.Value
+};
+```
+* The switch expression jumps directly to the matching case (or default) using a compiled jump table or equivalent mechanism in the CLR.
+* 8 Adds ~10-20 billion lightweight comparisons—manageable on modern hardware (seconds to minutes extra).
+* Average case: ~1-2 comparisons per cell (depends on switch implementation, but it’s optimized by the compiler).
+* Total comparisons: ~10-20 billion (a massive improvement over 200 billion).
+* A single, efficient lookup per cell. Still, it’s evaluated for all 10 billion cells.
 
-* **Dictionary**: 
-  * Uses a hash table lookup to find a matching rule. 
-  * Adds ~10 billion hash lookups—slightly more costly but still fast (likely under a minute extra).
-  * Hash lookup: O(1) time per cell (~1 operation, though slightly more costly than a simple comparison due to hashing).
-  * Total operations: ~10 billion hash lookups.
-  * Delegate invocation: Only for the 20 matching table-column pairs (negligible).
-  * No loop over 20 rules—each cell requires one hash check, making it highly efficient. The dictionary is checked for all 10 billion cells, but it’s fast.
+### Dictionary-Based Lookup
+```cs
+var transformations = new Dictionary<(string, string), Func<object, object>>
+{
+    { ("table1", "col1"), v => Transform1(v) },
+    { ("table2", "col2"), v => Transform2(v) },
+    // ... 18 more entries ...
+    { ("table20", "col20"), v => Transform20(v) }
+};
 
-* **List Loop**: 
-  * Iterates over the list of 20 rules until a match is found or all are checked. 
-  * Average case: ~10 comparisons per cell (half the list on average if no match).
-  * Worst case: 20 comparisons per cell.
-  * Total comparisons: ~100-200 billion.
-  * This does involve a loop over all 20 rules for every cell, making it the least efficient option for large datasets.
-  * Adds ~100-200 billion comparisons—significant overhead (could add hours).
+backup.ExportInfo.AdjustColumnValue = (columnInfo) =>
+{
+    var key = (columnInfo.TableName, columnInfo.ColumnName);
+    return transformations.TryGetValue(key, out var transform) ? transform(columnInfo.Value) : columnInfo.Value;
+};
+```
+* Uses a hash table lookup to find a matching rule. 
+* Adds ~10 billion hash lookups—slightly more costly but still fast (likely under a minute extra).
+* Hash lookup: O(1) time per cell (~1 operation, though slightly more costly than a simple comparison due to hashing).
+* Total operations: ~10 billion hash lookups.
+* Delegate invocation: Only for the 20 matching table-column pairs (negligible).
+* No loop over 20 rules—each cell requires one hash check, making it highly efficient. The dictionary is checked for all 10 billion cells, but it’s fast.
+
+### List Loop:
+```cs
+var rules = new List<(string Table, string Column, Func<object, object> Transform)>
+{
+    ("table1", "col1", v => Transform1(v)),
+    ("table2", "col2", v => Transform2(v)),
+    // ... 18 more ...
+    ("table20", "col20", v => Transform20(v))
+};
+
+backup.ExportInfo.AdjustColumnValue = (columnInfo) =>
+{
+    foreach (var rule in rules)
+    {
+        if (rule.Table == columnInfo.TableName && rule.Column == columnInfo.ColumnName)
+            return rule.Transform(columnInfo.Value);
+    }
+    return columnInfo.Value;
+};
+```
+* Iterates over the list of 20 rules until a match is found or all are checked. 
+* Average case: ~10 comparisons per cell (half the list on average if no match).
+* Worst case: 20 comparisons per cell.
+* Total comparisons: ~100-200 billion.
+* This does involve a loop over all 20 rules for every cell, making it the least efficient option for large datasets.
+* Adds ~100-200 billion comparisons—significant overhead (could add hours).
 
 ## Future Improvement
 
