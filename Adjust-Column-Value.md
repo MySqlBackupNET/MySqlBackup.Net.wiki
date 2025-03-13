@@ -636,4 +636,4 @@ backup.ExportInfo.AdjustColumnValue = (columnInfo) =>
 
 To-do:
 
-* By-pass `AdjustColumnValue` with a boolean check when it is not applicable to the table.
+* By-pass `AdjustColumnValue` with a cached runtime boolean variable when it is not applicable to the table.
