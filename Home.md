@@ -259,6 +259,11 @@ Gets or Sets a value indicates whether the comments should be included in the du
 default value: false<br />
 Gets or Sets a value indicates whether the multiple combined inserts should be separated into multi lines.
 
+**`AdjustColumnValue `**
+
+Added in v2.3.9 (March 12, 2025)
+Read more about this at dedicated wiki page: https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value
+
 ### Full List of ImportInfo Options
 
 **`ImportInfo.IntervalForProgressReport - int`**
