@@ -1,5 +1,8 @@
-> _Warning / Reminder / Disclaimer:<br>
-To present the information quickly, I used Grok AI to generate sample code demonstrating the concept. Some of the sample code presented here has not been tested and may contain bugs or inaccuracies. It is intended for explanatory purposes and to convey ideas or concepts. - March 13, 2025._
+> _Disclaimer:_
+>
+> _To expedite this guide, sample code was generated using Grok AI. Some examples are untested and may contain bugs or inaccuracies. They are provided for explanatory purposes to illustrate concepts, not as production-ready solutions._
+>
+> _- March 13, 2025._
 
 This is considered an advanced feature in MySqlBackup.NET, introduced in v2.3.9 (March 12, 2025). It allows users to dynamically adjust column values during export.
 
@@ -76,38 +79,22 @@ This simple tweak ensures consistent formatting for reporting or downstream syst
 
 Here's the full code example:
 ```cs
-using (var connection = new MySqlConnection("your_connection_string"))
+using (var conn = new MySqlConnection("your_connection_string"))
 {
-    // Open the connection
-    connection.Open();
-
-    // Initialize MySqlCommand
-    using (var cmd = new MySqlCommand())
+    conn.Open();
+    using (var cmd = new MySqlCommand { Connection = conn })
     {
-        cmd.Connection = connection;
-
-        // Create MySqlBackup instance
         var backup = new MySqlBackup(cmd);
-
-        // Configure ExportInformations with AdjustColumnValue
-        backup.ExportInfo.AdjustColumnValue = (ColumnWithValue columnInfo) =>
+        backup.ExportInfo.AdjustColumnValue = (columnInfo) =>
         {
-            if (columnInfo.TableName.Equals("result", StringComparison.OrdinalIgnoreCase) &&
-                columnInfo.ColumnName.Equals("result", StringComparison.OrdinalIgnoreCase))
+            if (columnInfo.TableName == "result" && columnInfo.ColumnName == "result")
             {
                 return columnInfo.Value == null ? "000000" : columnInfo.Value.ToString().PadLeft(6, '0');
             }
             return columnInfo.Value;
         };
-
-        // Optionally, limit export to specific tables (for this example)
-        List<string> lstTable = new List<string>();
-        lstTable.Add("result");
-        backup.ExportInfo.TablesToBeExportedList = lstTable;
-
-        // Export to a file
-        string exportFilePath = "modified_database_dump.sql";
-        backup.ExportToFile(exportFilePath);
+        backup.ExportInfo.TablesToBeExportedList = new List<string> { "result" };
+        backup.ExportToFile("modified_database_dump.sql");
     }
 }
 ```
