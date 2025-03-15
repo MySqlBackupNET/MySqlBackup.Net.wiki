@@ -8,12 +8,19 @@ Welcome to the MySQL Backup .NET guide! This document provides a clear and elega
 
 ## Prerequisites
 
-This guide assumes you have a foundational understanding of the MySQL .NET Connector (`MySql.Data.dll`) and are comfortable performing basic SQL operations such as `SELECT`, `INSERT`, `UPDATE`, and `DELETE`.
+This guide assumes you have a foundational understanding of the MySqlConnector.NET (MIT) or MySQL .NET Connector (`MySql.Data.dll`) by Oracle, and are comfortable performing basic SQL operations such as `SELECT`, `INSERT`, `UPDATE`, and `DELETE`.
 
 To begin coding, include the following `using` statement at the top of your file:
 
 ```csharp
+// if you are using MySqlConnector.NET (MIT)
+using MySqlConnector;
+
+// if you are using Connector/NET by Oracle
 using MySql.Data.MySqlClient;
+
+// if you are using dotConnect.Express.for.MySQL by Devart
+using Devart.Data.MySql;
 ```
 
 ---
