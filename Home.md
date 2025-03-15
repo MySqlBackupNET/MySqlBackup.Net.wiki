@@ -2,7 +2,7 @@
 
 *Last Updated: March 12, 2025*
 
-Welcome to the MySQL Backup .NET guide! This document provides a clear and elegant introduction to using the MySQL Backup library with the MySQL .NET Connector. Whether you're exporting or importing database content, this guide will walk you through the essentials and advanced customization options.
+Welcome to the MySqlBackup.NET guide! This document provides a clear and elegant introduction to using the MySQL Backup library with the MySQL .NET Connector. Whether you're exporting or importing database content, this guide will walk you through the essentials and advanced customization options.
 
 ---
 
