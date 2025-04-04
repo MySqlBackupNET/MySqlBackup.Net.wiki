@@ -140,7 +140,7 @@ Below is a comprehensive list of `ExportInfo` properties to tailor the export pr
 | `RowsExportMode`                 | `RowsDataExportMode`    | `INSERT`                      | Defines row export behavior (e.g., `INSERT`, `REPLACE`, `ONDUPLICATEKEYUPDATE`).              |
 | `TextEncoding`                   | `System.Text.Encoding`  | `UTF8Encoding(false)`         | Sets the encoding for the dump file.                                                          |
 | `WrapWithinTransaction`          | `bool`                  | `false`                       | Wraps row exports in a transaction.                                                           |
-| `AdjustColumnValue`              | N/A                     | Added in v2.3.9 (Mar 12, 2025)| Customizes column values (see [dedicated wiki page](#)).                                      |
+| `AdjustColumnValue`              | N/A                     | Added in v2.3.9 (Mar 12, 2025)| Customizes column values (see [dedicated wiki page](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value)).                                      |
 
 > **Note**: For detailed usage of `AdjustColumnValue`, refer to the [Adjust Column Value Wiki](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value).
 
