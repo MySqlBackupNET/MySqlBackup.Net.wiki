@@ -1,10 +1,4 @@
-> _Disclaimer:_
->
-> _To expedite this guide, sample code was generated using Grok AI. Some examples are untested and may contain bugs or inaccuracies. They are provided for explanatory purposes to illustrate concepts, not as production-ready solutions._
->
-> _- March 13, 2025._
-
-This is considered an advanced feature in MySqlBackup.NET, introduced in v2.3.9 (March 12, 2025). It allows users to dynamically adjust column values during export.
+This feature is introduced in v2.3.9 (March 12, 2025). It allows users to dynamically adjust column values during export.
 
 This is a follow up update on a pull request performed by Tyler Pflueger (tpflueger) https://github.com/tpflueger
 
