@@ -1,4 +1,4 @@
-# MySQL Backup and Restore Guide Using mysqldump and mysql.exe
+# Using mysqldump and mysql.exe for MySQL Backup and Restore Guide Using mysqldump and mysql.exe
 
 Welcome to this comprehensive guide on using MySQL's built-in command-line tools, **mysqldump** and **mysql.exe**, for backing up and restoring MySQL databases. This guide is tailored for developers seeking to implement secure and efficient database backup and restore operations, particularly in a C# environment. Your feedback and reviews are highly appreciated—thank you in advance!
 
@@ -26,12 +26,14 @@ mysqldump.exe -u root -pmyrootpassword shop_expresso --result-file="C:\output.sq
 For more control, you can include additional parameters like host, port, character set, routines, and events.
 
 ```bash
-mysqldump.exe -u {user} -p{password} -h {host} -P {port} --default-character-set={charset} --routines --events {database} --result-file="{output_file}"
+mysqldump.exe -u {user} -p{password} -h {host} -P {port} --default-character-set={charset}
+              --routines --events {database} --result-file="{output_file}"
 ```
 
 **Example:**
 ```bash
-mysqldump.exe -u root -pmyrootpassword -h localhost -P 3306 --default-character-set=utf8mb4 --routines --events shop_expresso --result-file="C:\output.sql"
+mysqldump.exe -u root -pmyrootpassword -h localhost -P 3306 --default-character-set=utf8mb4
+              --routines --events shop_expresso --result-file="C:\output.sql"
 ```
 
 ### Using a Config File for Security
@@ -149,6 +151,7 @@ static void AutoDeleteFile(string filePathCnf)
 The **mysql.exe** command-line tool can restore (or import) a database in two primary ways:
 1. Using CMD shell with file redirection (`<`).
 2. Running **mysql.exe** directly with the `SOURCE` command.
+3. Running **mysql.exe** directly without `SOURCE` command by using C# `StreamReader`
 
 ### Method 1: Using CMD Shell with File Redirection
 
@@ -167,12 +170,14 @@ mysql.exe -u root -pmyrootpassword --database=shop_expresso < "C:\backup.sql"
 Include additional options for more control:
 
 ```bash
-mysql.exe -u {username} -p{password} -h {host} -P {port} --default-character-set={charset} --database={target_database} < {sql_file}
+mysql.exe -u {username} -p{password} -h {host} -P {port} --default-character-set={charset}
+          --database={target_database} < {sql_file}
 ```
 
 **Example:**
 ```bash
-mysql.exe -u root -pmypassword -h localhost -P 3306 --default-character-set=utf8mb4 --database=shop_expresso < "C:\backup.sql"
+mysql.exe -u root -pmypassword -h localhost -P 3306 --default-character-set=utf8mb4
+          --database=shop_expresso < "C:\backup.sql"
 ```
 
 #### Using a Config File
