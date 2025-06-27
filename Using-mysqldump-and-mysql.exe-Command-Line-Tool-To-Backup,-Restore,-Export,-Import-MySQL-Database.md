@@ -237,31 +237,21 @@ using (var process = Process.Start(processStartInfo))
 
 ### Method 2: Running mysql.exe Directly with SOURCE Command
 
-Instead of using CMD shell redirection, you can run **mysql.exe** directly and use the `SOURCE` command to load the SQL file. This approach relies on **mysql.exe**'s internal C/C++ file I/O operations. Each argument passed to **mysql.exe** must be individually wrapped in double quotes, but sub-arguments (e.g., file paths) should not include additional quotes.
+Instead of using CMD shell redirection, you can run **mysql.exe** directly and use the `SOURCE` command to load the SQL file. This approach relies on **mysql.exe**'s internal file I/O operations. Each argument passed to **mysql.exe** must be individually wrapped in double quotes, but sub-arguments (e.g., file paths) should not include additional quotes.
 
-```
-mysql.exe "...argument1..." "...argument2..." "...argument3..."
-
+```bash
 mysql.exe "--defaults-extra-file={fileConfig}" "--database={database}" "--execute=SOURCE {file_sql}"
-
-Example:
-
-mysql.exe "--defaults-extra-file=C:\my daily backup\my.ini"
-          "--database=shop_expresso"
-          "--execute=SOURCE C:\mysql\backup\daily backup 2025-06-27/backup.sql"
-          
-Important: No double quote in argument
-          
-Correct >> "--defaults-extra-file=C:\path to\the config file\my.ini"
-Wrong   >> "--defaults-extra-file="C:\path to\the config file\my.ini""
-
-Note:
-
---execute=SOURCE {file_sql}   << might attempt to read binary file, if you allow it to
---execute=SOURCE '{file_sql}' << might not allowed to read binary file
-
-either way, both read text file normally
 ```
+
+**Example:**
+```bash
+mysql.exe "--defaults-extra-file=C:\my daily backup\my.ini" "--database=shop_expresso" "--execute=SOURCE C:\mysql\backup\daily backup 2025-06-27\backup.sql"
+```
+
+**Important Notes:**
+- **Correct Syntax:** `--defaults-extra-file=C:\path\to\config\my.ini`
+- **Incorrect Syntax:** `--defaults-extra-file="C:\path\to\config\my.ini"`
+- The `--execute=SOURCE {file_sql}` command may attempt to read binary files if not properly validated. Using quotes around the file path (e.g., `'file_sql'`) may restrict binary file reading, but both approaches work for text files.
 
 #### C# Implementation
 
@@ -303,7 +293,7 @@ using (var process = Process.Start(processStartInfo))
 
 ### Method 3: Executing mysql.exe Directly Without SOURCE Command
 
-An alternative approach is to use C#’s `StreamReader` to read the SQL file and feed its content directly to **mysql.exe**’s standard input. This method avoids the `SOURCE` command.
+An alternative approach is to use C#’s `StreamReader` to read the SQL file and feed its content directly to **mysql.exe**’s standard input. This method avoids the `SOURCE` command and is memory-efficient for large files.
 
 #### C# Implementation
 
@@ -365,8 +355,9 @@ using (var process = Process.Start(processStartInfo))
 This guide covers the essentials of using **mysqldump** and **mysql.exe** for MySQL database backup and restore operations, with a focus on secure and efficient C# implementations. Key points include:
 - Using configuration files to avoid exposing sensitive credentials.
 - Multiple methods for restoring databases, including CMD shell redirection, the `SOURCE` command, and direct streaming via C#.
+- Memory-efficient handling of large SQL files using buffered streaming.
 
-Thank you for reading, and happy coding!
+For additional tools, explore [MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net) for a C# open-source alternative. Thank you for reading, and happy coding!
 
 ---
 
