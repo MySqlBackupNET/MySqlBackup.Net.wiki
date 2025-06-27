@@ -12,12 +12,12 @@ The **mysqldump.exe** tool is MySQL's built-in utility for exporting or backing 
 
 ### Basic Usage
 
-```bash
+```
 mysqldump.exe -u {user} -p{password} {database} --result-file="{output_file}"
 ```
 
 **Example:**
-```bash
+```
 mysqldump.exe -u root -pmyrootpassword shop_expresso --result-file="C:\output.sql"
 ```
 
@@ -25,13 +25,13 @@ mysqldump.exe -u root -pmyrootpassword shop_expresso --result-file="C:\output.sq
 
 For more control, you can include additional parameters like host, port, character set, routines, and events.
 
-```bash
+```
 mysqldump.exe -u {user} -p{password} -h {host} -P {port} --default-character-set={charset}
               --routines --events {database} --result-file="{output_file}"
 ```
 
 **Example:**
-```bash
+```
 mysqldump.exe -u root -pmyrootpassword -h localhost -P 3306 --default-character-set=utf8mb4
               --routines --events shop_expresso --result-file="C:\output.sql"
 ```
@@ -56,18 +56,18 @@ Save it to a temporary location, such as:
 
 Then, execute **mysqldump** with the config file:
 
-```bash
+```
 mysqldump.exe --defaults-file="{config_file}" --routines --events {database} --result-file="{output_file}"
 ```
 
 **or**
 
-```bash
+```
 mysqldump.exe --defaults-extra-file="{config_file}" --routines --events {database} --result-file="{output_file}"
 ```
 
 **Example:**
-```bash
+```
 mysqldump.exe --defaults-file="C:\my.ini" --routines --events shop_expresso --result-file="C:\output.sql"
 mysqldump.exe --defaults-extra-file="C:\my.ini" --routines --events shop_expresso --result-file="C:\output.sql"
 ```
@@ -157,25 +157,25 @@ The **mysql.exe** command-line tool can restore (or import) a database in two pr
 
 This method uses the shell's `<` operator to feed the SQL file content to **mysql.exe**.
 
-```bash
+```
 mysql.exe -u {username} -p{password} --database={target_database} < {sql_file}
 ```
 
 **Example:**
-```bash
+```
 mysql.exe -u root -pmyrootpassword --database=shop_expresso < "C:\backup.sql"
 ```
 
 #### Advanced Usage
 Include additional options for more control:
 
-```bash
+```
 mysql.exe -u {username} -p{password} -h {host} -P {port} --default-character-set={charset}
           --database={target_database} < {sql_file}
 ```
 
 **Example:**
-```bash
+```
 mysql.exe -u root -pmypassword -h localhost -P 3306 --default-character-set=utf8mb4
           --database=shop_expresso < "C:\backup.sql"
 ```
@@ -183,19 +183,19 @@ mysql.exe -u root -pmypassword -h localhost -P 3306 --default-character-set=utf8
 #### Using a Config File
 To avoid exposing passwords, use a config file (as shown in the backup section):
 
-```bash
+```
 mysql.exe --defaults-file="C:\mysql\my.ini" --database=shop_expresso < "C:\backup.sql"
 ```
 
 **or**
 
-```bash
+```
 mysql.exe --defaults-extra-file="C:\mysql\my.ini" --database=shop_expresso < "C:\backup.sql"
 ```
 
 Since the `<` operator is a shell feature (not part of **mysql.exe**), you must run **mysql.exe** through `cmd.exe`. The entire command, including **mysql.exe** and its arguments, is passed as a single argument to `cmd.exe` using the `/C` flag:
 
-```bash
+```
 cmd.exe /C ""C:\mysql 8.1\bin\mysql.exe" --defaults-extra-file="C:\mysql\my.ini" 
              --database=shop_expresso < "C:\backup.sql""
 ```
@@ -241,21 +241,29 @@ using (var process = Process.Start(processStartInfo))
 
 Instead of using CMD shell redirection, you can run **mysql.exe** directly and use the `SOURCE` command to load the SQL file. This approach relies on **mysql.exe**'s internal C/C++ file I/O operations. Each argument passed to **mysql.exe** must be individually wrapped in double quotes, but sub-arguments (e.g., file paths) should not include additional quotes.
 
-```bash
+```
+mysql.exe "...argument1..." "...argument2..." "...argument3..."
+
 mysql.exe "--defaults-extra-file={fileConfig}" "--database={database}" "--execute=SOURCE {file_sql}"
-```
 
-**Example:**
-```bash
-mysql.exe "--defaults-extra-file=C:\my daily backup\my.ini" 
+Example:
+
+mysql.exe "--defaults-extra-file=C:\my daily backup\my.ini"
           "--database=shop_expresso"
-          "--execute=SOURCE C:\mysql\backup\daily backup 2025-06-27\backup.sql"
-```
+          "--execute=SOURCE C:\mysql\backup\daily backup 2025-06-27/backup.sql"
+          
+Important: No double quote in argument
+          
+Correct >> "--defaults-extra-file=C:\path to\the config file\my.ini"
+Wrong   >> "--defaults-extra-file="C:\path to\the config file\my.ini""
 
-**Important Notes:**
-- **Correct Syntax:** `--defaults-extra-file=C:\path\to\config\my.ini`
-- **Incorrect Syntax:** `--defaults-extra-file="C:\path\to\config\my.ini"`
-- The `--execute=SOURCE {file_sql}` command may attempt to read binary files if not properly validated. Using quotes around the file path (e.g., `'file_sql'`) may restrict binary file reading, but both approaches work for text files.
+Note:
+
+--execute=SOURCE {file_sql}   << might attempt to read binary file, if you allow it to
+--execute=SOURCE '{file_sql}' << might not allowed to read binary file
+
+either way, both read text file normally
+```
 
 #### C# Implementation
 
