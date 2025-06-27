@@ -196,7 +196,8 @@ mysql.exe --defaults-extra-file="C:\mysql\my.ini" --database=shop_expresso < "C:
 Since the `<` operator is a shell feature (not part of **mysql.exe**), you must run **mysql.exe** through `cmd.exe`. The entire command, including **mysql.exe** and its arguments, is passed as a single argument to `cmd.exe` using the `/C` flag:
 
 ```bash
-cmd.exe /C ""C:\mysql 8.1\bin\mysql.exe" --defaults-extra-file="C:\mysql\my.ini" --database=shop_expresso < "C:\backup.sql""
+cmd.exe /C ""C:\mysql 8.1\bin\mysql.exe" --defaults-extra-file="C:\mysql\my.ini" 
+             --database=shop_expresso < "C:\backup.sql""
 ```
 
 #### C# Implementation
