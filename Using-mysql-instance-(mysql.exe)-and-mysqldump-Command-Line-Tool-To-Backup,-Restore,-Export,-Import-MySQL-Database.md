@@ -2,8 +2,6 @@
 
 Welcome to this comprehensive guide on using MySQL's built-in command-line tools, **mysqldump** and **mysql.exe**, for backing up and restoring MySQL databases. This guide is tailored for developers seeking to implement secure and efficient database backup and restore operations, particularly in a C# environment. Your feedback and reviews are highly appreciated—thank you in advance!
 
-For an open-source C# backup tool, check out [MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net). This article is adapted from the original post at [adriancs.com](https://adriancs.com/mysql/1741/c-using-mysql-instance-mysql-exe-and-mysqldump-command-line-tool-to-backup-restore-export-import-mysql-database/).
-
 ---
 
 ## Backup / Export Using mysqldump
