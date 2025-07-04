@@ -5,3 +5,21 @@
 Content:
 
 * [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced)
+* [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log)
+* [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value)
+* [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table)
+* [Example of Using in MemoryStream, Zip and ASP.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Example-of-Using-in-MemoryStream,-Zip-and-ASP.NET)
+* [Export Each Table As Separate SQL Backup File](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Export-Each-Table-As-Separate-SQL-Backup-File)
+* [Frequently Asked Questions (FAQ) Commonly Seen Error](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Frequently-Asked-Questions-(FAQ)---Commonly-Seen-Error)
+* [How to Add This Library into Your Project](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project)
+* [Packets larger than max_allowed_packet are not allowed](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed)
+* [Performance Benchmark (MySqlDump vs MySqlBackup.NET)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlDump-vs-MySqlBackup.NET))
+* [Running in CentOS (Linux)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux))
+* [Table or Column's name wrapped with double quotes in stead of single quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
+* [Using Encryption and Compression](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Encryption-and-Compression)
+* [Using Progress Report With Export Backup](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
+* [Using Progress Report With Import Restore](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Import-Restore)
+
+Other:
+
+* [Using mysqldump and mysql.exe Command Line Tool To Backup, Restore, Export, Import MySQL Database](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-mysqldump-and-mysql.exe-Command-Line-Tool-To-Backup,-Restore,-Export,-Import-MySQL-Database)
