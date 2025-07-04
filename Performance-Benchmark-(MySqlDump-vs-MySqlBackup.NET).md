@@ -2,6 +2,21 @@
 
 ![mysqlbackup.net benchmark report 2025-07-04](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-benchmark-2025-07-04.png)
 
+Note: Start from v2.6, MySqlBackup.NET is running in parallel mode by default.
+
+```csharp
+using (var conn = new MySqlConnection(constr))
+using (var cmd = conn.CreateCommand())
+using (var mb = new MySqlBackup(cmd))
+{
+    conn.Open();
+
+    // enabled by default in 2.6, turn off this to run in legacy single thread
+    mb.ExportInfo.EnableParallelProcessing = true;
+    mb.ExportToFile(@"C:\backup.sql");
+}
+```
+
 ## Disk I/O Activity Observation
 
 The following tesk carried out on the following parameters:
