@@ -1,9 +1,10 @@
-**V2.6 - July 4, 2025**
+**V2.6.1 - July 4, 2025**
 
 * **[MAJOR NEW FEATURE]** Introducing **Parallel Processing** for export operations! New `ExportInformations.EnableParallelProcessing` property (default: `true`) enables multi-threaded export processing using a 3-phase pipeline architecture for significantly improved performance on large datasets.
 * **[NEW FEATURE]** Enhanced **Table Column Value Adjustments** system replacing the previous `AdjustColumnValue` delegate. New `TableColumnValueAdjustments` property provides table and column-specific value adjustment functions with better performance and flexibility. Use `AddTableColumnValueAdjustment(tableName, columnName, adjustFunc)` helper method for easy configuration.
 * **[NEW FEATURE]** **UTC Timezone Management** - New `ExportInformations.SetTimeZoneUTC` property (default: `true`) automatically handles timezone settings during export to ensure consistent timestamp values, preventing timezone-related data shifts during import.
 * **[NEW FEATURE]** **Table Locking Support** - New `ExportInformations.EnableLockTablesWrite` property allows enabling `LOCK TABLES WRITE` during export operations for enhanced data consistency in concurrent environments.
+* **[NEW FEATURE]** **Exclude Rows For Tables** - New `ExportInformations.ExcludeRowsForTables` property allows disabling export rows for specific tables.
 * **[PERFORMANCE]** **Optimized Stream Handling** - Completely rewritten stream and buffer management with intelligent buffer sizing based on `MaxSqlLength` settings. Improved memory usage and I/O performance for large exports.
 * **[PERFORMANCE]** **Enhanced Byte Counting** - New `QueryExpress.EstimateByteCount()` method provides accurate byte length calculations for better SQL statement size management, preventing `max_allowed_packet` issues.
 * **[IMPROVEMENT]** **Better Error Handling** - Improved exception messages with more descriptive error details and better validation for connection states and parameters.
