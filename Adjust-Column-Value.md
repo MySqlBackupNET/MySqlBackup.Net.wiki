@@ -146,8 +146,6 @@ backup.ExportInfo.AddTableColumnValueAdjustment("users", "name", value => {
 ### Full Implementation with External Method Declaration
 
 ```csharp
-using MySqlConnector;
-
 public class DatabaseBackupExample
 {
     public void ExportWithAdjustments()
@@ -203,8 +201,6 @@ public class DatabaseBackupExample
 ### Full Implementation with Inline Lambda Expressions
 
 ```csharp
-using MySqlConnector;
-
 public class DatabaseBackupExample
 {
     public void ExportWithAdjustments()
