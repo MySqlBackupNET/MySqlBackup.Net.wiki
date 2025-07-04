@@ -57,8 +57,6 @@ This transformation occurs during the export process without modifying the origi
 Column value adjustments are configured through the `ExportInformations.AddTableColumnValueAdjustment()` method:
 
 ```csharp
-using MySqlConnector;
-
 // Configure the backup instance
 var backup = new MySqlBackup(command);
 
