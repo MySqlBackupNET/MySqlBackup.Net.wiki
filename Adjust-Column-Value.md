@@ -26,6 +26,32 @@ Originally contributed by [Tyler Pflueger (tpflueger)](https://github.com/tpflue
 
 ## Implementation
 
+### Before and After Comparison
+
+To demonstrate the effect of column value adjustments, here's a comparison of SQL output:
+
+#### Before (Original Data):
+```sql
+INSERT INTO `users` (`id`, `name`, `email`) VALUES
+(1, 'Jennifer Wilson', 'jennifer.wilson@innovatetech.com'),
+(2, 'Sarah Mitchell', 'sarah.mitchell@marssen.com'),
+(3, 'Michael Chen', 'michael.chen@wendysam.com');
+```
+
+#### After (With Column Value Adjustments Applied):
+```sql
+INSERT INTO `users` (`id`, `name`, `email`) VALUES
+(1, 'Jen************son', 'jen*****@innovatetech.com'),
+(2, 'Sar************ell', 'sar*****@marssen.com'),
+(3, 'Mic************hen', 'mic*****@wendysam.com');
+```
+
+As demonstrated above, the adjustment functions have:
+- **Masked names**: Showing first 3 characters + 12 asterisks + last 3 characters
+- **Masked emails**: Showing first 3 characters of local part + asterisks + full domain
+
+This transformation occurs during the export process without modifying the original database, ensuring data privacy while maintaining the structural integrity of the exported SQL statements.
+
 ### Basic Setup
 
 Column value adjustments are configured through the `ExportInformations.AddTableColumnValueAdjustment()` method:
@@ -114,32 +140,6 @@ backup.ExportInfo.AddTableColumnValueAdjustment("users", "name", value => {
         : new string('*', name.Length);
 });
 ```
-
-### Before and After Comparison
-
-To demonstrate the effect of column value adjustments, here's a comparison of SQL output:
-
-#### Before (Original Data):
-```sql
-INSERT INTO `users` (`id`, `name`, `email`) VALUES
-(1, 'Jennifer Wilson', 'jennifer.wilson@innovatetech.com'),
-(2, 'Sarah Mitchell', 'sarah.mitchell@marssen.com'),
-(3, 'Michael Chen', 'michael.chen@wendysam.com');
-```
-
-#### After (With Column Value Adjustments Applied):
-```sql
-INSERT INTO `users` (`id`, `name`, `email`) VALUES
-(1, 'Jen************son', 'jen*****@innovatetech.com'),
-(2, 'Sar************ell', 'sar*****@marssen.com'),
-(3, 'Mic************hen', 'mic*****@wendysam.com');
-```
-
-As demonstrated above, the adjustment functions have:
-- **Masked names**: Showing first 3 characters + 12 asterisks + last 3 characters
-- **Masked emails**: Showing first 3 characters of local part + asterisks + full domain
-
-This transformation occurs during the export process without modifying the original database, ensuring data privacy while maintaining the structural integrity of the exported SQL statements.
 
 ## Complete Code Examples
 
