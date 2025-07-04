@@ -1,3 +1,31 @@
+# Performance Benchmark - MySqlBackup.NET vs mysqldump vs mysql.exe
+
+![mysqlbackup.net benchmark report 2025-07-04](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-benchmark-2025-07-04.png)
+
+## Disk I/O Activity Observation
+
+The following tesk carried out on the following parameters:
+```
+Intel Core i7-4770S (3.10GHz) 4 core 8 thread
+16GB RAM DDR3 1600 MHz
+SSD Samsung 870 Evo 500GB
+Windows 10 Pro x64
+InnoDB: 3 tables
+Database Size: 312 MB
+Total Rows: 300000
+MySqlDump: 8.0.34 (Export)
+MySql: 8.0.34 (Import)
+All processes run through Windows IIS ASP.NET WebForms, .NET Framework 4.8, App Built in Release Profile
+```
+
+| Disk | Description |
+|------|-------------|
+|![backup mysqlbackup.net disk performance](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-export-single-thread.png) | **Backup/Export - MySqlBackup.NET - Single Thread**<br><br> The disk I/O activity reach 100% around 8-10 seconds at start and then later fall down to 15% |
+|![backup mysqlbackup disk performance parallel](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-export-parallel.png) | **Backup/Export - MySqlBackup.NET - Parallel Processing**<br><br> The disk I/O activity reach 100% around 5 seconds at start and then later fall down to 30%. |
+|![backup mysqldump](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqldump-export.png) | **Backup/Export - mysqldump.exe**<br><br> mysqldump did not experience an initial spike. It moves up and down between 20% - 40% disk I/O operations. |
+|![restore mysqlbackup.net disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-import.png) | **Restore/Import - MySqlBackup.NET**<br><br>Progressing steadily at 50% the whole process |
+|![restore mysql.exe disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlexe-import.png) | **Restore/Import - mysql.exe**<br><br>Progressing steadily at 50% the whole process |
+----
 Date: Sep 24, 2021
 
 This benchmark test was carried out in the following setup/environment/parameters:
