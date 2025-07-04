@@ -10,7 +10,6 @@
 * **[IMPROVEMENT]** **Better Error Handling** - Improved exception messages with more descriptive error details and better validation for connection states and parameters.
 * **[IMPROVEMENT]** **Enhanced Import Progress Tracking** - Improved byte counting accuracy for import progress reporting, with better support for seekable and non-seekable streams.
 * **[IMPROVEMENT]** **SQL Identifier Escaping** - New `QueryExpress.EscapeIdentifier()` method ensures proper escaping of database, table, and column names containing special characters throughout the codebase.
-* **[IMPROVEMENT]** **Namespace Migration** - Migrated from `MySqlConnector` namespace to `MySql.Data.MySqlClient` for better compatibility with the official MySQL connector.
 * **[IMPROVEMENT]** **Optimized StringBuilder Usage** - Centralized StringBuilder management with intelligent capacity allocation to reduce memory allocations and improve performance.
 * **[IMPROVEMENT]** **Enhanced Documentation** - Updated XML documentation with clearer descriptions, parameter validation details, and usage examples.
 * **[IMPROVEMENT]** **Better Resource Management** - Improved disposal patterns for parallel processing resources and enhanced cleanup of background tasks.
