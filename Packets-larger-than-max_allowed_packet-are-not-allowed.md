@@ -29,7 +29,9 @@ INSERT INTO member(code,name,age) VALUES
 ('F1','Boo',21);
 ```
 
-While the above query contains 144 characters, combining multiple large `INSERT` statements can easily reach the default `max_allowed_packet` limit of **1MB** (1,048,576 bytes).
+While the above query contains 144 characters, combining multiple large `INSERT` statements can easily reach the `max_allowed_packet` limit.
+
+**Default Value:** The default `max_allowed_packet` value is **64MB** (67,108,864 bytes) in MySQL 8.0 and later versions. Earlier versions of MySQL had lower default values (typically 1MB or 16MB).
 
 ## Solution Methods
 
@@ -37,9 +39,9 @@ While the above query contains 144 characters, combining multiple large `INSERT`
 
 You can adjust the `max_allowed_packet` value using SQL commands during runtime.
 
-**Set limit to 32MB:**
+**Set limit to 128MB:**
 ```sql
-SET GLOBAL max_allowed_packet=32*1024*1024;
+SET GLOBAL max_allowed_packet=128*1024*1024;
 ```
 
 **Set limit to 1GB (maximum allowed value):**
@@ -49,7 +51,7 @@ SET GLOBAL max_allowed_packet=1024*1024*1024;
 
 **For session-specific changes:**
 ```sql
-SET SESSION max_allowed_packet=1024*1024*1024;
+SET SESSION max_allowed_packet=128*1024*1024;
 ```
 
 **Important considerations:**
@@ -65,7 +67,7 @@ using (var cmd = conn.CreateCommand())
 {
     conn.Open();
     
-    cmd.CommandText = "SET SESSION max_allowed_packet=32*1024*1024;";
+    cmd.CommandText = "SET SESSION max_allowed_packet=128*1024*1024;";
     cmd.ExecuteNonQuery();
     
     // Configuration is now active for this session
@@ -84,13 +86,13 @@ For permanent configuration changes, modify the MySQL configuration file.
    - **Unix/Linux:** `/etc/mysql/my.cnf`
 3. Add or modify the following line under the `[mysqld]` section:
    ```ini
-   max_allowed_packet=32M
+   max_allowed_packet=128M
    ```
 4. Restart the MySQL server service
 
 This method provides a permanent solution that persists across server restarts.
 
-**Reference:** [MySQL Configuration Files Documentation](https://dev.mysql.com/doc/refman/8.0/en/option-files.html)
+**Reference:** [[MySQL Configuration Files Documentation](https://dev.mysql.com/doc/refman/8.0/en/option-files.html)](https://dev.mysql.com/doc/refman/8.0/en/option-files.html)
 
 ### Method 3: MySqlBackup.NET Library Configuration
 
@@ -103,7 +105,7 @@ using (var cmd = conn.CreateCommand())
 using (var mb = new MySqlBackup(cmd))
 {
     conn.Open();
-    mb.ExportInfo.MaxSqlLength = 1024 * 1024; // 1MB limit
+    mb.ExportInfo.MaxSqlLength = 64 * 1024 * 1024; // 64MB limit
     mb.ExportToFile(filePath);
 }
 ```
@@ -127,4 +129,4 @@ The `max_allowed_packet` value is typically managed by the MySQL server administ
 ## Additional Resources
 
 For comprehensive information about MySQL packet size limitations and troubleshooting, refer to the official MySQL documentation:
-- [MySQL Packet Too Large Error](http://dev.mysql.com/doc/refman/5.7/en/packet-too-large.html)
+- [[MySQL Packet Too Large Error](http://dev.mysql.com/doc/refman/5.7/en/packet-too-large.html)](http://dev.mysql.com/doc/refman/5.7/en/packet-too-large.html)
