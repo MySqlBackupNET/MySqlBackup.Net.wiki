@@ -2,9 +2,9 @@
 
 ## Overview
 
-The Column Value Adjustment feature, introduced in MySqlBackup.NET v2.3.9, enables developers to dynamically transform column values during MySQL database exports without modifying the source data. This powerful capability allows for real-time data processing, formatting, masking, and custom transformations as part of the export workflow.
+The Column Value Adjustment feature enables developers to dynamically transform column values during MySQL database exports without modifying the source data. This powerful capability allows for real-time data processing, formatting, masking, and custom transformations as part of the export workflow.
 
-This feature was originally introduced in v2.3.9 through the contributions of [Tyler Pflueger (tpflueger)](https://github.com/tpflueger) via [pull request #113](https://github.com/MySqlBackupNET/MySqlBackup.Net/pull/113). The implementation has been significantly enhanced and rewritten in v2.6 for improved performance and usability.
+Originally contributed by [Tyler Pflueger (tpflueger)](https://github.com/tpflueger) via [pull request #113](https://github.com/MySqlBackupNET/MySqlBackup.Net/pull/113), the feature has evolved significantly since its introduction in v2.3.9, with the implementation being completely rewritten in v2.6 for improved performance and usability.
 
 ## Key Benefits
 
