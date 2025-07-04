@@ -150,6 +150,25 @@ using MySqlConnector;
 
 public class DatabaseBackupExample
 {
+    public void ExportWithAdjustments()
+    {
+        string constr = "server=localhost;user=root;pwd=1234;database=test1;convertzerodatetime=true;";
+        string filePath = @"C:\backup.sql";
+
+        using (var conn = new MySqlConnection(constr))
+        using (var cmd = conn.CreateCommand())
+        using (var mb = new MySqlBackup(cmd))
+        {
+            conn.Open();
+            
+            // Add column adjustment rules using method references
+            mb.ExportInfo.AddTableColumnValueAdjustment("users", "email", MaskEmail);
+            mb.ExportInfo.AddTableColumnValueAdjustment("users", "name", MaskName);
+            
+            mb.ExportToFile(filePath);
+        }
+    }
+
     // Define adjustment methods explicitly
     public object MaskEmail(object value)
     {
@@ -177,25 +196,6 @@ public class DatabaseBackupExample
         return name.Length >= 6 
             ? $"{name.Substring(0, 3)}************{name.Substring(name.Length - 3)}"
             : new string('*', name.Length);
-    }
-
-    public void ExportWithAdjustments()
-    {
-        string constr = "server=localhost;user=root;pwd=1234;database=test1;convertzerodatetime=true;";
-        string filePath = @"C:\backup.sql";
-
-        using (var conn = new MySqlConnection(constr))
-        using (var cmd = conn.CreateCommand())
-        using (var mb = new MySqlBackup(cmd))
-        {
-            conn.Open();
-            
-            // Add column adjustment rules using method references
-            mb.ExportInfo.AddTableColumnValueAdjustment("users", "email", MaskEmail);
-            mb.ExportInfo.AddTableColumnValueAdjustment("users", "name", MaskName);
-            
-            mb.ExportToFile(filePath);
-        }
     }
 }
 ```
