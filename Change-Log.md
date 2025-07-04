@@ -1,3 +1,27 @@
+**V2.6 - July 4, 2025**
+
+* **[MAJOR NEW FEATURE]** Introducing **Parallel Processing** for export operations! New `ExportInformations.EnableParallelProcessing` property (default: `true`) enables multi-threaded export processing using a 3-phase pipeline architecture for significantly improved performance on large datasets.
+* **[NEW FEATURE]** Enhanced **Table Column Value Adjustments** system replacing the previous `AdjustColumnValue` delegate. New `TableColumnValueAdjustments` property provides table and column-specific value adjustment functions with better performance and flexibility. Use `AddTableColumnValueAdjustment(tableName, columnName, adjustFunc)` helper method for easy configuration.
+* **[NEW FEATURE]** **UTC Timezone Management** - New `ExportInformations.SetTimeZoneUTC` property (default: `true`) automatically handles timezone settings during export to ensure consistent timestamp values, preventing timezone-related data shifts during import.
+* **[NEW FEATURE]** **Table Locking Support** - New `ExportInformations.EnableLockTablesWrite` property allows enabling `LOCK TABLES WRITE` during export operations for enhanced data consistency in concurrent environments.
+* **[PERFORMANCE]** **Optimized Stream Handling** - Completely rewritten stream and buffer management with intelligent buffer sizing based on `MaxSqlLength` settings. Improved memory usage and I/O performance for large exports.
+* **[PERFORMANCE]** **Enhanced Byte Counting** - New `QueryExpress.EstimateByteCount()` method provides accurate byte length calculations for better SQL statement size management, preventing `max_allowed_packet` issues.
+* **[IMPROVEMENT]** **Better Error Handling** - Improved exception messages with more descriptive error details and better validation for connection states and parameters.
+* **[IMPROVEMENT]** **Enhanced Import Progress Tracking** - Improved byte counting accuracy for import progress reporting, with better support for seekable and non-seekable streams.
+* **[IMPROVEMENT]** **SQL Identifier Escaping** - New `QueryExpress.EscapeIdentifier()` method ensures proper escaping of database, table, and column names containing special characters throughout the codebase.
+* **[IMPROVEMENT]** **Namespace Migration** - Migrated from `MySqlConnector` namespace to `MySql.Data.MySqlClient` for better compatibility with the official MySQL connector.
+* **[IMPROVEMENT]** **Optimized StringBuilder Usage** - Centralized StringBuilder management with intelligent capacity allocation to reduce memory allocations and improve performance.
+* **[IMPROVEMENT]** **Enhanced Documentation** - Updated XML documentation with clearer descriptions, parameter validation details, and usage examples.
+* **[IMPROVEMENT]** **Better Resource Management** - Improved disposal patterns for parallel processing resources and enhanced cleanup of background tasks.
+* **[FIX]** **Character Set Handling** - Fixed issues with character set detection and improved fallback to UTF8MB4 when database character set is not detected.
+* **[FIX]** **Delimiter Validation** - Added proper validation for script delimiters to prevent configuration errors.
+* **[FIX]** **Import Stream Handling** - Fixed stream position tracking and improved handling of different stream types during import operations.
+* **[BREAKING CHANGE]** The `AdjustColumnValue` delegate has been replaced with the more powerful `TableColumnValueAdjustments` system. Projects using the old delegate will need to migrate to the new system.
+
+This release represents a major performance and functionality upgrade, with particular focus on handling large datasets efficiently through parallel processing while maintaining backward compatibility for most use cases. The new timezone management ensures data integrity across different server configurations.
+
+For more information about the new features and migration guide, please visit the project documentation at the GitHub repository.
+
 **V2.3.9 - March 12, 2025**
 
 * Introducing the `AdjustColumnValue` feature in `ExportInformations`. This new delegate `(Func<ColumnWithValue, object>)` allows users to dynamically modify column values during export. Paired with the new `ColumnWithValue` class (in `MySqlConnector.InfoObjects`), it provides table name, column name, data type, and value details for custom transformations. Ideal for data masking, formatting, or conditional adjustments, this enhances flexibility while maintaining default behavior when unused.
