@@ -1,5 +1,7 @@
 # Performance Benchmark - MySqlBackup.NET vs mysqldump vs mysql.exe
 
+Report Date: July 4th, 2025
+
 ![mysqlbackup.net benchmark report 2025-07-04](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-benchmark-2025-07-04.png)
 
 Note: Start from v2.6, MySqlBackup.NET is running in parallel mode by default.
@@ -33,14 +35,18 @@ MySql: 8.0.34 (Import)
 All processes run through Windows IIS ASP.NET WebForms, .NET Framework 4.8, App Built in Release Profile
 ```
 
+Report Date: July 4th, 2025
+
 | Disk | Description |
 |------|-------------|
-|![backup mysqlbackup.net disk performance](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-export-single-thread.png) | **Backup/Export - MySqlBackup.NET - Single Thread**<br><br> The initial disk I/O activity reach 100% around 10 seconds at start and then later fall down to 15%<br><br>This is the slowest but yet surprisingly it is quite busy with the disk activity. Wondering what is it doing on the disk. |
-|![backup mysqlbackup disk performance parallel](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-export-parallel.png) | **Backup/Export - MySqlBackup.NET - Parallel Processing**<br><br> The initial disk I/O activity reach 100% around 5 seconds at start and then later fall down to 30%.<br><br>This has shorter time of disk activity spike. |
-|![backup mysqldump](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqldump-export.png) | **Backup/Export - mysqldump.exe**<br><br> mysqldump did not experience an initial spike. It moves up and down between 20% - 40% disk I/O operations.<br><br>This is the fastest and also the least resource utilization. That is a surprise. |
-|![restore mysqlbackup.net disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-import.png) | **Restore/Import - MySqlBackup.NET**<br><br>Progressing steadily at 50% the whole process |
-|![restore mysql.exe disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlexe-import.png) | **Restore/Import - mysql.exe**<br><br>Progressing steadily at 50% the whole process |
+|![backup mysqlbackup.net disk performance](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-export-single-thread.png) | **Backup/Export - MySqlBackup.NET - Single Thread**<br><br> The initial disk I/O activity reaches 100% around 10 seconds at startup and then falls to 15%.<br><br>This is the slowest method, but surprisingly it shows quite busy disk activity. It's unclear what intensive disk operations are occurring during this process. |
+|![backup mysqlbackup disk performance parallel](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-export-parallel.png) | **Backup/Export - MySqlBackup.NET - Parallel Processing**<br><br> The initial disk I/O activity reaches 100% around 5 seconds at startup and then falls to 30%.<br><br>This shows a shorter duration of disk activity spikes compared to single-threaded processing. |
+|![backup mysqldump](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqldump-export.png) | **Backup/Export - mysqldump.exe**<br><br> mysqldump does not experience an initial spike. It fluctuates between 20% - 40% disk I/O operations throughout the process.<br><br>This is the fastest method with the lowest resource utilization, which is surprising. |
+|![restore mysqlbackup.net disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-import.png) | **Restore/Import - MySqlBackup.NET**<br><br>Maintains steady progress at 50% disk I/O throughout the entire process. |
+|![restore mysql.exe disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlexe-import.png) | **Restore/Import - mysql.exe**<br><br>Maintains steady progress at 50% disk I/O throughout the entire process. |
+
 ----
+## Old benchmark report
 Date: Sep 24, 2021
 
 This benchmark test was carried out in the following setup/environment/parameters:
