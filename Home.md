@@ -19,6 +19,7 @@ Content:
 * [Using Encryption and Compression](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Encryption-and-Compression) - Updated: July 5th, 2025
 * [Using Progress Report With Export Backup](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
 * [Using Progress Report With Import Restore](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Import-Restore)
+* [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
 
 Other:
 
