@@ -1,6 +1,6 @@
 # Performance Benchmark - MySqlBackup.NET vs mysqldump vs mysql.exe
-
-Report Date: July 4th, 2025
+----
+## Date: July 4th, 2025 - Based on v2.6/v2.6.1
 
 ![mysqlbackup.net benchmark report 2025-07-04](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-benchmark-2025-07-04.png)
 
@@ -19,7 +19,7 @@ using (var mb = new MySqlBackup(cmd))
 }
 ```
 
-## Disk I/O Activity Observation
+**Disk I/O Activity Observation**
 
 The following tesk carried out on the following parameters:
 ```
@@ -35,8 +35,6 @@ MySql: 8.0.34 (Import)
 All processes run through Windows IIS ASP.NET WebForms, .NET Framework 4.8, App Built in Release Profile
 ```
 
-Report Date: July 4th, 2025
-
 | Disk | Description |
 |------|-------------|
 |![backup mysqlbackup.net disk performance](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-export-single-thread.png) | **Backup/Export - MySqlBackup.NET - Single Thread**<br><br> The initial disk I/O activity reaches 100% around 10 seconds at startup and then falls to 15%.<br><br>This is the slowest method, but surprisingly it shows quite busy disk activity. It's unclear what intensive disk operations are occurring during this process. |
@@ -46,8 +44,7 @@ Report Date: July 4th, 2025
 |![restore mysql.exe disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlexe-import.png) | **Restore/Import - mysql.exe**<br><br>Maintains steady progress at 50% disk I/O throughout the entire process. |
 
 ----
-## Old benchmark report
-Date: Sep 24, 2021
+## Date: Sep 24, 2021 - Based on v2.3.6
 
 This benchmark test was carried out in the following setup/environment/parameters:
 * OS: Windows 10 Pro x64 (version 21H1, build: 19043.1237)
