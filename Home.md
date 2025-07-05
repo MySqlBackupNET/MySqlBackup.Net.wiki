@@ -23,4 +23,4 @@ Content:
 
 Other:
 
-* [Using mysqldump and mysql.exe Command Line Tool To Backup, Restore, Export, Import MySQL Database](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-mysqldump-and-mysql.exe-Command-Line-Tool-To-Backup,-Restore,-Export,-Import-MySQL-Database) - Updated: July 4th, 2025
+* [Using mysqldump and mysql.exe Command Line Tool To Backup, Restore, Export, Import MySQL Database](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-mysqldump-and-mysql.exe-Command-Line-Tool-To-Backup,-Restore,-Export,-Import-MySQL-Database)<br> - Updated: July 4th, 2025
