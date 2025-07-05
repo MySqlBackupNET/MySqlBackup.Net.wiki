@@ -23,7 +23,7 @@ using (var mb = new MySqlBackup(cmd))
 
 **Disk I/O Activity Observation**
 
-The following tesk carried out on the following parameters:
+The following test carried out on the following parameters:
 ```
 Intel Core i7-4770S (3.10GHz) 4 core 8 thread
 16GB RAM DDR3 1600 MHz
