@@ -44,7 +44,7 @@ All processes run through Windows IIS ASP.NET WebForms, .NET Framework 4.8, App 
 |![restore mysql.exe disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlexe-import.png) | **Restore/Import - mysql.exe**<br><br>Maintains steady progress at 50% disk I/O throughout the entire process. |
 
 ----
-## Date: Sep 24, 2021 - Based on v2.3.6
+## Date: Sep 24, 2021 - Based on v2.3.5
 
 This benchmark test was carried out in the following setup/environment/parameters:
 * OS: Windows 10 Pro x64 (version 21H1, build: 19043.1237)
