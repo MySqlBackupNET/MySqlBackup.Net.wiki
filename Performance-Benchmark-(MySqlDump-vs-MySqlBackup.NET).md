@@ -2,6 +2,8 @@
 ----
 ## Date: July 4th, 2025 - Based on v2.6/v2.6.1
 
+This benchmark is run using [this source code](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/2e3426ccde5be97e9adb0c8f406fc0e9609fd82d/source%20code/TestDebugASPNET/pages/Benchmark.aspx.cs).
+
 ![mysqlbackup.net benchmark report 2025-07-04](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-benchmark-2025-07-04.png)
 
 Note: Start from v2.6, MySqlBackup.NET is running in parallel mode by default.
