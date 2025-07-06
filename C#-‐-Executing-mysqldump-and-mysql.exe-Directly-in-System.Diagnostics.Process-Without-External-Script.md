@@ -1,4 +1,4 @@
-# Using mysqldump and mysql.exe for MySQL Backup and Restore Guide Using mysqldump and mysql.exe
+# C# - Executing mysqldump and mysql.exe Directly in System.Diagnostics.Process Without External Script
 
 Welcome to this comprehensive guide on using MySQL's built-in command-line tools, **mysqldump** and **mysql.exe**, for backing up and restoring MySQL databases. This guide is tailored for developers seeking to implement secure and efficient database backup and restore operations, particularly in a C# environment.
 
