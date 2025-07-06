@@ -1,4 +1,4 @@
-# Understanding Delimiters in MySQLBackup.NET
+# Understanding Delimiters and Routine Creation in MySQLBackup.NET
 
 ## Introduction
 
