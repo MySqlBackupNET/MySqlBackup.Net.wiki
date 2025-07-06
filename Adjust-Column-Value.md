@@ -71,6 +71,13 @@ backup.ExportInfo.AddTableColumnValueAdjustment("tableName", "columnName", adjus
 For developers new to C# or those who prefer explicit method declarations, you can define adjustment functions as separate methods:
 
 ```csharp
+// The method must has the signature of accepting one object as input parameter and return an object
+public object MethodName(object value)
+{
+    // do something
+    // return the output as object
+}
+
 // Define adjustment methods explicitly
 public object MaskEmail(object value)
 {
