@@ -62,9 +62,9 @@ Modern cloud infrastructure introduces new challenges:
 - The displayed timestamp reflects the server's location, not the user's
 
 
-## MySQLBackup.NET's Solution: `SetTimeZoneUTC`
+## MySqlDump And MySQLBackup.NET's Solution: `SetTimeZoneUTC`
 
-To address these issues, MySQLBackup.NET provides the `SetTimeZoneUTC` property in the `ExportInformations` class, which is enabled by default (`true`). When set, MySQLBackup.NET ensures that timestamps are exported in UTC, eliminating timezone-related ambiguities during import.
+To address these issues, MySQLBackup.NET provides the `SetTimeZoneUTC` property in the `ExportInformations` class (which follows the default behavior of MySqlDump), which is enabled by default (`true`). When set, MySQLBackup.NET ensures that timestamps are exported in UTC, eliminating timezone-related ambiguities during import.
 
 ### How It Works
 
