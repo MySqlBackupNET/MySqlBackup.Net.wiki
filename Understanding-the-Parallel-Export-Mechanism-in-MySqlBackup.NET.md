@@ -17,19 +17,17 @@ using (var mb = new MySqlBackup(cmd))
 }
 ```
 
-MySqlBackup.NET, a robust tool for backing up and restoring MySQL databases, has introduced an exciting enhancement with the release of version 2.6. One of the standout features is the implementation of a parallel export mechanism, marking a significant evolution from its previous single-threaded approach. This article aims to provide a clear and accessible explanation of this new feature, its benefits, and the underlying technology, catering especially to beginners while serving as a valuable reference for the MySqlBackup.NET community.
+## Introduction to the Evolution
+
+Prior to version 2.6, MySqlBackup.NET performed database exports using a single-threaded process. As illustrated in the first diagram titled "MySqlBackup.NET – Single Thread Export," the export workflow progressed sequentially through three distinct phases: fetching MySQL raw bytes and converting them to .NET objects (Phase 1), converting .NET objects to SQL strings (Phase 2), and writing SQL strings to the output stream or disk I/O operation (Phase 3). Each phase had to complete before the next could begin, which could lead to inefficiencies, especially with larger databases.
+
+With the introduction of parallel processing in version 2.6, as depicted in the second diagram titled "v2.6 - MySqlBackup.NET – Parallel Processing," MySqlBackup.NET now leverages multiple threads to handle these phases concurrently. This advancement allows for a more efficient use of system resources, potentially reducing the time required for backups and improving overall performance.
 
 ![Diagram - MySqlBackup.NET Export Single Thread](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/diagram-mysqlbackupnet-export-single-thread.png)
 
 ----
 
 ![Diagram - MySqlBackup.NET v2.6 - Export Parallel Mode](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/diagram-mysqlbackupnet-parallel-export.png)
-
-## Introduction to the Evolution
-
-Prior to version 2.6, MySqlBackup.NET performed database exports using a single-threaded process. As illustrated in the first diagram titled "MySqlBackup.NET – Single Thread Export," the export workflow progressed sequentially through three distinct phases: fetching MySQL raw bytes and converting them to .NET objects (Phase 1), converting .NET objects to SQL strings (Phase 2), and writing SQL strings to the output stream or disk I/O operation (Phase 3). Each phase had to complete before the next could begin, which could lead to inefficiencies, especially with larger databases.
-
-With the introduction of parallel processing in version 2.6, as depicted in the second diagram titled "v2.6 - MySqlBackup.NET – Parallel Processing," MySqlBackup.NET now leverages multiple threads to handle these phases concurrently. This advancement allows for a more efficient use of system resources, potentially reducing the time required for backups and improving overall performance.
 
 ## How Parallel Export Works
 
