@@ -5,12 +5,12 @@
 Content:
 
 * v2.6 - [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 4th, 2025
-* [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 4th, 2025
+* v2.6 - [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 4th, 2025
+* v2.6 - [Performance Benchmark (MySqlDump vs MySqlBackup.NET)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlDump-vs-MySqlBackup.NET)) - Updated: July 4th, 2025
 * v2.6 - [Understanding the Parallel Export Mechanism in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Export-Mechanism-in-MySqlBackup.NET) - Update: July 6th, 2025
 * v2.6 - [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
 * v2.6 - [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table) - Updated: July 4th, 2025
 * v2.6 - [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
-* v2.6 - [Performance Benchmark (MySqlDump vs MySqlBackup.NET)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlDump-vs-MySqlBackup.NET)) - Updated: July 4th, 2025
 * [Example of Using in MemoryStream, Zip and ASP.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Example-of-Using-in-MemoryStream,-Zip-and-ASP.NET)
 * [Export Each Table As Separate SQL Backup File](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Export-Each-Table-As-Separate-SQL-Backup-File)
 * [Frequently Asked Questions (FAQ) Commonly Seen Error](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Frequently-Asked-Questions-(FAQ)---Commonly-Seen-Error)
