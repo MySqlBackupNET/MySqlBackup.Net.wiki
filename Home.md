@@ -26,4 +26,4 @@ Content:
 
 Other:
 
-* [C# - Using mysqldump and mysql.exe Command Line Tool To Backup, Restore, Export, Import MySQL Database](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-mysqldump-and-mysql.exe-Command-Line-Tool-To-Backup,-Restore,-Export,-Import-MySQL-Database)<br> - Updated: July 4th, 2025
+* [C# - Using mysqldump and mysql.exe Command Line Tool To Backup, Restore, Export, Import MySQL Database](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-mysqldump-and-mysql.exe-Command-Line-Tool-To-Backup,-Restore,-Export,-Import-MySQL-Database)<br>This is the most comprehensive C# specific solution to run msyqldump and mysql.exe directly.<br>I am confident that at this point, this information is not directly available in the internet. Not even AI (at this point of writing) - Updated: July 4th, 2025
