@@ -1,4 +1,7 @@
-**V2.6.1 - July 4, 2025**
+**V2.6.1 - July 5, 2025**
+* Fix a bug - Total bytes is not collected during import.
+
+**V2.6 - July 4, 2025**
 
 * **[MAJOR NEW FEATURE]** Introducing **Parallel Processing** for export operations! New `ExportInformations.EnableParallelProcessing` property (default: `true`) enables multi-threaded export processing using a 3-phase pipeline architecture for significantly improved performance on large datasets.
 * **[NEW FEATURE]** Enhanced **Table Column Value Adjustments** system replacing the previous `AdjustColumnValue` delegate. New `TableColumnValueAdjustments` property provides table and column-specific value adjustment functions with better performance and flexibility. Use `AddTableColumnValueAdjustment(tableName, columnName, adjustFunc)` helper method for easy configuration.
