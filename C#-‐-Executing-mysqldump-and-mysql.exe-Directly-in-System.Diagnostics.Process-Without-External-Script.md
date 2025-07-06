@@ -361,4 +361,5 @@ For additional tools, explore [MySqlBackup.NET](https://github.com/MySqlBackupNE
 
 ---
 
-*Originally adapted from [adriancs.com](https://adriancs.com/mysql/1741/c-using-mysql-instance-mysql-exe-and-mysqldump-command-line-tool-to-backup-restore-export-import-mysql-database/).*
+* _Originally adapted from [adriancs.com (1st article)](https://adriancs.com/mysql/1741/c-using-mysql-instance-mysql-exe-and-mysqldump-command-line-tool-to-backup-restore-export-import-mysql-database/)._
+* _Another re-adapted version of the walkthrough published at [adriancs.com (2nd article)](https://adriancs.com/using-mysqldump-and-mysql-exe-in-c-process-without-using-external-script-backup-and-restore-of-mysql-databases/)._
