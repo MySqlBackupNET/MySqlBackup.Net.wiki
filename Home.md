@@ -19,7 +19,6 @@ Content:
 * [Packets larger than max_allowed_packet are not allowed](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed) - Updated: July 4th, 2025
 * [Running in CentOS (Linux)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux))
 * [Table or Column's name wrapped with double quotes in stead of single quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
-
 * [Using Progress Report With Export Backup](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
 * [Using Progress Report With Import Restore](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Import-Restore)
 
