@@ -50,6 +50,8 @@ The shift to parallel processing offers several advantages:
 
 To highlight the practical impact of this feature, consider the following benchmark results, conducted on various hardware configurations with MySQL Server v8.4.5. These tests compare the single-threaded and parallel-threaded export times for databases of different sizes.
 
+This benchmark is run using [this version of source code](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/2e3426ccde5be97e9adb0c8f406fc0e9609fd82d/source%20code/TestDebugASPNET/pages/Benchmark.aspx.cs).
+
 ![mysqlbackup.net v2.6 benchmark report](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-benchmark-2025-07-04.png)
 
 The data clearly demonstrates that the parallel processing mode consistently outperforms the single-threaded mode, with time savings becoming more pronounced as database size increases. For instance, with a 2.773 GB database, parallel processing reduced export time by approximately 43% compared to the single-threaded approach.
