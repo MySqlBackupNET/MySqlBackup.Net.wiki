@@ -13,6 +13,7 @@ Content:
 * v2.6 - [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
 * v2.6 - [Understanding Escape Characters in MySQL and MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Escape-Characters-in-MySQL-and-MySqlBackup.NET) - Updated: July 6th, 2025
 * v2.6 - [Understanding Delimiters and Routine Creation in MySQLBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Delimiters-and-Routine-Creation-in-MySQLBackup.NET) - Updated: July 6th, 2025
+* v2.6 - [Understanding Headers and Footers in MySqlBackup.NET SQL Dump Files](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Headers-and-Footers-in-MySqlBackup.NET-SQL-Dump-Files) - Updated: July 6th, 2025
 * [Example of Using in MemoryStream, Zip and ASP.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Example-of-Using-in-MemoryStream,-Zip-and-ASP.NET)
 * [Using Encryption and Compression](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Encryption-and-Compression) - Updated: July 5th, 2025
 * [Export Each Table As Separate SQL Backup File](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Export-Each-Table-As-Separate-SQL-Backup-File)
