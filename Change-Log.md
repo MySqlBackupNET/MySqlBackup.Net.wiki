@@ -10,6 +10,7 @@
 * **[NEW FEATURE]** **Exclude Rows For Tables** - New `ExportInformations.ExcludeRowsForTables` property allows disabling export rows for specific tables.
 * **[PERFORMANCE]** **Optimized Stream Handling** - Completely rewritten stream and buffer management with intelligent buffer sizing based on `MaxSqlLength` settings. Improved memory usage and I/O performance for large exports.
 * **[PERFORMANCE]** **Enhanced Byte Counting** - New `QueryExpress.EstimateByteCount()` method provides accurate byte length calculations for better SQL statement size management, preventing `max_allowed_packet` issues.
+* **[IMPROVEMENT]** **Dropped MySqlScript** - Scripts and routine creation will now use MySqlCommand.
 * **[IMPROVEMENT]** **Better Error Handling** - Improved exception messages with more descriptive error details and better validation for connection states and parameters.
 * **[IMPROVEMENT]** **Enhanced Import Progress Tracking** - Improved byte counting accuracy for import progress reporting, with better support for seekable and non-seekable streams.
 * **[IMPROVEMENT]** **SQL Identifier Escaping** - New `QueryExpress.EscapeIdentifier()` method ensures proper escaping of database, table, and column names containing special characters throughout the codebase.
