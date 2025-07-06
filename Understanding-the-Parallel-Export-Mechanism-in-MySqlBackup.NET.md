@@ -2,6 +2,21 @@
 
 *Report Date: July 6, 2025*
 
+Note: Start from v2.6, MySqlBackup.NET is running in parallel mode by default.
+
+```csharp
+using (var conn = new MySqlConnection(constr))
+using (var cmd = conn.CreateCommand())
+using (var mb = new MySqlBackup(cmd))
+{
+    conn.Open();
+
+    // enabled by default in 2.6, turn off this to run in legacy single thread
+    mb.ExportInfo.EnableParallelProcessing = true;
+    mb.ExportToFile(@"C:\backup.sql");
+}
+```
+
 MySqlBackup.NET, a robust tool for backing up and restoring MySQL databases, has introduced an exciting enhancement with the release of version 2.6. One of the standout features is the implementation of a parallel export mechanism, marking a significant evolution from its previous single-threaded approach. This article aims to provide a clear and accessible explanation of this new feature, its benefits, and the underlying technology, catering especially to beginners while serving as a valuable reference for the MySqlBackup.NET community.
 
 ![Diagram - MySqlBackup.NET Export Single Thread](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/diagram-mysqlbackupnet-export-single-thread.png)
