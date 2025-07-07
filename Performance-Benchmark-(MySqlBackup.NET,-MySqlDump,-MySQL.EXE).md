@@ -57,13 +57,13 @@ All processes run through Windows IIS ASP.NET WebForms, .NET Framework 4.8, App 
 |![restore mysqlbackup.net disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlbackupnet-import.png) | **Restore/Import - MySqlBackup.NET**<br><br>Maintains steady progress at 50% disk I/O throughout the entire process. |
 |![restore mysql.exe disk io activity](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/mysqlexe-import.png) | **Restore/Import - mysql.exe**<br><br>Maintains steady progress at 50% disk I/O throughout the entire process. |
 
-## Parallel Processing for MySqlBackup.NET v2.7 - Date: July 7th, 2025
+## Parallel Processing for Import - MySqlBackup.NET v2.7 - Date: July 7th, 2025
 The code for v2.7 is not released yet to the repository, but the test has already run.
 
 MySQL 8.0.34, InnoDB: 5 tables, Database Size: 259 MB, Total Rows: 230000, Core i7-4770s, 16GB DDR3, Samsung Evo 870 SSD
 
-| Tools | Batch Test 1 | Batch Test 2|
-|-------|--------------|-------------|
+| Import Tools | Batch Test 1 | Batch Test 2|
+|--------------|--------------|-------------|
 | MySqlBackup.NET<br>Single Thread | 21s 629ms<br>21s 672ms<br>23s 187ms | 23s 129ms<br>22s 106ms<br>22s 874ms |
 | MySqlBackup.NET<br>Parallel | 22s 625ms<br>22s 921ms<br>22s 500ms | 22s 734ms<br>22s 969ms<br>22s 46ms |
 | mysql.exe | 21s 437ms<br>22s 15ms<br>22s 78ms | 23s 125ms<br>21s 781ms<br>21s 906ms |
