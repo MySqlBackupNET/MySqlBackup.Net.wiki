@@ -7,7 +7,8 @@ Content:
 * v2.6 - [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 4th, 2025
 * v2.6 - [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 4th, 2025
 * v2.6 - [Understanding the Parallel Export Mechanism in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Export-Mechanism-in-MySqlBackup.NET) - Update: July 6th, 2025
-* v2.6 - [Performance Benchmark (MySqlDump vs MySqlBackup.NET)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlDump-vs-MySqlBackup.NET)) - Updated: July 4th, 2025
+* v2.6 - [Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)
+](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)) - Updated: July 4th, 2025
 * v2.6 - [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
 * v2.6 - [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table) - Updated: July 4th, 2025
 * v2.6 - [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
