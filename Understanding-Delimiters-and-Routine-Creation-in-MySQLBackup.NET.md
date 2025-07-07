@@ -23,8 +23,8 @@ SELECT * FROM employees WHERE department = 'Engineering';
 These statements are straightforward, each terminated by a semicolon, allowing the MySQL client to execute them individually. However, when defining a stored procedure with multiple statements, a custom delimiter is needed to encapsulate the routine's body, as shown below:
 
 ```sql
--- Changing the delimiter to //
-DELIMITER //
+-- Changing the delimiter to |
+DELIMITER |
 
 -- Stored procedure with multiple statements
 CREATE PROCEDURE GetEmployeeCount()
@@ -32,13 +32,13 @@ BEGIN
     DECLARE emp_count INT;
     SELECT COUNT(*) INTO emp_count FROM employees;
     SELECT emp_count AS EmployeeCount;
-END //
+END |
 
 -- Resetting the delimiter to semicolon
 DELIMITER ;
 ```
 
-In this example, the `DELIMITER //` command changes the delimiter to `//`, allowing the `CREATE PROCEDURE` block, which contains multiple semicolons, to be treated as a single unit. The `END //` marks the end of the procedure, and the delimiter is then reset to `;` for subsequent statements. This ensures that the MySQL client correctly interprets the routine's boundaries without prematurely executing individual statements within the `BEGIN...END` block.
+In this example, the `DELIMITER |` command changes the delimiter to `|`, allowing the `CREATE PROCEDURE` block, which contains multiple semicolons, to be treated as a single unit. The `END |` marks the end of the procedure, and the delimiter is then reset to `;` for subsequent statements. This ensures that the MySQL client correctly interprets the routine's boundaries without prematurely executing individual statements within the `BEGIN...END` block.
 
 ## Why Use a Delimiter?
 
@@ -49,7 +49,7 @@ Consider the following challenges when parsing routine definitions without a cus
 1. **Nested `BEGIN` and `END` Blocks**: Routines often contain nested `BEGIN` and `END` blocks, making it difficult to identify the true end of the routine by simply looking for the `END` keyword.
 
    ```sql
-   DELIMITER //
+   DELIMITER |
    CREATE PROCEDURE NestedBlocksExample()
    BEGIN
        DECLARE outer_var INT DEFAULT 0;
@@ -58,7 +58,7 @@ Consider the following challenges when parsing routine definitions without a cus
            SET inner_var = inner_var + 1;
        END;
        SELECT outer_var;
-   END //
+   END |
    DELIMITER ;
    ```
 
@@ -67,11 +67,11 @@ Consider the following challenges when parsing routine definitions without a cus
 2. **Keyword Ambiguity**: The words `BEGIN` and `END` might appear in routine names, string literals, table names, or column names, complicating accurate detection of the routine's boundaries.
 
    ```sql
-   DELIMITER //
+   DELIMITER |
    CREATE PROCEDURE ProcessEndTable()
    BEGIN
        SELECT * FROM table_end WHERE column_begin = 'start';
-   END //
+   END |
    DELIMITER ;
    ```
 
@@ -80,12 +80,12 @@ Consider the following challenges when parsing routine definitions without a cus
 3. **String Literals**: Strings within the routine body might contain the words `BEGIN` or `END`, further confusing the parser.
 
    ```sql
-   DELIMITER //
+   DELIMITER |
    CREATE PROCEDURE LogMessage()
    BEGIN
        INSERT INTO logs (message) VALUES ('Operation BEGIN at 10:00');
        INSERT INTO logs (message) VALUES ('Operation END at 10:05');
-   END //
+   END |
    DELIMITER ;
    ```
 
@@ -94,7 +94,7 @@ Consider the following challenges when parsing routine definitions without a cus
 4. **Complex Logic**: Routines may include complex logic with conditional statements, loops, or other constructs that include semicolons, which could be mistaken for statement terminators.
 
    ```sql
-   DELIMITER //
+   DELIMITER |
    CREATE PROCEDURE ComplexLogicExample()
    BEGIN
        DECLARE i INT DEFAULT 1;
@@ -103,13 +103,13 @@ Consider the following challenges when parsing routine definitions without a cus
            SET i = i + 1;
        END WHILE;
        SELECT * FROM counts;
-   END //
+   END |
    DELIMITER ;
    ```
 
    This procedure contains a `WHILE` loop with semicolons inside the `BEGIN...END` block. Without a custom delimiter, the parser might incorrectly interpret these semicolons as the end of the procedure.
 
-By using a custom delimiter (e.g., `//` or `|`), the client tool can reliably identify the start and end of a routine definition, ensuring accurate parsing and execution.
+By using a custom delimiter (e.g., `|` or `//` or `;;`), the client tool can reliably identify the start and end of a routine definition, ensuring accurate parsing and execution.
 
 ## Does the MySQL Server Require a Delimiter?
 
@@ -185,12 +185,12 @@ In MySQLBackup.NET version 2.6, delimiters are used during the export process to
 -- Dumping procedures
 --
 DROP PROCEDURE IF EXISTS `sample_procedure`;
-DELIMITER //
+DELIMITER |
 CREATE PROCEDURE sample_procedure()
 BEGIN
     SELECT * FROM employees;
     INSERT INTO logs VALUES ('Action performed');
-END //
+END |
 DELIMITER ;
 ```
 
