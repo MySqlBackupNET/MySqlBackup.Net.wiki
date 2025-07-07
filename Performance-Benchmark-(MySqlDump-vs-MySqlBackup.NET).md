@@ -1,6 +1,6 @@
 # Performance Benchmark - MySqlBackup.NET vs mysqldump vs mysql.exe
 
-Date: July 4th, 2025 - Based on v2.6/v2.6.1
+## Date: July 4th, 2025 - Based on v2.6/v2.6.1
 
 This benchmark is run using [this version of source code](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/2e3426ccde5be97e9adb0c8f406fc0e9609fd82d/source%20code/TestDebugASPNET/pages/Benchmark.aspx.cs).
 
