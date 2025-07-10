@@ -207,7 +207,9 @@ mysqld --initialize-insecure --defaults-file=C:\custom\path\my.ini
 ```
 
 **Note**: When using Method 2, the generated root password is recorded in the error log file (`<computer_name>.err`) located in the data directory.
-
+```
+C:\mysql\data\<computer_name>.err
+```
 ### Step 5: Windows Service Installation
 
 Two methods are available for installing MySQL as a Windows service:
@@ -326,6 +328,20 @@ Replace `MySQL8` with your specific service name as configured during installati
    - Validate port configuration and firewall settings
    - Verify service status and startup configuration
    - Check authentication plugin compatibility
+
+4. **InnoDB System Data File Error: "The innodb_system data file 'ibdata1' must be writable"**
+   
+   **Cause 1: File Permission Issues**
+   - Verify that the MySQL service account has read/write permissions to the data directory
+   - Check Windows file permissions on the entire MySQL data folder
+   - Ensure the MySQL service is running under an account with sufficient privileges
+   
+   **Cause 2: File Lock by Another MySQL Process**
+   - Another mysqld.exe instance may already be running and has locked the ibdata1 file
+   - Check Task Manager for multiple mysqld.exe processes
+   - Stop all MySQL services and processes before attempting to restart
+   - Use `tasklist | findstr mysqld` in Command Prompt to identify running MySQL processes
+   - Terminate orphaned MySQL processes using `taskkill /F /PID <process_id>` if necessary
 
 ## References
 
