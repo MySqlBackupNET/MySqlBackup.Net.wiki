@@ -28,4 +28,6 @@ Content:
 
 Other:
 
+* [Manual MySQL Installation Guide for Windows
+](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Manual-MySQL-Installation-Guide-for-Windows) - Updated: July 10th, 2025
 * [C# - Executing mysqldump and mysql.exe Directly in System.Diagnostics.Process Without External Script](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/C%23-%E2%80%90-Executing-mysqldump-and-mysql.exe-Directly-in-System.Diagnostics.Process-Without-External-Script)<br>- Updated: July 4th, 2025<br>_This is a comprehensive C#-specific solution for running mysqldump and mysql.exe directly in System.Diagnostics.Process.<br>This complete information doesn't appear to be directly available on the internet or from AI (as of this writing).<br>Some of the crucial steps were discovered through extensive trial and error.<br>This guide has been re-adapted into another version of the walkthrough published at [adriancs.com](https://adriancs.com/using-mysqldump-and-mysql-exe-in-c-process-without-using-external-script-backup-and-restore-of-mysql-databases/)._
