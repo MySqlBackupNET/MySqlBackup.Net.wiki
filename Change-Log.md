@@ -1,3 +1,7 @@
+**V2.6.2 - July 11, 2025**
+* Fixed bug: MySQL Time 6-digit microseconds precision is not handled
+* Added: Parallel import option (note: The feature has no actual performance gain)
+
 **V2.6.1 - July 5, 2025**
 * Fix a bug - Total bytes is not collected during import.
 
