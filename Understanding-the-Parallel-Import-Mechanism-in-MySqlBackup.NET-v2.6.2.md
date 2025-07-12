@@ -60,6 +60,6 @@ Server Throughput        : 15.19 MB/sec, 10,637 rows/sec
 Performance Results
 
 mysql.exe                : 64.4s
-MySqlBackup.NET Parallel : 65.0s (+0.9%)
-MySqlBackup.NET Standard : 68.8s (+6.8%)
+MySqlBackup.NET          : 65.0s (+0.9%)  << Single Thread
+MySqlBackup.NET          : 68.8s (+6.8%)  << Parallel Processing
 ```
