@@ -2,6 +2,8 @@
 
 _Date: July 12th, 2025_
 
+_Tip: From a human perspective, there's virtually no noticeable performance difference between the different import methods._
+
 Note: Start from v2.6,2, MySqlBackup.NET is running import in parallel mode by default.
 
 ```csharp
