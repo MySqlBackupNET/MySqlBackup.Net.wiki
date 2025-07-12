@@ -36,11 +36,23 @@ Here's the illustration diagram:
 
 ```
 Date Report              : July 12th, 2025
-MySQL Community Server   : 8.4.5
+
+Hardware
+
+Operating System         : Windows 10 Pro x64 (version 10.0.19045, build: 19045)
+Processor                : Intel(R) Core(TM) i7-4770S CPU @ 3.10GHz (4 cores, 8 threads)
+Hard Disk                : Samsung SSD 870 EVO 500GB
+RAM                      : 16GB DDR3 1600Mhz
+
+MySQL
+
+Community Server         : 8.4.5
 InnoDB Tables            : 5
 Total Rows               : 685,000 rows
 Database Size            : 680 MB
 SQL Dump Size            : 978 MB (1.02 GB)
+max_allowed_packet       : 999M
+innodb_buffer_pool_size  : 512 MB (536870912 bytes)
 Server Throughput        : 15.19 MB/sec, 10,637 rows/sec
 
 Performance Results
