@@ -62,4 +62,5 @@ MySqlBackup.NET Parallel : 65.0s (+0.9%)
 MySqlBackup.NET Standard : 68.8s (+6.8%)
 ```
 
-While the benchmarking results show measurable differences between the three import methods, these variations are not significant enough to constitute meaningful performance improvements in real-world application contexts. The entire import process has already reached the bottleneck at the MySQL server level, which consumes approximately 95% of the total execution time processing large batches of rows. The marginal performance differences demonstrate that MySqlBackup.NET has already achieved optimal performance characteristics, making further optimization of the import process essentially meaningless since the constraint lies in the database server's inherent processing capabilities rather than the client-side import library implementation.
+The test results show small differences between the three import methods, but these differences are too small to matter in real world use. The import process is already limited by the MySQL server itself, which uses about 95% of the total time to process large amounts of data (which is the bottleneck). The small performance differences show that MySqlBackup.NET is already working at the most optimal state. Further improvements or optimization would not produce any further meaningful performance gain.
+
