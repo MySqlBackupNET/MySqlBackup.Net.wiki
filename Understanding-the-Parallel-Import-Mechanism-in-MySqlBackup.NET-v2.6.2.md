@@ -2,9 +2,9 @@
 
 _Date: July 12th, 2025_
 
-_Tip: From a human perspective, there's virtually no noticeable performance difference between the different import methods._
+This page includes test results that show small differences between the three import methods, but these differences are too small to matter in real world use. The import process is already limited by the MySQL server itself, which uses about 95% of the total time to process large amounts of data (which is the bottleneck). The small performance differences show that MySqlBackup.NET is already working at the most optimal state. Further improvements or optimization would not produce any further meaningful performance gain.
 
-Note: Start from v2.6,2, MySqlBackup.NET is running import in parallel mode by default.
+_Note: Parallel processing is now enabled by default in v2.6.2_
 
 ```csharp
 using (var conn = new MySqlConnection(constr))
@@ -34,6 +34,8 @@ Here's the illustration diagram:
 | MySqlBackup.NET<br>Import Parallel | 64s 063ms<br>64s 094ms<br>64s 469ms | 65s 469ms<br>66s 141ms<br>65s 844ms | 65s 013ms |
 | mysql.exe | 64s 625ms<br>62s 619ms<br>63s 016ms | 66s 922ms<br>64s 516ms<br>64s 655ms | 64s 392ms |
 
+## Test Environment
+
 ```
 Date Report              : July 12th, 2025
 
@@ -61,6 +63,3 @@ mysql.exe                : 64.4s
 MySqlBackup.NET Parallel : 65.0s (+0.9%)
 MySqlBackup.NET Standard : 68.8s (+6.8%)
 ```
-
-The test results show small differences between the three import methods, but these differences are too small to matter in real world use. The import process is already limited by the MySQL server itself, which uses about 95% of the total time to process large amounts of data (which is the bottleneck). The small performance differences show that MySqlBackup.NET is already working at the most optimal state. Further improvements or optimization would not produce any further meaningful performance gain.
-
