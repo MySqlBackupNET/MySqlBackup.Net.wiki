@@ -342,3 +342,7 @@ private void TestWithSetting(bool convertZeroDateTime)
     }
 }
 ```
+
+## Timestamp Handling
+
+Read more: [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET)
