@@ -38,7 +38,7 @@ using(var cmd = conn.CreateCommand())
 using(var mb = new MySqlBackup(cmd))
 {
     conn.Open();
-    mb.ExportInfo.GetTotalRowsMode = GetTotalRowsMethod.InformationSchema;
+    mb.ExportInfo.GetTotalRowsMode = GetTotalRowsMethod.SelectCount;
     mb.ExportToFile(sqlFile);
 }
 ```
@@ -46,8 +46,7 @@ using(var mb = new MySqlBackup(cmd))
 ## Version Changes and Defaults
 
 - **Prior to v2.6:** Default was `GetTotalRowsMethod.InformationSchema` for speed, but with approximate counts
-- **Starting from v2.6:** Default changed to `GetTotalRowsMethod.SelectCount` for accuracy, but with slower initialization
-- **Next release:** Will default to `GetTotalRowsMethod.Skip` since many users don't need progress reporting
+- **Starting from v2.6.3:** Default changed to `GetTotalRowsMethod.Skip`
 
 ## Recommendation
 
