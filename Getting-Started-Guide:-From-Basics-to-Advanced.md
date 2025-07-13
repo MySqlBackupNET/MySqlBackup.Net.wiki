@@ -96,7 +96,7 @@ Now let's explore the powerful customization options available through the `Expo
 | `ExportTableStructure` | `bool` | `true` | Exports table schemas (`CREATE TABLE` statements) |
 | `ExportTriggers` | `bool` | `true` | Exports database triggers |
 | `ExportViews` | `bool` | `true` | Exports database views |
-| `GetTotalRowsMode` | `GetTotalRowsMethod` | `SelectCount` | How to calculate total rows: `InformationSchema` (fast, but estimation only), `SelectCount` (accurate, but slow), or `Skip` |
+| `GetTotalRowsMode` | `GetTotalRowsMethod` | `Skip` | How to calculate total rows: `InformationSchema` (fast, but estimation only), `SelectCount` (accurate, but slow), or `Skip` |
 | `InsertLineBreakBetweenInserts` | `bool` | `false` | Adds line breaks between multiple INSERT statements |
 | `IntervalForProgressReport` | `int` | `100` | Progress update interval in milliseconds |
 | `MaxSqlLength` | `int` | `16MB` | Maximum size for combined INSERT statements |
