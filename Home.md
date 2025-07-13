@@ -1,33 +1,37 @@
 # MySqlBackup.NET Guide
 
-*Last Updated: July 4th, 2025*
+*Last Updated: July 13th, 2025*
 
-Content:
+## User Guides & Documentation
+*How to use MySqlBackup.NET effectively*
 
 * v2.6 - [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 4th, 2025
-* v2.6 - [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 4th, 2025
-* v2.6.2 - [Understanding the Parallel Import Mechanism in MySqlBackup.NET v2.6.2](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Import-Mechanism-in-MySqlBackup.NET-v2.6.2) - Updated: July 12th, 2025
-* v2.6 - [Understanding the Parallel Export Mechanism in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Export-Mechanism-in-MySqlBackup.NET) - Update: July 7th, 2025
-* v2.6 - [Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)
-](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)) - Updated: July 7th, 2025
-* v2.6.2 - [Converting .NET Date/Time Objects to MySQL-Compliant SQL
-](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Converting-.NET-Date-Time-Objects-to-MySQL%E2%80%90Compliant-SQL) - Updated: July 13th, 2025
-* v2.6 - [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
+* v2.6 - [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 12th, 2025
 * v2.6 - [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table) - Updated: July 4th, 2025
 * v2.6 - [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
+* [Packets larger than max_allowed_packet are not allowed](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed) - Updated: July 4th, 2025
+* [How to Add This Library into Your Project](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project)
+* [Using Progress Report With Export Backup](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
+* [Using Progress Report With Import Restore](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Import-Restore)
+* [Export Each Table As Separate SQL Backup File](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Export-Each-Table-As-Separate-SQL-Backup-File)
+* [Using Encryption and Compression](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Encryption-and-Compression) - Updated: July 5th, 2025
+* [Example of Using in MemoryStream, Zip and ASP.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Example-of-Using-in-MemoryStream,-Zip-and-ASP.NET)
+* [Running in CentOS (Linux)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux))
+* [Frequently Asked Questions (FAQ) Commonly Seen Error](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Frequently-Asked-Questions-(FAQ)---Commonly-Seen-Error)
+* [Table or Column's name wrapped with double quotes in stead of single quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
+
+
+## Technical Deep Dives & Implementation Insights
+*Technical research articles documenting the making of MySqlBackup.NET*
+
+* v2.6.2 - [Converting .NET Date/Time Objects to MySQL-Compliant SQL](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Converting-.NET-Date-Time-Objects-to-MySQL%E2%80%90Compliant-SQL) - Updated: July 13th, 2025
+* v2.6 - [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
+* v2.6.2 - [Understanding the Parallel Import Mechanism in MySqlBackup.NET v2.6.2](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Import-Mechanism-in-MySqlBackup.NET-v2.6.2) - Updated: July 12th, 2025
+* v2.6 - [Understanding the Parallel Export Mechanism in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Export-Mechanism-in-MySqlBackup.NET) - Updated: July 7th, 2025
+* v2.6 - [Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)) - Updated: July 7th, 2025
 * v2.6 - [Understanding Escape Characters in MySQL and MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Escape-Characters-in-MySQL-and-MySqlBackup.NET) - Updated: July 6th, 2025
 * v2.6 - [Understanding Delimiters and Routine Creation in MySQLBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Delimiters-and-Routine-Creation-in-MySQLBackup.NET) - Updated: July 6th, 2025
 * v2.6 - [Understanding Headers and Footers in MySqlBackup.NET SQL Dump Files](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Headers-and-Footers-in-MySqlBackup.NET-SQL-Dump-Files) - Updated: July 6th, 2025
-* [Example of Using in MemoryStream, Zip and ASP.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Example-of-Using-in-MemoryStream,-Zip-and-ASP.NET)
-* [Using Encryption and Compression](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Encryption-and-Compression) - Updated: July 5th, 2025
-* [Export Each Table As Separate SQL Backup File](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Export-Each-Table-As-Separate-SQL-Backup-File)
-* [Frequently Asked Questions (FAQ) Commonly Seen Error](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Frequently-Asked-Questions-(FAQ)---Commonly-Seen-Error)
-* [How to Add This Library into Your Project](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project)
-* [Packets larger than max_allowed_packet are not allowed](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed) - Updated: July 4th, 2025
-* [Running in CentOS (Linux)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux))
-* [Table or Column's name wrapped with double quotes in stead of single quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
-* [Using Progress Report With Export Backup](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
-* [Using Progress Report With Import Restore](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Import-Restore)
 
 Other:
 
