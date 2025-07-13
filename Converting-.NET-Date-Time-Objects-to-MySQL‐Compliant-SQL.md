@@ -4,8 +4,6 @@
 
 Handling MySQL date and time data types in .NET applications involves complex conversions between MySQL's temporal types and .NET objects. This guide explains how MySqlBackup.NET handles these conversions correctly while preserving data integrity and precision.
 
-> **Quick Start**: If you're new to MySQL date/time handling, start with [Basic Concepts](#basic-concepts). For immediate troubleshooting, jump to [Common Issues](#troubleshooting-common-issues).
-
 ## The Core Challenge: Data Representation vs. Storage Format
 
 When working with MySQL date/time data in .NET, there's a fundamental challenge that MySqlBackup.NET must address: **the disconnect between how data is represented in .NET objects versus how it should be stored in MySQL**.
