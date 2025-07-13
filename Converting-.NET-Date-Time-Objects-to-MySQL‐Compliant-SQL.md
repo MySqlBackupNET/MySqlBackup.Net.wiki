@@ -342,14 +342,3 @@ private void TestWithSetting(bool convertZeroDateTime)
     }
 }
 ```
-
-## Conclusion
-
-MySqlBackup.NET's comprehensive handling of MySQL date/time types ensures data integrity through:
-
-1. **Automatic Precision Detection**: MySqlColumn detects and preserves fractional seconds precision
-2. **Flexible Zero Date Handling**: Works with both ConvertZeroDateTime settings
-3. **Robust Type Conversion**: Handles all MySQL temporal types including edge cases
-4. **Culture-Invariant Formatting**: Ensures consistent output regardless of system locale
-
-By understanding these concepts and following the best practices outlined in this guide, you can confidently handle MySQL temporal data in your .NET applications while maintaining complete data fidelity.
