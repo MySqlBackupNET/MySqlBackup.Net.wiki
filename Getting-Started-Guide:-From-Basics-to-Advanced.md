@@ -121,6 +121,7 @@ The `ImportInfo` property offers these customization options:
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
+| `EnableParallelProcessing` | `bool` | `true` | Enables multi-threaded processing |
 | `ErrorLogFile` | `string` | `""` | Path to file for logging import errors |
 | `IgnoreSqlError` | `bool` | `false` | Continue import process even when SQL errors occur |
 | `IntervalForProgressReport` | `int` | `100` | Progress update interval in milliseconds |
