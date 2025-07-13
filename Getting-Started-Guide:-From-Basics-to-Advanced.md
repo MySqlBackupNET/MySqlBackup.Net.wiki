@@ -1,6 +1,6 @@
 # MySqlBackup.NET v2.6 User Guide
 
-*Last Updated: July 2025*
+*Last Updated: July 13th, 2025*
 
 Welcome to MySqlBackup.NET v2.6! We're excited to help you master MySQL database backup and restoration with this powerful, easy-to-use library. Whether you're just starting out or you're a seasoned developer, this guide will walk you through everything you need to know, from basic operations to advanced customization.
 
