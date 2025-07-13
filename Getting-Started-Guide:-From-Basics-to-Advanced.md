@@ -1,4 +1,4 @@
-# MySqlBackup.NET v2.6 User Guide
+# MySqlBackup.NET v2.6.3 User Guide
 
 *Last Updated: July 13th, 2025*
 
