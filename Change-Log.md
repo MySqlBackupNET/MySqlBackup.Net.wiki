@@ -1,5 +1,5 @@
 **V2.6.2 - July 11, 2025**
-* Fixed bug: MySQL Time 6-digit microseconds precision is not handled
+* Fixed bug: MySQL Time 6-digit microseconds precision is not handled<br>_Read more: [Converting .NET Date Time Objects to MySQL‐Compliant SQL](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Converting-.NET-Date-Time-Objects-to-MySQL%E2%80%90Compliant-SQL)_
 * Added: Parallel import option (note: The feature has no actual performance gain)<br>_Read more: [Understanding the Parallel Import Mechanism in MySqlBackup.NET v2.6.2](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Import-Mechanism-in-MySqlBackup.NET-v2.6.2)_
 
 **V2.6.1 - July 5, 2025**
