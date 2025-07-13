@@ -33,7 +33,7 @@
 * v2.6 - [Understanding Delimiters and Routine Creation in MySQLBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Delimiters-and-Routine-Creation-in-MySQLBackup.NET) - Updated: July 6th, 2025
 * v2.6 - [Understanding Headers and Footers in MySqlBackup.NET SQL Dump Files](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Headers-and-Footers-in-MySqlBackup.NET-SQL-Dump-Files) - Updated: July 6th, 2025
 
-Other:
+## Other:
 
 * [Manual MySQL Installation Guide for Windows
 ](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Manual-MySQL-Installation-Guide-for-Windows) - Updated: July 10th, 2025
