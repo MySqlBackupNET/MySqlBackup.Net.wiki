@@ -1,6 +1,6 @@
 # MySqlBackup.NET Guide
 
-*Last Updated: July 13th, 2025*
+*Last Updated: July 14th, 2025*
 
 ## User Guides & Documentation
 *How to use MySqlBackup.NET effectively*
