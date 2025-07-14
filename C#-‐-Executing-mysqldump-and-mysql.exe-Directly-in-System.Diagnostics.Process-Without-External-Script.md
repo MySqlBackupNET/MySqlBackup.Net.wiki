@@ -179,7 +179,7 @@ mysql.exe -u root -pmypassword -h localhost -P 3306 --default-character-set=utf8
 ```
 
 #### Using a Config File
-To avoid exposing passwords, use a config file (as shown in the backup section):
+Above examples exposing password in the arguments, which is not allowed in C#. It will cause error. To avoid exposing passwords, use a config file (as shown in the backup section):
 
 ```
 mysql.exe --defaults-file="C:\mysql\my.ini" --database=shop_expresso < "C:\backup.sql"
@@ -194,6 +194,8 @@ mysql.exe --defaults-extra-file="C:\mysql\my.ini" --database=shop_expresso < "C:
 Since the `<` operator is a shell feature (not part of **mysql.exe**), you must run **mysql.exe** through `cmd.exe`. The entire command, including **mysql.exe** and its arguments, is passed as a single argument to `cmd.exe` using the `/C` flag:
 
 ```
+cmd.exe /C "....<wrap everything as single argument>...."
+
 cmd.exe /C ""C:\mysql 8.1\bin\mysql.exe" --defaults-extra-file="C:\mysql\my.ini" 
              --database=shop_expresso < "C:\backup.sql""
 ```
@@ -237,7 +239,7 @@ using (var process = Process.Start(processStartInfo))
 
 ### Method 2: Running mysql.exe Directly with SOURCE Command
 
-Instead of using CMD shell redirection, you can run **mysql.exe** directly and use the `SOURCE` command to load the SQL file. This approach relies on **mysql.exe**'s internal file I/O operations. Each argument passed to **mysql.exe** must be individually wrapped in double quotes, but sub-arguments (e.g., file paths) should not include additional quotes.
+Instead of using CMD shell redirection, we can run **mysql.exe** directly as the main program. In this case, the symbol of `<` file redirection cannot be used. mysql.exe will not understand this `<` symbol. Instead, it uses the `SOURCE` command to load the SQL file. This approach relies on **mysql.exe**'s internal file I/O operations. Each argument passed to **mysql.exe** must be individually wrapped in double quotes, but sub-arguments (e.g., file paths) should not include additional quotes.
 
 ```bash
 mysql.exe "--defaults-extra-file={fileConfig}" "--database={database}" "--execute=SOURCE {file_sql}"
@@ -249,9 +251,20 @@ mysql.exe "--defaults-extra-file=C:\my daily backup\my.ini" "--database=shop_exp
 ```
 
 **Important Notes:**
-- **Correct Syntax:** `--defaults-extra-file=C:\path\to\config\my.ini`
-- **Incorrect Syntax:** `--defaults-extra-file="C:\path\to\config\my.ini"`
-- The `--execute=SOURCE {file_sql}` command may attempt to read binary files if not properly validated. Using quotes around the file path (e.g., `'file_sql'`) may restrict binary file reading, but both approaches work for text files.
+```
+Correct Syntax   : --defaults-extra-file=C:\path\to\config\my.ini
+Incorrect Syntax : --defaults-extra-file="C:\path\to\config\my.ini"
+
+Wrap with single quote in file path:
+
+No wrapping
+--execute=SOURCE {file_sql} << command may attempt to read binary files if not properly validated.
+
+Wrap with single quote
+--execute=SOURCE '{file_sql}' << Using quotes around the file path (e.g., `'file_sql'`) may restrict binary file reading
+
+but both approaches work for text files.
+```
 
 #### C# Implementation
 
