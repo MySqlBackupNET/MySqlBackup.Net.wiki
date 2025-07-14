@@ -1,3 +1,6 @@
+**V2.6.4 - July 14th, 2025**
+- Header
+
 **V2.6.3 - July 13th, 2025**
 * Change: `ExportInfo.GetTotalRowsMode` default value changed to `GetTotalRowsMethod.Skip`. Since the majority of users do not utilize progress reporting, this feature is now disabled by default to eliminate unnecessary time spent calculating total rows. _Read more: [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET)_
 
