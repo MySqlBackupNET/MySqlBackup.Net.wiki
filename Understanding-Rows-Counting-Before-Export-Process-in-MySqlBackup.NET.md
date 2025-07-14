@@ -20,16 +20,22 @@ The key difference is that `INFORMATION_SCHEMA.TABLES` provides an approximate r
 
 ## How MySqlBackup.NET Handles This
 
-MySqlBackup.NET provides flexibility through the `ExportInfo.GetTotalRowsMode` property, which offers three options:
+MySqlBackup.NET provides flexibility through the `ExportInfo.GetTotalRowsMode` property, which offers four options:
 
 ```csharp
 public enum GetTotalRowsMethod
 {
+    Auto = 0,
     Skip = 1,
     InformationSchema = 2,
     SelectCount = 3
 }
 ```
+
+* **Auto**: When there is progress report events subscribed, it will `Skip`, else it will use `SelectCount`.
+* **Skip**: Do not perform rows count. Save time.
+* **InformationSchema**: Get the cached estimated/approximated total rows from `INFORMATION_SCHEMA`. This process is fast.
+* **SelectCount**: Manually count the total rows. Slightly slower than `INFORMATION_SCHEMA`, but it depends on a few factors (storage type, database size, etc). Performance vary, sometimes it could be unnoticeable if compares to `SelectCount`.
 
 **Example usage:**
 ```csharp
@@ -46,11 +52,11 @@ using(var mb = new MySqlBackup(cmd))
 ## Version Changes and Defaults
 
 - **Prior to v2.6:** Default was `GetTotalRowsMethod.InformationSchema` for speed, but with approximate counts
-- **Starting from v2.6.3:** Default changed to `GetTotalRowsMethod.Skip`
+- **Starting from v2.6.4:** Default changed to `GetTotalRowsMethod.Auto`
 
 ## Recommendation
 
-For accurate progress reporting, I recommend explicitly setting:
+For accurate progress reporting, it is recommended to explicitly set:
 ```csharp
 mb.ExportInfo.GetTotalRowsMode = GetTotalRowsMethod.SelectCount;
 ```
