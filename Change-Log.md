@@ -1,8 +1,8 @@
 **V2.6.4 - July 14th, 2025**
 - The same conditions set in the document headers will be excuted before export begin to replicate the same environment as the import process.
 - Both headers and footers will be verified before export begin.
-- New option for `ExportInfo.GetTotalRowsMode`: `GetTotalRowsMethod.Auto`, which is also the default mode. When there is no progress report events subscribed, it will use `GetTotalRowsMethod.Skip`. When there is progress reporting events subscribed, `GetTotalRowsMethod.SelectCount` will be used.
 - Removed the deprecated `ExportInfo.SetTimeZoneUTC` option in favor of unified headers/footers management. Export will now execute all headers, that includes setting the Timezone to UTC.
+- New option for `ExportInfo.GetTotalRowsMode`: `GetTotalRowsMethod.Auto`, which is also the default mode. When there is no progress report events subscribed, it will use `GetTotalRowsMethod.Skip`. When there is progress reporting events subscribed, `GetTotalRowsMethod.SelectCount` will be used.<br> _Read more: [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET)_
 
 **V2.6.3 - July 13th, 2025**
 * Change: `ExportInfo.GetTotalRowsMode` default value changed to `GetTotalRowsMethod.Skip`. Since the majority of users do not utilize progress reporting, this feature is now disabled by default to eliminate unnecessary time spent calculating total rows. _Read more: [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET)_
