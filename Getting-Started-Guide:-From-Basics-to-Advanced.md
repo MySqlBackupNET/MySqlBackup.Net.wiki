@@ -96,7 +96,7 @@ Now let's explore the powerful customization options available through the `Expo
 | `ExportTableStructure` | `bool` | `true` | Exports table schemas (`CREATE TABLE` statements) |
 | `ExportTriggers` | `bool` | `true` | Exports database triggers |
 | `ExportViews` | `bool` | `true` | Exports database views |
-| `GetTotalRowsMode` | `GetTotalRowsMethod` | `Skip` | How to calculate total rows: `InformationSchema` (fast, but estimation only), `SelectCount` (accurate, but slow), or `Skip` |
+| `GetTotalRowsMode` | `GetTotalRowsMethod` | `Auto` | How to calculate total rows: `Auto` (let the system decide), `InformationSchema` (fast, but estimation only), `SelectCount` (accurate, but slow), or `Skip` |
 | `InsertLineBreakBetweenInserts` | `bool` | `false` | Adds line breaks between multiple INSERT statements |
 | `IntervalForProgressReport` | `int` | `100` | Progress update interval in milliseconds |
 | `MaxSqlLength` | `int` | `16MB` | Maximum size for combined INSERT statements |
@@ -104,7 +104,7 @@ Now let's explore the powerful customization options available through the `Expo
 | `ResetAutoIncrement` | `bool` | `false` | Resets auto-increment values to 1 |
 | `RowsExportMode` | `RowsDataExportMode` | `Insert` | How to handle row exports: `Insert`, `InsertIgnore`, `Replace`, `OnDuplicateKeyUpdate`, or `Update` |
 | `ScriptsDelimiter` | `string` | `"|"` | Delimiter for stored procedures, functions, and triggers |
-| `SetTimeZoneUTC` | `bool` | `true` | Sets timezone to UTC for consistent timestamps |
+| `SetTimeZoneUTC` | `bool` | `true` | Warning! Obsolete! Use `SetDocumentHeaders` instead. Sets timezone to UTC for consistent timestamps |
 | `TableColumnValueAdjustments` | `Dictionary<string, Dictionary<string, Func<object, object>>>` | `null` | Custom value transformations per table/column |
 | `TablesToBeExportedDic` | `Dictionary<string, string>` | `null` | Specific tables with custom SELECT statements |
 | `TablesToBeExportedList` | `List<string>` | `null` | Simple list of tables to export |
