@@ -1,7 +1,7 @@
 **V2.6.4 - July 14th, 2025**
 - The same conditions set in the document headers will be excuted before export begin to replicate the same environment as the import process.
 - Both headers and footers will be verified before export begin.
-- Removed the deprecated `ExportInfo.SetTimeZoneUTC` option in favor of unified headers/footers management. Export will now execute all headers, that includes setting the Timezone to UTC.
+- Removed the deprecated `ExportInfo.SetTimeZoneUTC` option in favor of unified headers/footers management. Export will now execute all headers, that includes setting the Timezone to UTC.<br> _Read more: [Understanding Headers and Footers in MySqlBackup.NET SQL Dump Files](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Headers-and-Footers-in-MySqlBackup.NET-SQL-Dump-Files)_
 - New option for `ExportInfo.GetTotalRowsMode`: `GetTotalRowsMethod.Auto`, which is also the default mode. When there is no progress report events subscribed, it will use `GetTotalRowsMethod.Skip`. When there is progress reporting events subscribed, `GetTotalRowsMethod.SelectCount` will be used.<br> _Read more: [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET)_
 
 **V2.6.3 - July 13th, 2025**
