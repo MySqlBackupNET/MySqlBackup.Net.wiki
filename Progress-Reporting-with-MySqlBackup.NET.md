@@ -1204,7 +1204,11 @@ function showWarningMessage(title, message) {
 
 ## Styling Your Progress Interface
 
-CSS styling will not be covered here, as that will be a very long topic. But however, we have already prepared 7 theme style demo in the repository. You can get it at:
+CSS styling will not be covered here, as that will be a very long topic. But however, we have already prepared 7 theme style demo in the repository.
+
+You can view our showcase (demo) of the UI theme at Youtube: [https://youtu.be/D34g7ZQC6Xo](https://youtu.be/D34g7ZQC6Xo)
+
+Here is the source code for the CSS theme:
 
 * [ProgressReport2-2-Theme.js](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/ProgressReport2-2-Theme.js)
 
@@ -1217,8 +1221,6 @@ The repository demonstrates 7 CSS theme idea for your reference:
 * Steampunk Victorian theme
 * Solar Fire theme
 * Futuristic HUD theme
-
-You can view our demo at Youtube: [https://youtu.be/D34g7ZQC6Xo](https://youtu.be/D34g7ZQC6Xo)
 
 Light theme:
 
