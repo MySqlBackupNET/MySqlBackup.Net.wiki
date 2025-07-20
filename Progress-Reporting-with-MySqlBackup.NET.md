@@ -1,6 +1,6 @@
 # How to Implement Progress Reporting with MySqlBackup.NET
 
-[progress-report-ui-theme-steampunk-victorian.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-steampunk-victorian.png)
+![progress-report-ui-theme-steampunk-victorian.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-steampunk-victorian.png)
 
 Welcome! In this comprehensive guide, we'll walk you through creating beautiful, real-time progress reports for database backup and restore operations using MySqlBackup.NET. Whether you're building a desktop application or a web interface, this tutorial will help you create professional-looking progress indicators that keep your users informed throughout the entire process.
 
@@ -1222,31 +1222,31 @@ You can view our demo at Youtube: [https://youtu.be/D34g7ZQC6Xo](https://youtu.b
 
 Light theme:
 
-[progress-report-ui-theme-light.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-light.png)
+![progress-report-ui-theme-light.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-light.png)
 
 Dark theme:
 
-[progress-report-ui-theme-dark.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-dark.png)
+![progress-report-ui-theme-dark.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-dark.png)
 
 Cyberpunk:
 
-[progress-report-ui-theme-cyberpunk.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-cyberpunk.png)
+![progress-report-ui-theme-cyberpunk.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-cyberpunk.png)
 
 Alien 1986 (movie) terminal:
 
-[progress-report-ui-theme-alien1986.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-alien1986.png)
+![progress-report-ui-theme-alien1986.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-alien1986.png)
 
 Steampunk Victorian:
 
-[progress-report-ui-theme-steampunk-victorian.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-steampunk-victorian.png)
+![progress-report-ui-theme-steampunk-victorian.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-steampunk-victorian.png)
 
 Solar Fire:
 
-[progress-report-ui-theme-solarfire.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-solarfire.png)
+![progress-report-ui-theme-solarfire.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-solarfire.png)
 
 Futuristic HUD:
 
-[progress-report-ui-theme-futuristic-hud.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-futuristic-hud.png)
+![progress-report-ui-theme-futuristic-hud.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-futuristic-hud.png)
 
 ## Conclusion
 
