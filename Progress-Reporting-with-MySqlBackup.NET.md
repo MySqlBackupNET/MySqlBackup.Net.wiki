@@ -334,67 +334,27 @@ Example 1: by using query string, simple direct:
 Example 2: by using post request through fetchapi or xmlhttprequest
 in a nutshell, the javascript fetchapi will look something like this:
 ```
-async function backup() {
+// Javascript
 
-    const formData = new FormData();
-    formData.append('action', 'backup');
+// backup
+const formData = new FormData();
+formData.append('action', 'backup');
+const response = await fetch('/apiProgressReport', {
+    method: 'POST',
+    body: formData,
+    credentials: 'include'
+});
 
-    try {
-
-        const response = await fetch('/apiProgressReport', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include' // submit user login credential
-        });
-
-        if (response.ok) {
-            
-            // backend server successfully executed the task
-            
-        }
-        else {
-            
-            // server error
-        }
-    }
-    catch (err) {
-        
-        // network error
-        
-    }
-}
-
-async function restore() {
-
-    const formData = new FormData();
-    formData.append('action', 'restore');
-    // attach and send the file to server
-    formData.append('fileRestore', fileRestore.files[0]); 
-
-    try {
-
-        const response = await fetch('/apiProgressReport', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include' // submit user login credential
-        });
-
-        if (response.ok) {
-            
-            // backend server successfully executed the task
-            
-        }
-        else {
-            
-            // server error
-        }
-    }
-    catch (err) {
-        
-        // network error
-        
-    }
-}
+// restore
+const formData = new FormData();
+formData.append('action', 'restore');
+// attach and send the file to server
+formData.append('fileRestore', fileRestore.files[0]); 
+const response = await fetch('/apiProgressReport', {
+    method: 'POST',
+    body: formData,
+    credentials: 'include'
+});
 ```
 
 ### Backup Implementation
