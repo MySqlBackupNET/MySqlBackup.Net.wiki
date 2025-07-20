@@ -293,6 +293,85 @@ bool IsUserAuthorized()
 }
 ```
 
+With this setup, the front end can access the api in 2 main ways
+
+Example 1: by using query string, simple direct:
+```
+/apiProgressReport?action=backup
+
+/apiProgressReport?action=restore
+
+/apiProgressReport?action=stoptask
+
+/apiProgressReport?action=gettaskstatus
+```
+
+Example 2: by using post request through fetchapi or xmlhttprequest
+in a nutshell, the javascript fetchapi will look something like this:
+```
+async function backup() {
+
+    const formData = new FormData();
+    formData.append('action', 'backup');
+
+    try {
+
+        const response = await fetch('/apiProgressReport', {
+            method: 'POST',
+            body: formData,
+            credentials: 'include' // submit user login credential
+        });
+
+        if (response.ok) {
+            
+            // backend server successfully executed the task
+            
+        }
+        else {
+            
+            // server error
+        }
+    }
+    catch (err) {
+        
+        // network error
+        
+    }
+}
+
+async function restore() {
+
+    const formData = new FormData();
+    formData.append('action', 'restore');
+    // attach and send the file to server
+    formData.append('fileRestore', fileRestore.files[0]); 
+
+    try {
+
+        const response = await fetch('/apiProgressReport', {
+            method: 'POST',
+            body: formData,
+            credentials: 'include' // submit user login credential
+        });
+
+        if (response.ok) {
+            
+            // backend server successfully executed the task
+            
+        }
+        else {
+            
+            // server error
+        }
+    }
+    catch (err) {
+        
+        // network error
+        
+    }
+}
+```
+
 ### Backup Implementation
 
 ```csharp
@@ -612,9 +691,42 @@ Response 1: 5% (ignored due to old apiCallId)
 
 ## Building the Frontend
 
+### Basic Value Container
+
+You can use `<span>` as the container for the values:
+
+```html
+// data that is manually handled by user
+<span id="labelTaskId"></span>
+<span id="labelPercent">0</span>
+<span id="lableTimeStart"></span>
+<span id="lableTimeEnd"></span>
+<span id="lableTimeElapse"></span>
+<span id="labelSqlFilename"></span> // the download webpath for the generated sql dump file
+<span id="labelSha256"></span> // the SHA 256 checksum for the generate file
+
+// typical status: running, completed, error, cancelled
+<span id="labelTaskStatus"></span>
+
+// the following data fields provided by mysqlbackup.net during the progress change events:
+
+// fields for backup used
+<span id="labelCurTableName"></span>
+<span id="labelCurTableIndex"></span>
+<span id="labelTotalTables"></span>
+<span id="labelCurrentRowsAllTables"></span>
+<span id="labelTotalRowsAllTable">0</span>
+<span id="labelCurrentRowsCurrentTables"></span>
+<span id="labelTotalRowsCurrentTable">0</span>
+
+// fields for restore used
+<span id="labelCurrentBytes"></span>
+<span id="lableTotalBytes"></span>
+```
+
 ### HTML Structure
 
-Create a comprehensive progress display:
+Example of a comprehensive progress display:
 
 ```html
 <!-- Progress Bar -->
@@ -737,6 +849,8 @@ const elements = {
 ```
 
 #### Core Functions
+
+Backup, Restore, Stop
 
 ```javascript
 async function backup() {
@@ -913,6 +1027,8 @@ async function fetchTaskStatus() {
 function updateUIValues(data) {
     // Optimize update frequency when task starts
     if (data.PercentCompleted > 0 && intervalMs === 1000) {
+
+        // change the timer interval time
         intervalMs = 100;
         stopIntervalTimer();
         setTimeout(startIntervalTimer, 500);
@@ -1077,21 +1193,35 @@ The repository demonstrates 7 CSS theme idea for your reference:
 * Solar Fire theme
 * Futuristic HUD theme
 
+You can view our demo at Youtube: [https://youtu.be/D34g7ZQC6Xo](https://youtu.be/D34g7ZQC6Xo)
+
+Light theme:
+
 [progress-report-ui-theme-light.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-light.png)
 
+Dark theme:
 
 [progress-report-ui-theme-dark.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-dark.png)
 
+Cyberpunk:
+
 [progress-report-ui-theme-cyberpunk.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-cyberpunk.png)
+
+Alien 1986 (movie) terminal:
 
 [progress-report-ui-theme-alien1986.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-alien1986.png)
 
+Steampunk Victorian:
+
 [progress-report-ui-theme-steampunk-victorian.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-steampunk-victorian.png)
+
+Solar Fire:
 
 [progress-report-ui-theme-solarfire.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-solarfire.png)
 
-[progress-report-ui-theme-futuristic-hud.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-futuristic-hud.png)
+Futuristic HUD:
 
+[progress-report-ui-theme-futuristic-hud.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-futuristic-hud.png)
 
 ## Conclusion
 
