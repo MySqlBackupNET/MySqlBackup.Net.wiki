@@ -652,6 +652,12 @@ void GetTaskStatus()
         }
     }
 }
+
+int GetNewTaskId()
+{
+    // Use Guid to prevent collisions
+    return Math.Abs(Guid.NewGuid().GetHashCode());
+}
 ```
 
 ## Handling Late Echo Responses
