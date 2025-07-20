@@ -236,9 +236,32 @@ class ProgressReportTask
 }
 ```
 
-## Building the Backend API
+## Building the User Interface - Framework Agnostic Approach
 
-Let's create a powerful ASP.NET Web Forms API to handle all operations. First, create a new page and keep only the page directive:
+Now that we've established the fundamental concepts and architecture, we'll proceed to build the user interface. **In this article, we'll be using ASP.NET Web Forms as our demonstration platform** to show how progress reporting integrates seamlessly with web applications.
+
+In this demo of ASP.NET Web Forms, we'll be using:
+
+* **✨ ZERO VIEWSTATE ✨** - *The secret to modern Web Forms*
+* Zero server control
+* No custom user control
+* No postback
+* No UpdatePanel
+* Pure HTML, CSS and Javascript / FetchApi
+
+**Important Note:** Once you understand the core working mechanism and patterns demonstrated in this walkthrough, you can easily replicate these same ideas to build your own UI progress reporting system in **any application framework**. Whether you're developing with:
+
+- **Windows Forms** (WinForms) applications
+- **.NET Core** web applications 
+- **ASP.NET MVC** projects
+- **Blazor** applications
+- **Mono** cross-platform apps
+- **Console applications** with custom UI
+- **WPF** desktop applications
+
+The fundamental principles remain the same: create an intermediary caching layer, implement the two-thread pattern, and provide real-time UI updates. The specific implementation details will vary by framework, but the core architecture and MySqlBackup.NET integration patterns are universally applicable.
+
+Let's begin by building our backend API to handle the backup and restore logic. We'll create a new blank ASP.NET Web Forms page and delete everything from the frontend markup, leaving only the page directive declaration at the top:
 
 ```aspx
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="apiProgressReport.aspx.cs" Inherits="System.pages.apiProgressReport" %>
