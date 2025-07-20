@@ -7,8 +7,8 @@
 
 * v2.6.4 - [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 14th, 2025
 * v2.6.4 - [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 14th, 2025
-* v2.6.4 - [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET) - Updated: July 14th, 2025
 * v2.6.4 - [Progress Reporting with MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-with-MySqlBackup.NET) - Updated: July 21st, 2025
+* v2.6.4 - [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET) - Updated: July 14th, 2025
 * v2.6 - [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table) - Updated: July 4th, 2025
 * v2.6 - [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
 * [Packets larger than max_allowed_packet are not allowed](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed) - Updated: July 4th, 2025
