@@ -7,20 +7,23 @@
 
 * v2.6.4 - [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 14th, 2025
 * v2.6.4 - [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 14th, 2025
-* v2.6.4 - [Understanding Rows Counting Before Export Process in MySqlBackup.NET
-](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET) - Updated: July 14th, 2025
+* v2.6.4 - [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET) - Updated: July 14th, 2025
+* v2.6.4 - [Progress Reporting with MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-with-MySqlBackup.NET) - Updated: July 21st, 2025
 * v2.6 - [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table) - Updated: July 4th, 2025
 * v2.6 - [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
 * [Packets larger than max_allowed_packet are not allowed](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed) - Updated: July 4th, 2025
 * [How to Add This Library into Your Project](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project)
-* [Using Progress Report With Export Backup](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
-* [Using Progress Report With Import Restore](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Import-Restore)
 * [Export Each Table As Separate SQL Backup File](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Export-Each-Table-As-Separate-SQL-Backup-File)
 * [Using Encryption and Compression](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Encryption-and-Compression) - Updated: July 5th, 2025
 * [Example of Using in MemoryStream, Zip and ASP.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Example-of-Using-in-MemoryStream,-Zip-and-ASP.NET)
-* [Running in CentOS (Linux)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux))
 * [Frequently Asked Questions (FAQ) Commonly Seen Error](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Frequently-Asked-Questions-(FAQ)---Commonly-Seen-Error)
 * [Table or Column's name wrapped with double quotes in stead of single quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
+* [Running in CentOS (Linux)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux))
+
+_Old documentation_
+
+* [Using Progress Report With Export Backup](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
+* [Using Progress Report With Import Restore](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Import-Restore)
 
 
 ## Technical Deep Dives & Implementation Insights
