@@ -160,7 +160,7 @@ Understanding the architecture is crucial for building robust progress reporting
 
 ## Creating the Progress Data Model
 
-Here's a comprehensive class to cache all progress information:
+In your application, you need to write your own class to hold the progress values at your side. Here's a comprehensive class to cache all progress information:
 
 ```csharp
 class ProgressReportTask
