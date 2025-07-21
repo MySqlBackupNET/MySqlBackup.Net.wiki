@@ -1224,10 +1224,6 @@ Backend API:
 
 * https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/apiProgressReport2.aspx.cs
 
-Theme CSS:
-
-* https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/ProgressReport2-2-Theme.js
-
 ## Conclusion
 
 Congratulations! You've now built a comprehensive, professional-grade progress reporting system for MySqlBackup.NET operations. This system provides:
