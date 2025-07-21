@@ -1174,19 +1174,15 @@ CSS styling will not be covered here, as that will be a very long topic. But how
 
 You can view our showcase (demo) of the UI theme at Youtube: [https://youtu.be/D34g7ZQC6Xo](https://youtu.be/D34g7ZQC6Xo)
 
-Here is the source code for the CSS theme:
+The repository of this project demonstrates 7 CSS theme idea for the same html structure:
 
-* [ProgressReport2-2-Theme.js](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/ProgressReport2-2-Theme.js)
-
-The repository demonstrates 7 CSS theme idea for your reference:
-
-* Light theme
-* Dark theme
-* Cyberpunk theme
-* Alien 1986 (movie0 terminal theme
-* Steampunk Victorian theme
-* Solar Fire theme
-* Futuristic HUD theme
+* Light theme - [light.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/light.css)
+* Dark theme - [dark.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/dark.css) 
+* Cyberpunk theme - [cyberpunk.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/cyberpunk.css)
+* Alien 1986 (movie0 terminal theme - [retro.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/retro.css)
+* Steampunk Victorian theme - [steampunk.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/steampunk.css)
+* Solar Fire theme - [solarfire.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/solarfire.css)
+* Futuristic HUD theme - [hud.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/hud.css)
 
 Light theme:
 
