@@ -315,8 +315,8 @@ Now, we have build an api endpoint that allows the frontend to tell the server t
 
 There are two main ways that the frontend can do this with:
 
-* Get Request or
-* Post Request
+* `Get` Request or
+* `Post` Request
 
 Using Get Request:
 
@@ -365,9 +365,9 @@ async function backup() {
 
 In this context, it is recommended to use Post request, as the query string will not be exposed to server log.
 
-Next, at the frontend, use a timer to call the api endpoint to get the progress status every 200 miliseconds (5 times per second).
+Next, at the frontend, write a new function `getStatus()` to get the progress status from the backend:
 
-```
+```javascript
 async function getStatus() {
 
     const formData = new FormData();
@@ -477,9 +477,9 @@ Which at the frontpage you will have the following html span containers for abov
 Now, we'll be using an interval timer to repeatly call the function `getStatus()` every 200ms to continuously update the frontend UI.
 
 ```
-// Start monitoring
 let intervalTimer = null;
 
+// Start monitoring
 startMonitoring() {
     stopMonitoring();
     intervalTimer = setInterval(
@@ -520,7 +520,6 @@ async function backup() {
     
     // by this point the backup task has already begun
     // start monitoring the progress status
-    
     startMonitoring();
 }
 ```
@@ -567,6 +566,12 @@ async function getStatus() {
     }
 }
 ```
+
+Above is the basic walkthrough.
+
+Now, let's move to the full complete implementation walkthrough:
+
+## Full Walkthrough
 
 MySqlBackup.NET provides two essential classes that make progress reporting possible:
 
