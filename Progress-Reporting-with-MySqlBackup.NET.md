@@ -12,6 +12,8 @@ Before we dive into the code, check out this visual demonstration of what we'll 
 
 This video showcases the real-time progress reporting system in action, complete with multiple beautiful CSS themes that you can customize for your application.
 
+![progress-report-diagram.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-diagram.png)
+
 ## Understanding the Foundation
 
 MySqlBackup.NET provides two essential classes that make progress reporting possible:
