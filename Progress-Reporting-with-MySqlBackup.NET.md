@@ -1386,37 +1386,15 @@ async function backup() {
     const formData = new FormData();
     formData.append('action', 'backup');
 
-    try {
-        const response = await fetch('/apiProgressReport', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include'
-        });
-
-        if (response.ok) {
-            const responseText = await response.text();
-            
-            if (responseText.startsWith("0|")) {
-                const error = responseText.substring(2);
-                showErrorMessage("Backup Failed", error);
-            } else {
-                taskId = parseInt(responseText);
-                
-                if (!isNaN(taskId)) {
-                    intervalMs = 1000;
-                    startIntervalTimer();
-                    showSuccessMessage("Backup Started", "Database backup has begun successfully");
-                } else {
-                    showErrorMessage("Error", `Invalid task ID: ${responseText}`);
-                }
-            }
-        } else {
-            const errorText = await response.text();
-            showErrorMessage("Server Error", errorText);
-        }
-    } catch (error) {
-        console.error('Backup API call failed:', error);
-        showErrorMessage("Network Error", error.message);
+    const result = await fetchData(formData);
+    
+    if (result.ok) {
+        taskId = result.thisTaskid;
+        intervalMs = 1000;
+        startIntervalTimer();
+        showSuccessMessage("Backup Started", "Database backup has begun successfully");
+    } else {
+        showErrorMessage("Backup Failed", result.errMsg);
         stopIntervalTimer();
     }
 }
@@ -1433,37 +1411,15 @@ async function restore() {
     formData.append('action', 'restore');
     formData.append('fileRestore', elements.fileRestore.files[0]);
 
-    try {
-        const response = await fetch('/apiProgressReport', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include'
-        });
-
-        if (response.ok) {
-            const responseText = await response.text();
-            
-            if (responseText.startsWith("0|")) {
-                const error = responseText.substring(2);
-                showErrorMessage("Restore Failed", error);
-            } else {
-                taskId = parseInt(responseText);
-                
-                if (!isNaN(taskId)) {
-                    intervalMs = 1000;
-                    startIntervalTimer();
-                    showSuccessMessage("Restore Started", "Database restore has begun successfully");
-                } else {
-                    showErrorMessage("Error", `Invalid task ID: ${responseText}`);
-                }
-            }
-        } else {
-            const errorText = await response.text();
-            showErrorMessage("Server Error", errorText);
-        }
-    } catch (error) {
-        console.error('Restore API call failed:', error);
-        showErrorMessage("Network Error", error.message);
+    const result = await fetchData(formData);
+    
+    if (result.ok) {
+        taskId = result.thisTaskid;
+        intervalMs = 1000;
+        startIntervalTimer();
+        showSuccessMessage("Restore Started", "Database restore has begun successfully");
+    } else {
+        showErrorMessage("Restore Failed", result.errMsg);
         stopIntervalTimer();
     }
 }
@@ -1478,29 +1434,12 @@ async function stopTask() {
     formData.append("action", "stoptask");
     formData.append("taskid", taskId);
 
-    try {
-        const response = await fetch('/apiProgressReport', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include'
-        });
-
-        if (response.ok) {
-            const responseText = await response.text();
-            
-            if (responseText === "1") {
-                showSuccessMessage("Stop Requested", "The task is being cancelled...");
-            } else {
-                const error = responseText.startsWith("0|") ? responseText.substring(2) : responseText;
-                showErrorMessage("Stop Failed", error);
-            }
-        } else {
-            const errorText = await response.text();
-            showErrorMessage("Server Error", errorText);
-        }
-    } catch (error) {
-        console.error('Stop task API call failed:', error);
-        showErrorMessage("Network Error", error.message);
+    const result = await fetchData(formData);
+    
+    if (result.ok) {
+        showSuccessMessage("Stop Requested", "The task is being cancelled...");
+    } else {
+        showErrorMessage("Stop Failed", result.errMsg);
         stopIntervalTimer();
     }
 }
@@ -1517,36 +1456,16 @@ async function fetchTaskStatus() {
     formData.append('taskid', taskId);
     formData.append('apicallid', apiCallId);
 
-    try {
-        const response = await fetch('/apiProgressReport', {
-            method: 'POST',
-            body: formData,
-            credentials: 'include'
-        });
-
-        if (response.ok) {
-            const responseText = await response.text();
-            
-            try {
-                const jsonObject = JSON.parse(responseText);
-
-                // Ignore late responses
-                if (jsonObject.ApiCallIndex !== apiCallId) {
-                    return;
-                }
-
-                updateUIValues(jsonObject);
-            } catch (parseError) {
-                console.error('JSON parsing error:', parseError);
-                showErrorMessage("Data Error", "Invalid response from server");
-            }
-        } else {
-            const errorText = await response.text();
-            showErrorMessage("Server Error", errorText);
+    const result = await fetchData(formData);
+    
+    if (result.ok) {
+        // Ignore late responses
+        if (result.jsonObject.ApiCallIndex !== apiCallId) {
+            return;
         }
-    } catch (error) {
-        console.error('Status fetch failed:', error);
-        showErrorMessage("Network Error", error.message);
+        updateUIValues(result.jsonObject);
+    } else {
+        showErrorMessage("Status Fetch Failed", result.errMsg);
         stopIntervalTimer();
     }
 }
@@ -1646,6 +1565,72 @@ function updateUIValues(data) {
 #### Utility Functions
 
 ```javascript
+// Centralized API handler
+async function fetchData(formData) {
+    try {
+        let action = formData.get("action") || "";
+
+        const response = await fetch('/apiProgressReport', {
+            method: 'POST',
+            body: formData,
+            credentials: 'include'
+        });
+
+        if (response.ok) {
+            const responseText = await response.text();
+
+            if (responseText.startsWith("0|")) {
+                let err = responseText.substring(2);
+                return { ok: false, errMsg: err };
+            }
+            else {
+                if (!responseText || responseText.trim() === '') {
+                    let err = "Empty response from server";
+                    return { ok: false, errMsg: err };
+                }
+                else {
+                    // Success
+                    if (action == "backup" || action == "restore") {
+                        let _thisTaskid = parseInt(responseText);
+                        if (isNaN(_thisTaskid)) {
+                            let err = `Invalid Task ID: ${_thisTaskid}`;
+                            return { ok: false, errMsg: err };
+                        }
+                        else {
+                            return { ok: true, thisTaskid: _thisTaskid };
+                        }
+                    }
+                    else if (action == "stoptask") {
+                        if (responseText == "1") {
+                            return { ok: true };
+                        }
+                        else {
+                            let err = `Unable to stop task`;
+                            return { ok: false, errMsg: err };
+                        }
+                    }
+                    else if (action == "gettaskstatus") {
+                        try {
+                            let thisJsonObject = JSON.parse(responseText);
+                            return { ok: true, jsonObject: thisJsonObject };
+                        }
+                        catch (err) {
+                            return { ok: false, errMsg: err };
+                        }
+                    }
+                }
+            }
+        }
+        else {
+            const err = await response.text();
+            return { ok: false, errMsg: err };
+        }
+    }
+    catch (err) {
+        return { ok: false, errMsg: err };
+    }
+}
+
 function resetUIValues() {
     // Reset all display elements
     Object.values(elements).forEach(element => {
