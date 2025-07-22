@@ -146,7 +146,7 @@ static void AutoDeleteFile(string filePathCnf)
 
 ## Restore / Import Using mysql.exe
 
-The **mysql.exe** command-line tool can restore (or import) a database in two primary ways:
+The **mysql.exe** command-line tool can restore (or import) a database in 3 primary ways:
 1. Using CMD shell with file redirection (`<`).
 2. Running **mysql.exe** directly with the `SOURCE` command.
 3. Running **mysql.exe** directly without `SOURCE` command by using C# `StreamReader`
@@ -194,7 +194,7 @@ mysql.exe --defaults-extra-file="C:\mysql\my.ini" --database=shop_expresso < "C:
 Since the `<` operator is a shell feature (not part of **mysql.exe**), you must run **mysql.exe** through `cmd.exe`. The entire command, including **mysql.exe** and its arguments, is passed as a single argument to `cmd.exe` using the `/C` flag:
 
 ```
-cmd.exe /C "....<wrap everything as single argument>...."
+cmd.exe /C "....wrap everything as single argument including double quote...."
 
 cmd.exe /C ""C:\mysql 8.1\bin\mysql.exe" --defaults-extra-file="C:\mysql\my.ini" 
              --database=shop_expresso < "C:\backup.sql""
