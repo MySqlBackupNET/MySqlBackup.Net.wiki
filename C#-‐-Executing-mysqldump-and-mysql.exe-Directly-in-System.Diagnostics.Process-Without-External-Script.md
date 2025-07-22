@@ -242,18 +242,23 @@ using (var process = Process.Start(processStartInfo))
 Instead of using CMD shell redirection, we can run **mysql.exe** directly as the main program. In this case, the symbol of `<` file redirection cannot be used. mysql.exe will not understand this `<` symbol. Instead, it uses the `SOURCE` command to load the SQL file. This approach relies on **mysql.exe**'s internal file I/O operations. Each argument passed to **mysql.exe** must be individually wrapped in double quotes, but sub-arguments (e.g., file paths) should not include additional quotes.
 
 ```bash
+mysql.exe "... argument 1..." ".. argument 2.." ".. argument 3.." ".. argument 4.."
+
+Note: within each block of argument, white space is allowed
+
 mysql.exe "--defaults-extra-file={fileConfig}" "--database={database}" "--execute=SOURCE {file_sql}"
 ```
 
 **Example:**
 ```bash
-mysql.exe "--defaults-extra-file=C:\my daily backup\my.ini" "--database=shop_expresso" "--execute=SOURCE C:\mysql\backup\daily backup 2025-06-27\backup.sql"
+mysql.exe "--defaults-extra-file=C:\my daily backup\my.ini" "--database=shop_expresso" 
+          "--execute=SOURCE C:\mysql\backup\daily backup 2025-06-27\backup.sql"
 ```
 
 **Important Notes:**
 ```
-Correct Syntax   : --defaults-extra-file=C:\path\to\config\my.ini
-Incorrect Syntax : --defaults-extra-file="C:\path\to\config\my.ini"
+Correct Syntax   : --defaults-extra-file=C:\path to config\my.ini   << white space allowed
+Incorrect Syntax : --defaults-extra-file="C:\path to config\my.ini"
 
 Wrap with single quote in file path:
 
