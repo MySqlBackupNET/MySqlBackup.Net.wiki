@@ -483,7 +483,7 @@ let intervalTimer = null;
 startMonitoring() {
     stopMonitoring();
     intervalTimer = setInterval(
-        () => this.fetchStatus(),
+        () => getStatus(),
         200);
 },
 
