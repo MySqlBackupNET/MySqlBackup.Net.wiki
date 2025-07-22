@@ -569,7 +569,7 @@ async function getStatus() {
 
 Above is the basic walkthrough.
 
-Now, let's move to the full complete implementation walkthrough:
+If you've followed along this far, congratulations! You now understand the core concepts. What follows is the production-ready implementation with all the bells and whistles - error handling, cancellation, file management, and more. Don't worry if it looks complex - it's built on the same foundation you just learned.
 
 ## Full Walkthrough
 
