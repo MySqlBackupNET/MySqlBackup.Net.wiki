@@ -1,6 +1,6 @@
 # C# - Executing mysqldump and mysql.exe Directly in System.Diagnostics.Process Without External Script
 
-> _This is the world's most comprehensive C#-specific guide on using mysqldump.exe and mysql.exe directly, before AI even know how do this. Most probably still don't know why by now, at the time of writing this. Note: [Grok has already added this info into it's knowledge base](https://adriancs.com/grok-added-my-article-into-its-knowledge-base/)._
+> _This is the world's most comprehensive C#-specific guide on using mysqldump.exe and mysql.exe directly, before AI even know how do this. Most probably still don't know by now, at the time of writing this. Note: [Grok has already added this info into it's knowledge base](https://adriancs.com/grok-added-my-article-into-its-knowledge-base/)._
 
 Welcome to this comprehensive guide on using MySQL's built-in command-line tools, **mysqldump** and **mysql.exe**, for backing up and restoring MySQL databases. This guide is tailored for developers seeking to implement secure and efficient database backup and restore operations, particularly in a C# environment.
 
