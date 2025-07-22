@@ -2,6 +2,24 @@
 
 ![progress-report-ui-theme-steampunk-victorian.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-steampunk-victorian.png)
 
+## Table of Contents
+
+1. [Introduction](#introduction)
+2. [🎥 Live Demo](#live-demo)
+3. [An Overall of Lifecycle of Export Progress](#an-overall-of-lifecycle-of-export-progress)
+4. [Step by Step Guide - Understanding the Foundation](#step-by-step-guide---understanding-the-foundation)
+5. [Full Walkthrough](#full-walkthrough)
+6. [Getting Started: Basic Progress Events](#getting-started-basic-progress-events)
+7. [Choosing the Right Update Frequency](#choosing-the-right-update-frequency)
+8. [Architecture: The Two-Thread Pattern](#architecture-the-two-thread-pattern)
+9. [Creating the Progress Data Model](#creating-the-progress-data-model)
+10. [Building the User Interface - Framework Agnostic Approach](#building-the-user-interface---framework-agnostic-approach)
+11. [Handling Late Echo Responses](#handling-late-echo-responses)
+12. [Building the Frontend](#building-the-frontend)
+13. [Styling Your Progress Interface](#styling-your-progress-interface)
+14. [Source Code and Demo](#source-code-and-demo)
+15. [Conclusion](#conclusion)
+
 Welcome! In this comprehensive guide, we'll walk you through creating beautiful, real-time progress reports for database backup and restore operations using MySqlBackup.NET. Whether you're building a desktop application or a web interface, this tutorial will help you create professional-looking progress indicators that keep your users informed throughout the entire process.
 
 ## 🎥 Live Demo
