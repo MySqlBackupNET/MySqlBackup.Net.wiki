@@ -38,7 +38,7 @@ Everything is happening all at once:
 
 ## Step by Step Guide - Understanding the Foundation
 
-In export process, MySqlBackup.NET provides the progress status through the the event `mb.ExportProgressChanged`:
+In export process, MySqlBackup.NET provides the progress status through the event `mb.ExportProgressChanged`:
 
 ```csharp
 void Backup()
@@ -105,9 +105,9 @@ public class TaskInfo
 }
 ```
 
-Declare a global static `ConcurrentDictionary` to hold the class. `ConcurrentDictionary` is a specialized thread safe variable. It allows multiple different threads to safely read and write the hold values.
+Declare a global static `ConcurrentDictionary` to hold the class. `ConcurrentDictionary` is a specialized thread safe variable. It allows multiple different threads to safely read and write the values.
 
-We marking it static so that the caching values can be access by all threads (all request) of the whole application.
+We are marking it static so that the caching values can be accessed by all threads (all request) of the whole application.
 
 ```
 public class api
@@ -132,7 +132,7 @@ public class api
 }
 ```
 
-Next, we are going to receive the progress status value provided by MySqlBackup.NET:
+Next, we are going to receive the progress status values provided by MySqlBackup.NET:
 
 ```csharp
 public class api
@@ -262,6 +262,8 @@ namespace myweb
 Patch the code that we've written previously to the backend of this web form page:
 
 ```csharp
+// backend C#
+
 public partial class apiBackup : System.Web.UI.Page
 {
     string constr = "server=localhost;user=root;pwd=1234;database=mydatabase;";
@@ -292,7 +294,7 @@ public partial class apiBackup : System.Web.UI.Page
         _ = Task.Run(() => { BeginBackup(newTaskId); });
         
         // immediately tell the task id to the frontend
-        Respond.Write(newTaskId.ToString());
+        Response.Write(newTaskId.ToString());
     }
 
     void BeginBackup(int newTaskId)
@@ -329,7 +331,7 @@ public partial class apiBackup : System.Web.UI.Page
     }
 ```
 
-Now, we have build an api endpoint that allows the frontend to tell the server to start a backup task.
+Now, we have built an api endpoint that allows the frontend to tell the server to start a backup task.
 
 There are two main ways that the frontend can do this with:
 
@@ -339,6 +341,8 @@ There are two main ways that the frontend can do this with:
 Using Get Request:
 
 ```javascript
+// frontend javascript
+
 // cache the task id globally at the frontend
 let taskid = 0;
 
@@ -360,6 +364,8 @@ async function backup() {
 
 Using Post Request:
 ```javascript
+// frontend javascript
+
 async function backup() {
 
     const formData = new FormData();
@@ -386,6 +392,8 @@ In this context, it is recommended to use Post request, as the query string will
 Next, at the frontend, write a new function `getStatus()` to get the progress status from the backend:
 
 ```javascript
+// frontend javascript
+
 async function getStatus() {
 
     const formData = new FormData();
@@ -426,8 +434,8 @@ void GetStatus()
 
     int _taskid = Convert.ToInt32(requestTaskId);
 
-    // get the task info
-    if (dicTask.TryGetValue(taskid, out var taskInfo))
+    // get the task info from the global dictionary
+    if (dicTask.TryGetValue(_taskid, out var taskInfo))
     {
         // convert the class object into json string 
         
@@ -447,6 +455,8 @@ void GetStatus()
 Example of responding text:
 
 ```json
+// json
+
 {
   "IsComplete": false,
   "Percent": 50,
@@ -458,6 +468,8 @@ Example of responding text:
 Go back to the frontend, continue to handle the request at the frontend:
 
 ```javascript
+// frontend javascript
+
 async function getStatus() {
     const formData = new FormData();
     formData.append('action', 'getstatus');
@@ -486,15 +498,19 @@ async function getStatus() {
 Which at the frontpage you will have the following html span containers for above javascript to fill in with:
 
 ```html
+// frontend html
+
 <p>Is Complete: <span id="spanIsComplete"></span></p>
 <p>Percent: <span id="spanPercent"></span></p>
 <p>Total Rows: <span id="spanTotalRows"></span></p>
 <p>Current Row: <span id="spanCurrentRow"></span></p>
 ```
 
-Now, we'll be using an interval timer to repeatly call the function `getStatus()` every 200ms to continuously update the frontend UI.
+Now, we'll be using an interval timer to repeatedly call the function `getStatus()` every 200ms to continuously update the frontend UI.
 
 ```
+// frontend javascript
+
 let intervalTimer = null;
 
 // Start monitoring
@@ -521,6 +537,8 @@ stopMonitoring() {
 Now, after the backup is successfully called to work, we'll begin monitoring the progress by calling the interval timer:
 
 ```javascript
+// frontend javascript
+
 async function backup() {
 
     const formData = new FormData();
@@ -557,6 +575,8 @@ _... You want to pause for a moment to think?_
 Yes, right after the value returned from backend, where we can check the completion status. If it is completed, simply call the timer to stop:
 
 ```javascript
+// frontend javascript
+
 async function getStatus() {
     const formData = new FormData();
     formData.append('action', 'getstatus');
@@ -581,6 +601,144 @@ async function getStatus() {
     if (jsonObject.IsComplete) {
         // yes, it's completed, call the timer stop now
         stopMonitoring();
+    }
+}
+```
+
+Now, before we proceed to the full walkthrough section. Let's do one more function.
+
+What if we want to stop the export before it gets finished?
+
+Let's create another javascript function to call the backend to stop the process:
+
+```javascript
+// frontend javascript
+
+async function stopTask() {
+
+    const formData = new FormData();
+    formData.append("action", "stoptask");
+    formData.append("taskid", taskid);
+
+    // sending stop request to backend
+    const response = await fetch('/api', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    });
+}
+```
+
+Back to C# backend api endpoint.
+
+First edit the task info object to handle the stop request:
+
+```csharp
+// backend C#
+
+public class TaskInfo
+{
+    public bool IsComplete { get; set;} = false;
+    public int Percent { get; set; } = 0;
+    public long TotalRows { get; set; } = 0L;
+    public long CurrentRow { get; set; } = 0L;
+    
+    // add a boolean flag for marking the task to be cancelled
+    public bool RequestCancel { get; set; } = false;
+}
+
+Let's handle the new stop request:
+
+```csharp
+// backend C#
+
+protected void Page_Load(object sender, EventArgs e)
+{
+    string action = Request["action"] + "";
+
+    switch (action)
+    {
+        case "backup":
+            Backup();
+            break;
+        case "getstatus":
+            GetStatus();
+            break;
+            
+        // handle stop request
+        case "stop":
+            Stop();
+            break;
+    }
+}
+
+void Stop()
+{
+    string requestTaskId = Request["taskid"] + "";
+
+    int _taskid = Convert.ToInt32(requestTaskId);
+
+    // get the task info
+    if (dicTask.TryGetValue(_taskid, out var taskInfo))
+    {
+        // set the boolean flag to signal the request to cancel task
+        taskInfo.RequestCancel = true;
+    }
+}
+```
+
+As you can see, the additional handling of stop request does not immediately stop the process. It only set a boolean flag. We cannot directly call the MySqlBackup to stop, but instead we set the boolean to notify MySqlBackup.NET to stop.
+
+According to the previous interval time setup, MySqlBackup.NET will interact with the backend every 200ms, that is the moment, we have the opportunity to communicate with the export process.
+
+Here is the code that we have already written in the previous section, at the very end of this code, do the real stopping action:
+
+```csharp
+// backend C#
+void BeginBackup(int newTaskId)
+{
+    taskid = newTaskId;
+
+    string fileBackup = Server.MapPath("~/backup.sql");
+
+    TaskInfo taskInfo = new TaskInfo();
+
+    dicTask[newTaskId] = taskInfo;
+
+    using (var conn = new MySqlConnection(constr))
+    using (var cmd = conn.CreateCommand())
+    using (var mb = new MySqlBackup(cmd))
+    {
+        conn.Open();
+        mb.ExportInfo.IntervalForProgressReport = 200; // 5 updates per second
+        mb.ExportProgressChanged += Mb_ExportProgressChanged;
+        mb.ExportToFile(fileBackup);
+    }
+
+    taskInfo.IsComplete = true;
+}
+
+private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
+{
+    if (dicTask.TryGetValue(taskid, out var taskInfo))
+    {
+        taskInfo.TotalRows = e.TotalRowsInAllTables;
+        taskInfo.CurrentRow = e.CurrentRowIndexInAllTables;
+        taskInfo.Percent = CalculatePercent(taskInfo.TotalRows, taskInfo.CurrentRow);
+        
+        // MySqlBackup.NET will contact the backend every 200ms
+        // Here is the oppurtunity that we can talk to MySqlBackup
+        
+        // Check the cancellation boolean flag
+        if (taskInfo.RequestCancel)
+        {
+            // Now, here we directly control MySqlBackup to stop all it's inner processes.
+            // Do the real "stop" here
+            ((MySqlBackup)sender).StopAllProcess();
+            
+            // Note: When a task is cancelled, you may want to clean up the partially created file
+            // This will be handled in the full implementation section
+        }
     }
 }
 ```
@@ -1718,7 +1876,7 @@ The repository of this project demonstrates 7 CSS theme idea for the same html s
 * Light theme - [light.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/light.css)
 * Dark theme - [dark.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/dark.css) 
 * Cyberpunk theme - [cyberpunk.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/cyberpunk.css)
-* Alien 1986 (movie0 terminal theme - [retro.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/retro.css)
+* Alien 1986 (movie) terminal theme - [retro.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/retro.css)
 * Steampunk Victorian theme - [steampunk.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/steampunk.css)
 * Solar Fire theme - [solarfire.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/solarfire.css)
 * Futuristic HUD theme - [hud.css](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme/hud.css)
