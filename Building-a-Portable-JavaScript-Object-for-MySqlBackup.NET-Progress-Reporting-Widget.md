@@ -53,7 +53,7 @@ First, assume that we have already build a backend api, which is:
 /apiBackup
 ```
 
-And this is the task handler:
+And this is the backend C# task handler:
 
 ```csharp
 public partial class apiBackup : System.Web.UI.Page
@@ -261,7 +261,7 @@ The basic structure of the portable javascript object:
 })(window);
 ```
 
-Now, we'll just need to fill in the blanks. Below will some of the portion of the code just for demonstration of the idea to make a portable javascript object. For full working source code, please visit the following page:
+Now, we'll just need to fill in the blanks. Below are some portions of the code just for demonstration of the idea of making a portable JavaScript object. For the full working source code, please visit the following page:
 
 [github - ProgressReportWidget2-3.js](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/cssjs/ProgressReportWidget2-3.js)
 
