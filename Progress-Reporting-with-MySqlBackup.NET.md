@@ -666,7 +666,7 @@ protected void Page_Load(object sender, EventArgs e)
             break;
             
         // handle stop request
-        case "stop":
+        case "stoptask":
             Stop();
             break;
     }
