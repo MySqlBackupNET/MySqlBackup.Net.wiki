@@ -1,4 +1,6 @@
-# Using Web Socket to Do Real-Time Progress Report - The More Effortless, Easier and Natural Way Than HTTP Request - MySqlBackup.NET Progress Report Series
+# Using Web Socket to Do Real-Time Progress Report 
+
+> _The More Effortless, Easier and Natural Way Than HTTP Request - MySqlBackup.NET Progress Report Series_
 
 Web Socket establishes a single constant connection between the frontend and backend server. This allows a REAL-TIME and BI-DIRECTION communication. Both sides can initiate the message sending to the other side. This type of data transmission has lower lantency, cleaner and effortless for data exchanges. It works very well for this kind of constant interval communication between frontend and backend. Now, backend server (API) can pro-actively send the progress status updates to the frontend without just passively waiting for the frontend to do http request to get the updates.
 
