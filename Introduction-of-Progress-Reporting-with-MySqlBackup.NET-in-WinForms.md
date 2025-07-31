@@ -8,7 +8,7 @@ An overview of a backup process in web application:
 
 ![Example of MySqlBackup Progress Reporting UI](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/master/wiki/progress-report-diagram.png)
 
-After you have understood the pattern and core mechanism of the progress reporting, these patterns can easily be replicated to any other forms of application, such as WinForms/WPF/Console, ASP.NET MVC, .NET Core Web App, etc.
+After you have understood the pattern and core mechanism of the progress reporting, these patterns can easily be replicated to any other forms of application, such as WinForms/WPF/Console, ASP.NET Web Forms, ASP.NET MVC, .NET Core Web App, etc.
 
 In this series, we will be documenting the making of progress reporting in various application environment with various method:
 
