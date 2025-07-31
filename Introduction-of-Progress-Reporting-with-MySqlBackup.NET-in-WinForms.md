@@ -161,6 +161,13 @@ MySqlBackup.NET will send progress status to the "Control Centre", then your app
 
 In desktop application (WinForms/WPF/Console), due to the nature of the app environment, the intermediary caching can be as simple as just cache it as the class level global variable.
 
+Enabling multi-threading:
+```csharp
+using System.Threading.Tasks;
+```
+
+The code behind of the Form:
+
 ```csharp
 public partial class Form1 : Form
 {
@@ -200,6 +207,7 @@ public partial class Form1 : Form
         has_error = false;
         err_msg = "";
 
+        // multi-threading
         // 2nd thread, run the backup on another thread for not locking the main UI thread
         _ = Task.Run(() => { BeginBackup(); });
     }
