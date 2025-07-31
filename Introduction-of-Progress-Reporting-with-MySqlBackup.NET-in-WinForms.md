@@ -12,7 +12,7 @@ After you have understood the pattern and core mechanism of the progress reporti
 
 In this series, we will be documenting the making of progress reporting in various application environment with various method:
 
-| Application | Method | Communication<br> Direction | Frontend to<br>Backend | Backend to<br> Frontend |
+| Application | Method | Initiation of<br>Communication<br> Direction | Frontend to<br>Backend | Backend to<br> Frontend |
 |-------------|--------|-----------------------------|------------------------|-------------------------|
 | Desktop Application<br>(WinForms/WPF/Console)<br>(Part 1: This article) | Multi-Threading | Bi-Direction | Yes | Yes |
 | Web Application (Part 2) | HTTP Request | One Way | Yes | No |
