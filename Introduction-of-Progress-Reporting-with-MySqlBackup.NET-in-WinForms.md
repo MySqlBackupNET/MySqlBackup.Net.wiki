@@ -31,7 +31,7 @@ Now, let us begin with the introduction of the fundamental mechanism of the proc
 
 MySqlBackup.NET provides the following progress values during the process:
 
-*Backup/Export*
+**Backup/Export**
 
 * Total Rows
 * Current Rows (Current Processing)
@@ -41,7 +41,7 @@ MySqlBackup.NET provides the following progress values during the process:
 * Total Rows in Current Table
 * Current Rows in Current Table
 
-*Restore/Import*
+**Restore/Import**
 
 * Total Bytes
 * Current Bytes
@@ -53,7 +53,7 @@ These values can be accessed/obtained through event subscriptions of
 
 Example:
 
-*Backup/Export*
+**Backup/Export**
 
 ```csharp
 void Backup()
@@ -103,7 +103,7 @@ void Mb_ExportProgressChanged(object sender, ExportProgressArgs e, int taskId)
 
 ```
 
-*Restore/Import*
+**Restore/Import**
 
 ```csharp
 void Restore()
