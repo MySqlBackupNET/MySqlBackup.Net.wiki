@@ -1,4 +1,4 @@
-# Introduction of Progress Reporting with MySqlBackup.NET in WinForms
+# Part 1: Introduction of Progress Reporting with MySqlBackup.NET in WinForms
 
 This article begins the series of doing progressing reporting with MySqlBackup.NET by introducing the basic walkthrough, concepts and core working mechanism.
 
