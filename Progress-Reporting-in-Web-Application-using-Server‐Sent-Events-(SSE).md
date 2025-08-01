@@ -181,6 +181,7 @@ private void HandleSSERequest()
 
     try 
     {
+        // Event name: "connected"
         // Send initial connection event
         SendSSEEvent("connected", $"Subscribed to task {taskId}");
 
@@ -192,12 +193,14 @@ private void HandleSSERequest()
 
             if (taskInfo != null)
             {
+                // Event name: "progress"
                 // Send progress update for active task, formatted as JSON string
                 SendSSEEvent("progress", JsonSerializer.Serialize(taskInfo));
 
                 // If task is completed, send final update and close
                 if (taskInfo.IsCompleted)
                 {
+                    // Event name: "completed"
                     SendSSEEvent("completed", JsonSerializer.Serialize(taskInfo));
 
                     // Terminate the loop
