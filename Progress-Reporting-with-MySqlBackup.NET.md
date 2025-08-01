@@ -10,9 +10,9 @@ The Backend refers to the web server.
 
 There are a few ways of communication method between Frontend and Backend. The methods that we'll be discussing in the series are:
 
-* HTTP Request / API Endpoint or the synonym - RESTful API, or simply just API
-* Web Socket - A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast.
-* Server-Sent Events (SSE) - A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast.
+* **HTTP Request / API Endpoint** or the synonym - RESTful API, or simply just API.
+* **Web Socket** - A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast.
+* **Server-Sent Events (SSE)** - A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast.
 
 This article, we'll first explore the HTTP Request + API Endpoint method. We'll demonstrate the working mechanism in Vanilla ASP.NET Web Forms, but the architecture and patterns can be easily migrated to MVC, .NET Core, etc...
 
