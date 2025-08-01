@@ -15,7 +15,7 @@ Below guide is explained in WinForm.
 I'm using WinForm to present the example.
 Below are some of the controls that will be using in this example:
 
-![Progress Report Example for Export](https://image.ibb.co/gnDaPv/Export_Progress_Bar1.png)
+![WinForms Progress Report Old Export](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/winform-progress-old-export.png)
 
 Code behind,
 
