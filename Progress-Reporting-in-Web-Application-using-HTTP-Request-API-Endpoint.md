@@ -115,7 +115,7 @@ if (result.ok) {
 }
 ```
 
-**Using AJAX (XMLHttpRequest) to HTTP Request (form post)
+**Using AJAX (XMLHttpRequest) to HTTP Request (form post)**
 
 ```javascript
 const formData = new FormData();
