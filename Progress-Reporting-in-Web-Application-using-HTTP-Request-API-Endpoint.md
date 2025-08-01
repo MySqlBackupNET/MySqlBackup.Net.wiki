@@ -1222,7 +1222,12 @@ async function getStatus() {
             if (jsonObject.ApiCallIndex != api_call_index) {
                 // late echo, ignore
                 return;
-            }            
+            }
+            
+            // the task is completed
+            if (jsonObject.IsCompleted) {
+                stopProgressUpdateTimer();
+            }
 
             // pass the json object to another function for updating the UI
             updateUiValues(jsonObject);
