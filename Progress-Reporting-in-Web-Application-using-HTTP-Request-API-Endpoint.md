@@ -10,9 +10,9 @@ The Backend refers to the web server.
 
 There are a few ways of communication method between Frontend and Backend. The methods that we'll be discussing in the series are:
 
-* HTTP Request / API Endpoint or the synonym - RESTful API, or simply just API
-* Web Socket - A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast.
-* Server-Sent Events (SSE) - A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast.
+* **HTTP Request / API Endpoint** or the synonym - RESTful API, or simply just API
+* **Web Socket** - A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast.
+* **Server-Sent Events (SSE)** - A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast.
 
 This article, we'll first explore the HTTP Request + API Endpoint method. We'll demonstrate the working mechanism in Vanilla ASP.NET Web Forms, but the architecture and patterns can be easily migrated to MVC, .NET Core, etc...
 
@@ -368,17 +368,19 @@ public class TaskInfo
 
 How to store the Intermediary Data Caching class object.
 
-**Scenario 1: If the ASP.NET Web Forms application is running in a single Application Pool with single Worker Process:
+**Scenario 1:** If the ASP.NET Web Forms application is running in a single Application Pool with single Worker Process:
 
 * Use ConcurrentDictionary. A thread safe class object. Easy to manage. The ConcurrentDictionary will not survive a server restart or resource recycling of application pool, yes, but so do the task too will be terminated as well in such circumstances. In most cases, this is not much of a concern.
 
-**Scenario 2: If the application is running in "Web Garden", a single Application Pool but with more than one Worker Process:
+**Scenario 2:** If the application is running in "Web Garden", a single Application Pool but with more than one Worker Process:
 
 * Use SQLite, accessible by different isolated worker process session, that always points to the same physical file source.
 
-**Scenario 3: If the application is running in "Web Farms", deployed across multiple web servers, perhaps manage by a load balancer:
+**Scenario 3:** If the application is running in "Web Farms", deployed across multiple web servers, perhaps manage by a load balancer:
 
 * Use another separate dedicated MySQL Server, or another dedicated database within the same MySQL server.
+
+----
 
 Next, we'll build/write the Backend API C# handler, together with the Intermediary Data Caching method.
 
@@ -1196,9 +1198,13 @@ function stopProgressUpdateTimer() {
 
 async function getStatus() {
     try {
+        // increment the api call index
+        api_call_index++;
+
         const formData = new FormData();
         formData.append("action", "get_status");
         formData.append("taskid", currentTaskId);
+        formData.append("api_call_index", api_call_index);
 
         const result = await fetch(urlApi, {
             method: "POST",
@@ -1212,7 +1218,12 @@ async function getStatus() {
             // convert the response into JSON object
             
             let jsonObject = await result.json();
-            
+
+            if (jsonObject.api_call_index != api_call_index) {
+                // late echo, ignore
+                return;
+            }            
+
             // pass the json object to another function for updating the UI
             updateUiValues(jsonObject);
         }
