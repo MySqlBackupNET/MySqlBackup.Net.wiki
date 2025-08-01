@@ -14,7 +14,7 @@ Below guide is explained in WinForm.
 
 I'm using WinForm to present the example. Below are some of the controls that will be using in this example:
 
-![https://image.ibb.co/husAPv/Import_Progress_Report1.png](https://image.ibb.co/husAPv/Import_Progress_Report1.png)
+![WinForms Progress Report Old Import](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/winform-progress-old-import.png)
 
 Code behind:
 
