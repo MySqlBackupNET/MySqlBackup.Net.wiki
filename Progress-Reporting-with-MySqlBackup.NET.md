@@ -1,6 +1,6 @@
 # How to Implement Progress Reporting with MySqlBackup.NET
 
-> Note: This is an old documentation. It was leave here for historical reference purposes. For new guidelines, please refer to the main menu below:
+> Note: This is an old documentation. It was left here for historical reference purposes. For new guidelines, please refer to the main menu below:
 
 **Main Content (New):**
 
