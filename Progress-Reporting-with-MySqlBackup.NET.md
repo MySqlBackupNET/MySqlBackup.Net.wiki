@@ -1,160 +1,224 @@
-# Part 2: Progress Reporting in Web Application using HTTP Request/API Endpoint
+# How to Implement Progress Reporting with MySqlBackup.NET
 
-This is a continuous of the Progress Reporting Series with MySqlBackup.NET
+![progress-report-ui-theme-steampunk-victorian.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-steampunk-victorian.png)
 
-In Web Application, there is a distinct separation of Frontend and Backend.
+## Table of Contents
 
-The Frontend refers to the HTML (JavaScript+CSS) page content that shown in the web browser.
+1. [Introduction](#introduction)
+2. [🎥 Live Demo](#live-demo)
+3. [An Overall of Lifecycle of Export Progress](#an-overall-of-lifecycle-of-export-progress)
+4. [Step by Step Guide - Understanding the Foundation](#step-by-step-guide---understanding-the-foundation)
+5. [Full Walkthrough](#full-walkthrough)
+6. [Getting Started: Basic Progress Events](#getting-started-basic-progress-events)
+7. [Choosing the Right Update Frequency](#choosing-the-right-update-frequency)
+8. [Architecture: The Two-Thread Pattern](#architecture-the-two-thread-pattern)
+9. [Creating the Progress Data Model](#creating-the-progress-data-model)
+10. [Building the User Interface - Framework Agnostic Approach](#building-the-user-interface---framework-agnostic-approach)
+11. [Handling Late Echo Responses](#handling-late-echo-responses)
+12. [Building the Frontend](#building-the-frontend)
+13. [Styling Your Progress Interface](#styling-your-progress-interface)
+14. [Source Code and Demo](#source-code-and-demo)
+15. [Conclusion](#conclusion)
 
-The Backend refers to the web server.
+Welcome! In this comprehensive guide, we'll walk you through creating beautiful, real-time progress reports for database backup and restore operations using MySqlBackup.NET. Whether you're building a desktop application or a web interface, this tutorial will help you create professional-looking progress indicators that keep your users informed throughout the entire process.
 
-There are a few ways of communication method between Frontend and Backend. The methods that we'll be discussing in the series are:
+## 🎥 Live Demo
 
-* **HTTP Request / API Endpoint** or the synonym - RESTful API, or simply just API.
-* **Web Socket** - A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast.
-* **Server-Sent Events (SSE)** - A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast.
+Before we dive into the code, check out this visual demonstration of what we'll be building:
 
-This article, we'll first explore the HTTP Request + API Endpoint method. We'll demonstrate the working mechanism in Vanilla ASP.NET Web Forms, but the architecture and patterns can be easily migrated to MVC, .NET Core, etc...
+**MySqlBackup.NET Progress Reporting Visual Effect Demo: [https://youtu.be/D34g7ZQC6Xo](https://youtu.be/D34g7ZQC6Xo)**
 
-> Vanilla ASP.NET Web Forms Architecture - Zero ViewState, No Server Control, No User Control, No UpdatePanel. Using just pure HTML, JavaScript and CSS
+This video showcases the real-time progress reporting system in action, complete with multiple beautiful CSS themes that you can customize for your application.
 
-## Basics of HTTP Request and API Endpoint Handling
+## An Overall of Lifecycle of Export Progress
 
-We'll do a quick run through, then we'll proceed to the progress reporting thing.
+Everything is happening all at once:
 
-First the Frontend, the HTTP request is normally execute through FetchAPI or AJAX (XMLHttpRequest).
+![progress-report-diagram.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-diagram.png)
 
-**Using FetchAPI to Send HTTP Request (using Form as body payload)**
+## Step by Step Guide - Understanding the Foundation
 
-```javascript
-let urlApi = "/apiBackup";
+In export process, MySqlBackup.NET provides the progress status through the event `mb.ExportProgressChanged`:
 
-const formData = new FormData();
-formData.append("action", "say_welcome");
-formData.append("name", "Mr. Anderson");
+```csharp
+void Backup()
+{
+    string fileBackup = Server.MapPath("~/backup.sql");
 
-const result = await fetch(urlApi, {
-    method: "POST",
-    body: formData,
-    credentials: "include" // require user login authentication
-});
+    using (var conn = new MySqlConnection(constr))
+    using (var cmd = conn.CreateCommand())
+    using (var mb = new MySqlBackup(cmd))
+    {
+        conn.Open();
+        mb.ExportInfo.IntervalForProgressReport = 200; // 5 updates per second
+        mb.ExportProgressChanged += Mb_ExportProgressChanged;
+        mb.ExportToFile(fileBackup);
+    }
+}
 
-// -------------------------
-// Server returns back data
-// -------------------------
-
-if (result.ok) {
-
-    // --------------------------------------
-    // example 1: server returns pure text
-    // --------------------------------------
-    
-    let text = await result.text();
-    alert(text);
-
-    // --------------------------------------
-    // example 2: server return json formatted string
-    // --------------------------------------
-    
-    let jsonObject = await result.json();
-    let msg = jsonObject.Message;
-    alert(msg);
-    
-    // Sample output:
-    // "Mr. Anderson, welcome back"
+private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
+{
+    long totalRows = e.TotalRowsInAllTables;
+    long currentRow = e.CurrentRowIndexInAllTables;
+    int percent = CalculatePercent(taskInfo.TotalRows, taskInfo.CurrentRow);
 }
 ```
 
-**Using FetchAPI to Send HTTP Request (using json as body payload)**
+Notice that, above code is running in single thread (the main thread), but in order to have progress report, we need to move the main process of MySqlBackup.NET to another secondary thread, so called asynchronous in C#.
 
-```javascript
-const jsonBody = {
-        action: "say_welcome",
-        name: "Mr. Anderson"
-    };
+Dedicating Export Process to another thread (asynchronous), by using `System.Threading.Task`
 
-const result = await fetch(urlApi, {
-    method: "POST",
-    headers: {
-        "Content-Type": "application/json"
-    },
-    body: JSON.stringify(jsonBody),
-    credentials: "include" // require user login authentication
-});
+```csharp
+void Backup()
+{
+    // Asynchronous
+    // Export process is splitted into another thread
+    // firing the task in another thread
+    _ = Task.Run(() => { BeginBackup(); });
+}
 
-if (result.ok) {
-
-    let text = await result.text();
-    alert(text);
-    
-    // Sample output:
-    // "Mr. Anderson, welcome back"
+void BeginBackup()
+{
+    using (var conn = new MySqlConnection(constr))
+    using (var cmd = conn.CreateCommand())
+    using (var mb = new MySqlBackup(cmd))
+    {
+        conn.Open();
+        mb.ExportInfo.IntervalForProgressReport = 200; // 5 updates per second
+        mb.ExportProgressChanged += Mb_ExportProgressChanged;
+        mb.ExportToFile(fileBackup);
+    }
 }
 ```
 
-**Using FetchAPI with QueryString to Send HTTP GET Request**
+Next, creating the Intermediary Caching Data Centre.
 
-```javascript
-const params = new URLSearchParams({
-    action: "say_welcome",
-    name: "Mr. Anderson"
-});
+Write a simple class to hold the values:
 
-const urlQueryString = `${urlApi}?${params.toString()}`;
-
-// sample output: "/apiBackup?action=say_welcome&name=Mr.%20Anderson"
-
-const result = await fetch(urlQueryString, {
-    method: "GET",
-    credentials: "include" // require user login authentication
-});
-
-if (result.ok) {
-
-    // ....
+```csharp
+public class TaskInfo
+{
+    public bool IsComplete { get; set;} = false;
+    public int Percent { get; set; } = 0;
+    public long TotalRows { get; set; } = 0L;
+    public long CurrentRow { get; set; } = 0L;
 }
 ```
 
-**Using AJAX (XMLHttpRequest) to HTTP Request (form post)
+Declare a global static `ConcurrentDictionary` to hold the class. `ConcurrentDictionary` is a specialized thread safe variable. It allows multiple different threads to safely read and write the values.
 
-```javascript
-const formData = new FormData();
-formData.append("action", "say_welcome");
-formData.append("name", "Mr. Anderson");
+We are marking it static so that the caching values can be accessed by all threads (all request) of the whole application.
 
-const xhr = new XMLHttpRequest();
-xhr.open("POST", urlApi, true);
-xhr.withCredentials = true; // equivalent to credentials: "include"
+```
+public class api
+{
+    // accesible by any thread concurrently
+    static ConcurrentDictionary<int, TaskInfo> dicTask = new ConcurrentDictionary<int, TaskInfo>();
 
-xhr.onload = function() {
-    if (xhr.status >= 200 && xhr.status < 300) {
-    
-        let msg = xhr.responseText;
-        alert(msg);
+    void Backup()
+    {
+        _ = Task.Run(() => { BeginBackup(); });
+    }
+
+    void BeginBackup()
+    {
+        ...
+    }
+
+    private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
+    {
+        ...
+    }
+}
+```
+
+Next, we are going to receive the progress status values provided by MySqlBackup.NET:
+
+```csharp
+public class api
+{
+    static ConcurrentDictionary<int, TaskInfo> dicTask = new ConcurrentDictionary<int, TaskInfo>();
+
+    void Backup()
+    {
+        // get a new taskid, can be a random number
+        int newTaskId = GetNewTaskId();
+                
+        _ = Task.Run(() => { BeginBackup(newTaskId); });
+    }
+
+    // caching the taskid in this thread
+    int taskid = 0;
+
+    void BeginBackup(int newTaskId)
+    {
+        // cache the task id
+        taskid = newTaskId;
+
+        string fileBackup = Server.MapPath("~/backup.sql");
+
+        // Create a new task info to collect data
+        TaskInfo taskInfo = new TaskInfo();
+
+        // Cache the task info into the global dictionary
+        dicTask[newTaskId] = taskInfo;
+
+        using (var conn = new MySqlConnection(constr))
+        using (var cmd = conn.CreateCommand())
+        using (var mb = new MySqlBackup(cmd))
+        {
+            conn.Open();
+            mb.ExportInfo.IntervalForProgressReport = 200; // 5 updates per second
+            mb.ExportProgressChanged += Mb_ExportProgressChanged;
+            mb.ExportToFile(fileBackup);
+        }
         
-        // Sample output:
-        // "Mr. Anderson, welcome back"
-    } 
-};
+        // Passing this point, mark the completion of the process
+        
+        // Informing the frontend about the completion
+        taskInfo.IsComplete = true;
+    }
 
-xhr.onerror = function() {
-    // network error
-};
-
-xhr.send(formData);
+    private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
+    {
+        // Retrieve the task info belongs to this task id
+        if (dicTask.TryGetValue(taskid, out var taskInfo))
+        {
+            // Collect the data provided by the export process
+            taskInfo.TotalRows = e.TotalRowsInAllTables;
+            taskInfo.CurrentRow = e.CurrentRowIndexInAllTables;
+            taskInfo.Percent = CalculatePercent(taskInfo.TotalRows, taskInfo.CurrentRow);
+        }
+    }
+}
 ```
 
-Now, let's switch to the Backend. In ASP.NET Web Forms, create a new blank page. Let's name the page as `apiBackup.aspx`. Assume we have route this page from this:
+Now, let's integrates this logic to the application.
 
-```
-/pages/api/apiBackup.aspx
-```
-to
-```
-/apiBackup
-```
+**In this article, we'll be using ASP.NET Web Forms as our demonstration platform** to show how progress reporting integrates seamlessly with web applications.
 
-The initial Frontend markup will looks something like this:
+In this demo of ASP.NET Web Forms, we'll be using:
+
+* **✨ ZERO VIEWSTATE ✨** - *The secret to modern Web Forms*
+* Zero server control
+* No custom user control
+* No postback
+* No UpdatePanel
+* Pure HTML, CSS and Javascript / FetchApi
+
+**Important Note:** Once you understand the core working mechanism and patterns demonstrated in this walkthrough, you can easily replicate these same ideas to build your own UI progress reporting system in **any application framework**. Whether you're developing with:
+
+- **Windows Forms** (WinForms) applications
+- **.NET Core** web applications 
+- **ASP.NET MVC** projects
+- **Blazor** applications
+- **Mono** cross-platform apps
+- **Console applications** with custom UI
+- **WPF** desktop applications
+
+The fundamental principles remain the same: create an intermediary caching layer, implement the two-thread pattern, and provide real-time UI updates. The specific implementation details will vary by framework, but the core architecture and MySqlBackup.NET integration patterns are universally applicable.
+
+Let's begin by building our backend API to handle the backup and restore logic. We'll create a new blank ASP.NET Web Forms page. A typical new blank web form page will look something like this:
 
 ```html
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="apiBackup.aspx.cs" Inherits="myweb.apiBackup" %>
@@ -174,13 +238,13 @@ The initial Frontend markup will looks something like this:
 </html>
 ```
 
-Deletes all frontend markup, leave only the first line, the page directive declaration:
+Delete everything from the frontend markup, leaving only the page directive declaration at the top:
 
-```html
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="apiBackup.aspx.cs" Inherits="myweb.apiBackup" %>
+```
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="api.aspx.cs" Inherits="myweb.api" %>
 ```
 
-Now, go to code behind, initial code:
+Now, go to the code behind, which typically look like this:
 
 ```csharp
 namespace myweb
@@ -195,1109 +259,1615 @@ namespace myweb
 }
 ```
 
-We have already explore a few methods of how the Frontend JavaScript can send the HTTP request.
-
-If the Frontend is sent by using Form Data or Query String, we can capture the values using C# Request with the Key-Value access:
-
-```
-public partial class apiBackup : System.Web.UI.Page
-{
-    protected void Page_Load(object sender, EventArgs e)
-    {
-        string action = Request["action"] + "";
-        
-        if (action == "say_welcome")
-        {
-            string name = Request["name"] + "";
-            
-            string msg = $"{name}, welcome back";
-            
-            Response.Write(msg);
-            
-            // output:
-            // "Mr. Anderson, welcome back"
-        }
-    }
-}
-```
-
-**Write the response as JSON:**
-
-Include the JSON Serialization Library:
+Patch the code that we've written previously to the backend of this web form page:
 
 ```csharp
-using System.Text.Json;
-using System.Text.Json.Serialization;
-```
-
-The code behind (for JSON)
-
-```csharp
-public partial class apiBackup : System.Web.UI.Page
-{
-    protected void Page_Load(object sender, EventArgs e)
-    {
-        string action = Request["action"] + "";
-        
-        if (action == "say_welcome")
-        {
-            string name = Request["name"] + "";
-            
-            string msg = $"{name}, welcome back";
-            
-            // output:
-            // "Mr. Anderson, welcome back"
-            
-            // create an anonymous object
-            var result = new 
-            {
-                Message = msg
-            };
-            
-            // convert anonymous object into JSON
-            string json = JsonSerializer.Serialize(result);
-            Response.ContentType = "application/json";
-            Response.Write(json);
-        }
-    }
-}
-```
-
-If the Frontend sends JSON formatted string to the Backend
-
-```csharp
-public partial class apiBackup : System.Web.UI.Page
-{
-    protected void Page_Load(object sender, EventArgs e)
-    {
-        // load the text, a json formatted string
-        string content = "";
-        using (var reader = new StreamReader(Request.InputStream))
-        {
-            content = reader.ReadToEnd();
-        }
-
-        // convert the JSON string into C# class object
-        var actionInfo = JsonSerializer.Deserialize<ActionInfo>(content)
-        
-        if (actionInfo.action == "say_welcome")
-        {
-            string name = actionInfo.name;
-            
-            string msg = $"{name}, welcome back";
-            
-            // output:
-            // "Mr. Anderson, welcome back"
-            
-            // create an anonymous object
-            var result = new 
-            {
-                Message = msg
-            };
-            
-            // convert anonymous object into JSON
-            string json = JsonSerializer.Serialize(result);
-            Response.ContentType = "application/json";
-            Response.Write(json);
-        }
-    }
-}
-
-// definition of the class object
-public class ActionInfo
-{
-    public action { get; set; }
-    public name { get; set; }
-}
-
-```
-
-That's a quick basic introductory of sending HTTP request to the Backend server, and a round trip of Backend handling and returning response to the Frontend.
-
-Now, let's build the progress reporting app using above principles in Vanilla ASP.NET Web Forms for Backup/Restore of MySqlBackup.NET.
-
-## Building Progress Reporting in Web Application (Vanilla ASP.NET Web Forms) Using HTTP Request
-
-Build the Frontend first or Backend first, it's highly subjective to personal style of software engineering. But I always prefer to begin from Backend first, it builds a foundation for the Frontend to match or to align with. We'll define all the possible "actions" that allow the Frontend to call. If doing the Frontend without pre-build Backend, the feeling will be like landing on an empty foundation or doing a hallucination that might ends up spaghetti code structure. Again, this is highly subjective to personal style.
-
-An overview of a backup process:
-
-![Example of MySqlBackup Progress Reporting UI](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/master/wiki/progress-report-diagram.png)
-
-The architecture of the whole progress can be divided into few area of components.
-
-* The Control Centre, The Intermediary Data Caching
-* The Backend API C# handler
-* MySqlBackup, the main process
-* The Frontend (HTML, JavaScript, CSS)
-
-Let's start with writing the Intermediary Data Caching class object:
-
-```csharp
-public class TaskInfo
-{
-    public int ApiCallIndex { get; set; }
-
-    public int TaskId { get; set; }
-    public int TaskType { get; set; } // 1 = Backup, 2 = Restore
-    public string FileDownloadWebPath { get; set; }
-
-    // Task Control Centre
-    public bool IsCompleted { get; set; }
-    public bool IsCancelled { get; set; }
-    public bool RequestCancel { get; set; }
-    public bool HasError { get; set; }
-    public string ErrorMsg { get; set; }
-
-    public int PercentCompleted { get; set; }
-
-    // Backup Progress Status
-    public int TotalTables { get; set; }
-    public int CurrentTableIndex { get; set; }
-    public string CurrentTableName { get; set; }
-    public long TotalRows { get; set; }
-    public long CurrentRows { get; set; }
-    public long TotalRowsCurrentTable { get; set; }
-    public long CurrentRowsCurrentTable { get; set; }
-
-    // Restore Progress Status
-    public long TotalBytes { get; set; }
-    public long CurrentBytes { get; set; }
-}
-```
-
-How to store the Intermediary Data Caching class object.
-
-**Scenario 1:** If the ASP.NET Web Forms application is running in a single Application Pool with single Worker Process:
-
-* Use `ConcurrentDictionary`. A thread safe class object. Easy to manage. The ConcurrentDictionary will not survive a server restart or resource recycling of application pool, yes, but so do the task too will be terminated as well in such circumstances. In most cases, this is not much of a concern.
-
-**Scenario 2:** If the application is running in "Web Garden", a single Application Pool but with more than one Worker Process:
-
-* Use SQLite, accessible by different isolated worker process session, that always points to the same physical file source.
-
-**Scenario 3:** If the application is running in "Web Farms", deployed across multiple web servers, perhaps manage by a load balancer:
-
-* Use another separate dedicated MySQL Server, or another dedicated database within the same MySQL server.
-
-Next, we'll build/write the Backend API C# handler, together with the Intermediary Data Caching method.
-
-How many action handlers are needed?
-
-First, we need action handlers to initiate backup and restore process.
-
-Another action handler to stop the process,
-
-and another handler to let the Frontend to get the progress status.
-
-So there are 4 basic handlers. Let's design the action name or command name for them:
-
-* `start_backup`
-* `start_restore`
-* `stop_task`
-* `get_status`
-
-Sounds good?
-
-Ok, continue the Backend boiler plate code structure:
-
-```csharp
-// import the MySQL connector
-
-// for MySqlConnector (MIT)
-using MySqlConnector;
-
-// for mysql.data (Oracle Connector/NET)
-using MySql.Data.Client;
-
-// for Devart Express
-using Devart.Data.MySql;
-
-// import other supporting tools/libraries
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+// backend C#
 
 public partial class apiBackup : System.Web.UI.Page
 {
-    // assuming your application is run on single Application Pool with single worker process
-    // use a static ConcurrentDictionary to store the Intermediary Data Caching class object
-    // accessible by any threads within the whole application
-    // a thread safe object
+    string constr = "server=localhost;user=root;pwd=1234;database=mydatabase;";
+
     static ConcurrentDictionary<int, TaskInfo> dicTask = new ConcurrentDictionary<int, TaskInfo>();
 
     protected void Page_Load(object sender, EventArgs e)
     {
-        // in real production, you'll most probably has a user login authentication check
-        if (!IsUserAuthenticated())
-        {
-            // HTTP Error 401 Unauthorized
-            Response.StatusCode = 401;
-            Response.Write("Unauthorized Access");
-            return;
-        }
+        // get the action for the request from the frontend
+        string action = Request["action"] + "";
 
-        try
+        switch (action)
         {
-            // the main entry point of HTTP request
-            
-            // the following setup requires the Frontend to use either Form Post or Query String
-            
-            string action = (Request["action"] + "").Trim().ToLower();
-
-            // defines all the actions that you wish to have here
-            
-            switch (action)
-            {
-                case "start_backup":
-                    Backup();
-                    break;
-                case "start_restore":
-                    Restore();
-                    break;
-                case "stop_task":
-                    Stop();
-                    break;
-                case "get_status":
-                    GetStatus();
-                    break;
-                case "":
-                    // HTTP Error 400 Bad Request
-                    Response.StatusCode = 400;
-                    Response.Write("Empty Request");
-                    break;
-                default:
-                    // HTTP Error 406 Not Acceptable
-                    Response.StatusCode = 406;
-                    Response.Write($"Unsupported action: {action}");
-                    break;
-            }
-        }
-        catch (Exception ex)
-        {
-            // capture any error
-            // HTTP Error 500 Internal Server Error
-            Response.StatusCode = 500;
-            Response.Write(ex.Message);
+            case "backup":
+                Backup();
+                break;
         }
     }
 
-    bool IsUserAuthenticated()
+    int taskid = 0;
+
+    void Backup()
     {
-        // User authentication logic here
-        // Check if user is logged in and has backup permissions
-        // TEMPORARY - for testing and debugging use
-
-        if (Session["user_login"] == null)
-        {
-            return false;
-        }
-
-        return true;
+        int newTaskId = GetNewTaskId();
+        
+        // run the task in the background
+        // no waiting
+        _ = Task.Run(() => { BeginBackup(newTaskId); });
+        
+        // immediately tell the task id to the frontend
+        Response.Write(newTaskId.ToString());
     }
 
-    void Backup() 
+    void BeginBackup(int newTaskId)
     {
+        taskid = newTaskId;
 
-    }
+        string fileBackup = Server.MapPath("~/backup.sql");
 
-    void Restore()
-    {
-
-    }
-
-    void GetStatus()
-    {
-
-    }
-
-    void Stop()
-    {
-
-    }
-}
-```
-
-Let's build the first routine - Backup
-
-```csharp
-public void Backup()
-{
-    try
-    {
-        int taskId = GetNewTaskId();
-
-        // create a task info - The Data Control Centre / Intermediary Data Caching Object
         TaskInfo taskInfo = new TaskInfo();
-        taskInfo.TaskId = taskId;
-        taskInfo.TaskType = 1; // backup
 
-        // store the task info to the global dictionary
-        // for tracking/tracing
-        dicTask[taskId] = taskInfo;
+        dicTask[newTaskId] = taskInfo;
 
-        // Multi-Thread - Run the process in another thread (run in background)
-        _ = Task.Run(() => { BeginBackup(taskId); });
-
-        // the code will proceed to this line without waiting the Backup process
-        
-        // create an anonymous object
-        var result = new
+        using (var conn = new MySqlConnection(constr))
+        using (var cmd = conn.CreateCommand())
+        using (var mb = new MySqlBackup(cmd))
         {
-            TaskId = taskId
-        };
-
-        // convert it into JSON formatted string
-        var json = JsonSerializer.Serialize(result);
-        
-        // immediately send the task id to Frontend
-        Response.ContentType = "application/json";
-        Response.Write(json);
-        
-        // by this point, the Frontend will capture the task id and 
-        // begin the progress status monitoring
-    }
-    catch (Exception ex)
-    {
-        // HTTP Error 500 Internal Server Error
-        Response.StatusCode = 500;
-        Response.Write(ex.Message);
-    }
-}
-
-// this will be running in background, another thread
-void BeginBackup(int taskId)
-{
-    // get task info associates with this task id
-    if (dicTask.TryGetValue(taskId, out var taskInfo))
-    {
-        try
-        {
-            // in ASP.NET, "/App_Data" is a protected directory
-            // that can only be accessed by Backend server
-            // normall HTTP request to this folder is restricted, it will be accessed denied
-            string folder = Server.MapPath("~/App_Data/backup");
-            Directory.CreateDirectory(folder);
-            
-            string fileName = $"backup-{DateTime.Now:yyyy-MM-dd_HHmmssd}.sql";
-            string sqlFile = Server.MapPath($"/App_Data/backup/{fileName}");
-
-            using (var conn = config.GetNewConnection())
-            using (var cmd = conn.CreateCommand())
-            using (var mb = new MySqlBackup(cmd))
-            {
-                conn.Open();
-                
-                // report progress 4 times per second
-                mb.ExportInfo.IntervalForProgressReport = 250; // milliseconds
-                
-                // subscribe progress change event, pass the task id to the event handler
-                mb.ExportProgressChanged += (sender, e) => Mb_ExportProgressChanged(sender, e, taskId);
-                
-                mb.ExportToFile(sqlFile);
-            }
-            
-            // passing this point, indicates the process is ended
-            // it's either successfully completed normally,
-            // or it is cancelled by user request
-            
-            // detect the task status
-            
-            if (taskInfo.RequestCancel)
-            {
-                taskInfo.IsCancelled = true;
-                try
-                {
-                    // clean up unfinished file
-                    File.Delete(sqlFile);
-                }
-                catch { }
-            }
-            else
-            {
-                // backup success, tell the Frontend the download path
-                // use another page to transmit the actual file path for download
-                // you might need to implement some authentication on that page
-                
-                taskInfo.FileDownloadWebPath = $"/downlaod-backup-file?filename={filename}";
-            }
-        }
-        catch (Exception ex)
-        {
-            taskInfo.HasError = true;
-            taskInfo.ErrorMsg = ex.Message;
+            conn.Open();
+            mb.ExportInfo.IntervalForProgressReport = 200; // 5 updates per second
+            mb.ExportProgressChanged += Mb_ExportProgressChanged;
+            mb.ExportToFile(fileBackup);
         }
 
-        // Finally, mark the task info as completion
-        // This will let the Frontend to stop it's timer to pull for progress status data
-        taskInfo.IsCompleted = true;
+        taskInfo.IsComplete = true;
     }
-}
 
-void Mb_ExportProgressChanged(object sender, ExportProgressArgs e, int taskId)
-{
-    // get task info associates with this task id
-    if (dicTask.TryGetValue(taskId, out var taskInfo))
+    private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
     {
-        taskInfo.TotalTables = e.TotalTables;
-        taskInfo.CurrentTableIndex = e.CurrentTableIndex;
-        taskInfo.CurrentTableName = e.CurrentTableName;
-        taskInfo.TotalRows = e.TotalRowsInAllTables;
-        taskInfo.CurrentRows = e.CurrentRowIndexInAllTables;
-        taskInfo.TotalRowsCurrentTable = e.TotalRowsInCurrentTable;
-        taskInfo.CurrentRowsCurrentTable = e.CurrentRowIndexInCurrentTable;
-        taskInfo.PercentCompleted = CalculatePercent(e.TotalRowsInAllTables, e.CurrentRowIndexInAllTables);
-        
-        // detect user cancellation request
-        // this boolean is marked in "stop_task" action HTTP request handler
-        // will be explained after this section
-        if (taskInfo.RequestCancel)
+        if (dicTask.TryGetValue(taskid, out var taskInfo))
         {
-            // signal MySqlBackup to stop process
-            ((MySqlBackup)sender).StopAllProcess();
+            taskInfo.TotalRows = e.TotalRowsInAllTables;
+            taskInfo.CurrentRow = e.CurrentRowIndexInAllTables;
+            taskInfo.Percent = CalculatePercent(taskInfo.TotalRows, taskInfo.CurrentRow);
         }
     }
+```
+
+Now, we have built an api endpoint that allows the frontend to tell the server to start a backup task.
+
+There are two main ways that the frontend can do this with:
+
+* `Get` Request or
+* `Post` Request
+
+Using Get Request:
+
+```javascript
+// frontend javascript
+
+// cache the task id globally at the frontend
+let taskid = 0;
+
+async function backup() {
+    const response = await fetch('/api?action=backup', {
+        method: 'GET',
+        credentials: 'include'
+    });
+    
+    // obtain the task id returned from the backend
+    
+    // convert the return response into text
+    const responseText = await response.text();
+    
+    // convert the text into number (task id)
+    taskid = parseInt(responseText);
 }
 ```
 
-Handling the Stop HTTP request:
+Using Post Request:
+```javascript
+// frontend javascript
 
-```csharp
-void Stop()
-{
-    try
-    {
-        // get the task id
-        if (int.TryParse(Request["taskid"] + "", out int taskid))
-        {
-            // get the task info
-            if (dicTask.TryGetValue(taskid, out TaskInfo taskInfo))
-            {
-                // set the boolean flag for signaling the cancellation request
-                taskInfo.RequestCancel = true;
+async function backup() {
 
-                // do not modify response code
-                // default response status = 200 = ok/success
-                // This implies a succesfful request
-                // anything falls out of this scope will be an error request code
-                // some software engineering practice might suggest
-                // to at lease return a success code, but that's optional in this context
-            }
-            else
-            {
-                // HTTP Error 404 Not Found
-                Response.StatusCode = 404;
-                Response.Write($"Task ID not found: {taskid}.");
-            }
-        }
-        else
-        {
-            // HTTP Error 404 Not Found
-            Response.StatusCode = 400;
-            Response.Write($"Empty or Invalid Task ID.");
-        }
-    }
-    catch (Exception ex)
-    {
-        // HTTP Error 500 Internal Server Error
-        Response.StatusCode = 500;
-        Response.Write(ex.Message);
-    }
+    const formData = new FormData();
+    formData.append('action', 'backup');
+
+    const response = await fetch('/api', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    });
+    
+    // obtain the task id returned from the backend
+    
+    // convert the return response into text
+    const responseText = await response.text();
+    
+    // convert the text into number (task id)
+    taskid = parseInt(responseText);
 }
 ```
 
-Handling Get Status Request:
+In this context, it is recommended to use Post request, as the query string will not be exposed to server log.
+
+Next, at the frontend, write a new function `getStatus()` to get the progress status from the backend:
+
+```javascript
+// frontend javascript
+
+async function getStatus() {
+
+    const formData = new FormData();
+    formData.append('action', 'getstatus');
+    formData.append('taskid', taskid);
+
+    const response = await fetch('/api', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    });
+
+    // response = progress status
+}
+```
+
+Now, back to the backend api, handle a new action for "getstatus":
 
 ```csharp
+protected void Page_Load(object sender, EventArgs e)
+{
+    string action = Request["action"] + "";
+
+    switch (action)
+    {
+        case "backup":
+            Backup();
+            break;
+        case "getstatus":
+            GetStatus();
+            break;
+    }
+}
+
 void GetStatus()
 {
-    try
-    {
-        // get the task id
-        if (int.TryParse(Request["taskid"] + "", out int taskid))
-        {
-            // get the api call index
-            int.TryParse(Request["api_call_index"] + "", out int api_call_index);
+    string requestTaskId = Request["taskid"] + "";
 
-            // the api call index will be incremented at the Frontend
-            // each time a get status request is called
-            // this is to prevent late echo replies, more on this later
-            
-            // get the task info
-            if (dicTask.TryGetValue(taskid, out TaskInfo taskInfo))
-            {
-                // mark the call index for this batch of info/data
-                taskInfo.ApiCallIndex = api_call_index;
-                
-                // convert the task info into JSON formatted string
-                string json = JsonSerializer.Serialize(taskInfo);
-                
-                // send the json to the Frontend
-                Response.ContentType = "application/json";
-                Response.Write(json);
-            }
-            else
-            {
-                // HTTP Error 404 Not Found
-                Response.StatusCode = 404;
-                Response.Write($"Task ID not found: {taskid}.");
-            }
-        }
-        else
-        {
-            // HTTP Error 400 Bad Request
-            Response.StatusCode = 400;
-            Response.Write($"Invalid Task ID");
-        }
-    }
-    catch (Exception ex)
+    int _taskid = Convert.ToInt32(requestTaskId);
+
+    // get the task info from the global dictionary
+    if (dicTask.TryGetValue(_taskid, out var taskInfo))
     {
-        // HTTP Error 500 Internal Server Error
-        Response.StatusCode = 500;
-        Response.Write(ex.Message);
+        // convert the class object into json string 
+        
+        // Install the Nuget Package of "System.Text.JSON" to enable this function
+        // You also need to add an 'using' line at the top of your code to use this:
+        // using System.Text.JSON;
+        
+        string json = JsonSerializer.Serialize(taskInfo);
+        Response.ContentType = "application/json";
+        
+        // send the progress status back to the frontend
+        Response.Write(json);
     }
 }
 ```
 
-About **Api Call Index**
+Example of responding text:
 
-Under normal circumstances, the sequence of HTTP request and response will be as follow:
+```json
+// json
 
-```
-Request Call 1
-
-Response for Call 1 << 10% // normal expected return sequence
-
-Request Call 2
-
-Response for Call 2 << 20%
-
-Request Call 3
-
-Response for Call 3 << 30%
+{
+  "IsComplete": false,
+  "Percent": 50,
+  "TotalRows": 10000,
+  "CurrentRow": 5000
+}
 ```
 
-Due to the network latency issue, there might occur a late echo reply, for example:
+Go back to the frontend, continue to handle the request at the frontend:
+
+```javascript
+// frontend javascript
+
+async function getStatus() {
+    const formData = new FormData();
+    formData.append('action', 'getstatus');
+    formData.append('taskid', taskid);
+
+    const response = await fetch('/api', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    });
+
+    // Convert the response to text
+    let result = await response.text(); 
+    
+    // Convert the result to JSON object
+    let jsonObject = JSON.parse(result);
+
+    // You can now work with progress value:
+    document.getElementById("spanIsComplete").textContent  = jsonObject.IsComplete;
+    document.getElementById("spanPercent").textContent  = jsonObject.Percent + "%";
+    document.getElementById("spanTotalRows").textContent  = jsonObject.TotalRows;
+    document.getElementById("spanCurrentRow").textContent  = jsonObject.CurrentRow;
+}
 ```
-Request Call 1
 
-... due to sudden unknown latency, late returning
+Which at the frontpage you will have the following html span containers for above javascript to fill in with:
 
-Request Call 2
+```html
+// frontend html
 
-Response for Call 2 << 20%
-
-Request Call 3
-
-Response for Call 3 << 30%
-
-// late return
-Response for Call 1 << 10%  ... late echo, ignore this batch of data
+<p>Is Complete: <span id="spanIsComplete"></span></p>
+<p>Percent: <span id="spanPercent"></span></p>
+<p>Total Rows: <span id="spanTotalRows"></span></p>
+<p>Current Row: <span id="spanCurrentRow"></span></p>
 ```
 
-So, the api call index is used for prevention of late replies. If there is a late reply, the Frontend will simply ignore that response.
+Now, we'll be using an interval timer to repeatedly call the function `getStatus()` every 200ms to continuously update the frontend UI.
 
-Next, continue to handle the last action handler - Restore:
+```
+// frontend javascript
+
+let intervalTimer = null;
+
+// Start monitoring
+startMonitoring() {
+    stopMonitoring();
+    intervalTimer = setInterval(
+        () => getStatus(),
+        200);
+},
+
+// Stop monitoring
+stopMonitoring() {
+    if (intervalTimer) {
+        
+        // stop the timer
+        clearInterval(intervalTimer);
+        
+        // remove the timer
+        intervalTimer = null;
+    }
+},
+```
+
+Now, after the backup is successfully called to work, we'll begin monitoring the progress by calling the interval timer:
+
+```javascript
+// frontend javascript
+
+async function backup() {
+
+    const formData = new FormData();
+    formData.append('action', 'backup');
+
+    const response = await fetch('/api', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    });
+    
+    const responseText = await response.text();
+    
+    taskid = parseInt(responseText);
+    
+    // by this point the backup task has already begun
+    // start monitoring the progress status
+    startMonitoring();
+}
+```
+
+Now, the interval is set to call 5 times per second... until the task completed.
+
+How to call it to stop when the task is completed? by calling the function:
+
+```
+stopMonitoring();
+```
+
+Where is the good location to call the timer to stop?
+
+_... You want to pause for a moment to think?_
+
+Yes, right after the value returned from backend, where we can check the completion status. If it is completed, simply call the timer to stop:
+
+```javascript
+// frontend javascript
+
+async function getStatus() {
+    const formData = new FormData();
+    formData.append('action', 'getstatus');
+    formData.append('taskid', taskid);
+
+    const response = await fetch('/api', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    });
+
+    let result = await response.text(); 
+    
+    let jsonObject = JSON.parse(result);
+
+    document.getElementById("spanIsComplete").textContent  = jsonObject.IsComplete;
+    document.getElementById("spanPercent").textContent  = jsonObject.Percent + "%";
+    document.getElementById("spanTotalRows").textContent  = jsonObject.TotalRows;
+    document.getElementById("spanCurrentRow").textContent  = jsonObject.CurrentRow;
+    
+    // now check for the completion status here
+    if (jsonObject.IsComplete) {
+        // yes, it's completed, call the timer stop now
+        stopMonitoring();
+    }
+}
+```
+
+Now, before we proceed to the full walkthrough section. Let's do one more function.
+
+What if we want to stop the export before it gets finished?
+
+Let's create another javascript function to call the backend to stop the process:
+
+```javascript
+// frontend javascript
+
+async function stopTask() {
+
+    const formData = new FormData();
+    formData.append("action", "stoptask");
+    formData.append("taskid", taskid);
+
+    // sending stop request to backend
+    const response = await fetch('/api', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+    });
+}
+```
+
+Back to C# backend api endpoint.
+
+First edit the task info object to handle the stop request:
+
+```csharp
+// backend C#
+
+public class TaskInfo
+{
+    public bool IsComplete { get; set;} = false;
+    public int Percent { get; set; } = 0;
+    public long TotalRows { get; set; } = 0L;
+    public long CurrentRow { get; set; } = 0L;
+    
+    // add a boolean flag for marking the task to be cancelled
+    public bool RequestCancel { get; set; } = false;
+}
+
+Let's handle the new stop request:
+
+```csharp
+// backend C#
+
+protected void Page_Load(object sender, EventArgs e)
+{
+    string action = Request["action"] + "";
+
+    switch (action)
+    {
+        case "backup":
+            Backup();
+            break;
+        case "getstatus":
+            GetStatus();
+            break;
+            
+        // handle stop request
+        case "stoptask":
+            Stop();
+            break;
+    }
+}
+
+void Stop()
+{
+    string requestTaskId = Request["taskid"] + "";
+
+    int _taskid = Convert.ToInt32(requestTaskId);
+
+    // get the task info
+    if (dicTask.TryGetValue(_taskid, out var taskInfo))
+    {
+        // set the boolean flag to signal the request to cancel task
+        taskInfo.RequestCancel = true;
+    }
+}
+```
+
+As you can see, the additional handling of stop request does not immediately stop the process. It only set a boolean flag. We cannot directly call the MySqlBackup to stop, but instead we set the boolean to notify MySqlBackup.NET to stop.
+
+According to the previous interval time setup, MySqlBackup.NET will interact with the backend every 200ms, that is the moment, we have the opportunity to communicate with the export process.
+
+Here is the code that we have already written in the previous section, at the very end of this code, do the real stopping action:
+
+```csharp
+// backend C#
+void BeginBackup(int newTaskId)
+{
+    taskid = newTaskId;
+
+    string fileBackup = Server.MapPath("~/backup.sql");
+
+    TaskInfo taskInfo = new TaskInfo();
+
+    dicTask[newTaskId] = taskInfo;
+
+    using (var conn = new MySqlConnection(constr))
+    using (var cmd = conn.CreateCommand())
+    using (var mb = new MySqlBackup(cmd))
+    {
+        conn.Open();
+        mb.ExportInfo.IntervalForProgressReport = 200; // 5 updates per second
+        mb.ExportProgressChanged += Mb_ExportProgressChanged;
+        mb.ExportToFile(fileBackup);
+    }
+
+    taskInfo.IsComplete = true;
+}
+
+private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
+{
+    if (dicTask.TryGetValue(taskid, out var taskInfo))
+    {
+        taskInfo.TotalRows = e.TotalRowsInAllTables;
+        taskInfo.CurrentRow = e.CurrentRowIndexInAllTables;
+        taskInfo.Percent = CalculatePercent(taskInfo.TotalRows, taskInfo.CurrentRow);
+        
+        // MySqlBackup.NET will contact the backend every 200ms
+        // Here is the oppurtunity that we can talk to MySqlBackup
+        
+        // Check the cancellation boolean flag
+        if (taskInfo.RequestCancel)
+        {
+            // Now, here we directly control MySqlBackup to stop all it's inner processes.
+            // Do the real "stop" here
+            ((MySqlBackup)sender).StopAllProcess();
+            
+            // Note: When a task is cancelled, you may want to clean up the partially created file
+            // This will be handled in the full implementation section
+        }
+    }
+}
+```
+
+Above is the basic walkthrough.
+
+If you've followed along this far, congratulations! You now understand the core concepts. What follows is the production-ready implementation with all the bells and whistles - error handling, cancellation, file management, and more. Don't worry if it looks complex - it's built on the same foundation you just learned.
+
+## Full Walkthrough
+
+MySqlBackup.NET provides two essential classes that make progress reporting possible:
+
+### 1. ExportProgressArgs.cs
+This class provides detailed information during backup operations, including:
+- Current table being processed
+- Total number of tables
+- Row counts (current and total)
+- Progress percentages
+
+### 2. ImportProgressArgs.cs  
+This class tracks restore operations with:
+- Bytes processed vs. total bytes
+- Import completion percentage
+- Real-time progress updates
+
+## Getting Started: Basic Progress Events
+
+The magic happens when you subscribe to progress change events. Here's how to set up the fundamental progress reporting:
+
+### Backup Progress Monitoring
+
+```csharp
+void Backup()
+{
+    using (var conn = new MySqlConnection(connectionString))
+    using (var cmd = conn.CreateCommand())
+    using (var mb = new MySqlBackup(cmd))
+    {
+        conn.Open();
+        
+        // Set update frequency (100ms = 10 updates per second)
+        mb.ExportInfo.IntervalForProgressReport = 100;
+        
+        // Subscribe to progress events
+        mb.ExportProgressChanged += Mb_ExportProgressChanged;
+        
+        mb.ExportToFile(filePathSql);
+    }
+}
+
+private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
+{
+    // Rich progress information available
+    string currentTable = e.CurrentTableName;
+    int totalTables = e.TotalTables;
+    int currentTableIndex = e.CurrentTableIndex;
+    long totalRows = e.TotalRowsInAllTables;
+    long currentRows = e.CurrentRowIndexInAllTables;
+    long currentTableRows = e.TotalRowsInCurrentTable;
+    long currentTableProgress = e.CurrentRowIndexInCurrentTable;
+
+    // Calculate completion percentage
+    int percentCompleted = 0;
+    if (e.CurrentRowIndexInAllTables > 0L && e.TotalRowsInAllTables > 0L)
+    {
+        if (e.CurrentRowIndexInAllTables >= e.TotalRowsInAllTables)
+        {
+            percentCompleted = 100;
+        }
+        else
+        {
+            percentCompleted = (int)(e.CurrentRowIndexInAllTables * 100L / e.TotalRowsInAllTables);
+        }
+    }
+}
+```
+
+### Restore Progress Monitoring
 
 ```csharp
 void Restore()
 {
+    using (var conn = config.GetNewConnection())
+    using (var cmd = conn.CreateCommand())
+    using (var mb = new MySqlBackup(cmd))
+    {
+        conn.Open();
+        
+        // Set update frequency
+        mb.ImportInfo.IntervalForProgressReport = 100;
+        
+        // Subscribe to progress events
+        mb.ImportProgressChanged += Mb_ImportProgressChanged;
+        
+        mb.ImportFromFile(filePathSql);
+    }
+}
+
+private void Mb_ImportProgressChanged(object sender, ImportProgressArgs e)
+{
+    // Byte-based progress tracking
+    long totalBytes = e.TotalBytes;
+    long currentBytes = e.CurrentBytes;
+    
+    // Calculate completion percentage
+    int percentCompleted = 0;
+    if (e.CurrentBytes > 0L && e.TotalBytes > 0L)
+    {
+        if (e.CurrentBytes >= e.TotalBytes)
+        {
+            percentCompleted = 100;
+        }
+        else
+        {
+            percentCompleted = (int)(e.CurrentBytes * 100L / e.TotalBytes);
+        }
+    }
+}
+```
+
+## Choosing the Right Update Frequency
+
+The update interval significantly impacts your application's responsiveness:
+
+```csharp
+// Configure update frequency based on your needs:
+
+// Desktop/Local Applications (low latency)
+mb.ExportInfo.IntervalForProgressReport = 100;  // 10 updates/second
+mb.ImportInfo.IntervalForProgressReport = 250;  // 4 updates/second
+
+// Web Applications (higher latency)
+mb.ExportInfo.IntervalForProgressReport = 500;  // 2 updates/second
+mb.ImportInfo.IntervalForProgressReport = 1000; // 1 update/second
+```
+
+**Performance Guidelines:**
+- **100ms**: Perfect for desktop applications - very responsive
+- **250ms**: Great balance for most applications
+- **500ms**: Ideal for web applications with moderate traffic
+- **1000ms**: Best for high-traffic web applications
+
+## Architecture: The Two-Thread Pattern
+
+Understanding the architecture is crucial for building robust progress reporting:
+
+### MySqlBackup.NET Internal Threads
+1. **Main Process Thread**: Executes actual backup/restore operations
+2. **Progress Reporting Thread**: Periodically reports progress via timer events
+
+### Your Application Threads
+1. **Backend Thread**: Handles MySqlBackup.NET operations and caches progress data
+2. **UI Thread**: Retrieves cached data and updates the user interface
+
+## Creating the Progress Data Model
+
+In your application, you need to write your own class to hold the progress values at your side. Here's a comprehensive class to cache all progress information:
+
+```csharp
+class ProgressReportTask
+{
+    public int ApiCallIndex { get; set; }
+    public int TaskId { get; set; }
+    public int TaskType { get; set; }  // 1 = backup, 2 = restore
+    public string FileName { get; set; }
+    public string SHA256 { get; set; }
+
+    // Task status tracking
+    public bool IsStarted { get; set; }
+    public bool IsCompleted { get; set; } = false;
+    public bool IsCancelled { get; set; } = false;
+    public bool RequestCancel { get; set; } = false;
+    public bool HasError { get; set; } = false;
+    public string ErrorMsg { get; set; } = "";
+    
+    // Time tracking
+    public DateTime TimeStart { get; set; } = DateTime.MinValue;
+    public DateTime TimeEnd { get; set; } = DateTime.MinValue;
+    public TimeSpan TimeUsed { get; set; } = TimeSpan.Zero;
+
+    // Backup-specific progress data
+    public int TotalTables { get; set; } = 0;
+    public int CurrentTableIndex { get; set; } = 0;
+    public string CurrentTableName { get; set; } = "";
+    public long TotalRowsCurrentTable { get; set; } = 0;
+    public long CurrentRowCurrentTable { get; set; } = 0;
+    public long TotalRows { get; set; } = 0;
+    public long CurrentRowIndex { get; set; } = 0;
+
+    // Restore-specific progress data
+    public long TotalBytes { get; set; } = 0;
+    public long CurrentBytes { get; set; } = 0;
+
+    public int PercentCompleted { get; set; } = 0;
+
+    // UI-friendly properties
+    [JsonPropertyName("TaskTypeName")]
+    public string TaskTypeName
+    {
+        get
+        {
+            return TaskType switch
+            {
+                1 => "Backup",
+                2 => "Restore",
+                _ => "Unknown"
+            };
+        }
+    }
+
+    [JsonPropertyName("TimeStartDisplay")]
+    public string TimeStartDisplay => TimeStart.ToString("yyyy-MM-dd HH:mm:ss");
+
+    [JsonPropertyName("TimeEndDisplay")]
+    public string TimeEndDisplay => TimeEnd.ToString("yyyy-MM-dd HH:mm:ss");
+
+    [JsonPropertyName("TimeUsedDisplay")]
+    public string TimeUsedDisplay => TimeDisplayHelper.TimeSpanToString(TimeUsed);
+
+    [JsonPropertyName("FileDownloadUrl")]
+    public string FileDownloadUrl
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(FileName))
+            {
+                return $"/apiFiles?folder=backup&filename={FileName}";
+            }
+            return "";
+        }
+    }
+}
+```
+
+## Building the User Interface - Framework Agnostic Approach
+
+Create a new blank ASP.NET Web Forms page and delete everything from the frontend markup, leaving only the page directive declaration at the top:
+
+```aspx
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="apiProgressReport.aspx.cs" Inherits="System.pages.apiProgressReport" %>
+```
+
+Route this page to `/apiProgressReport` using your preferred routing method.
+
+### Main API Controller
+
+```csharp
+// Thread-safe progress cache
+static ConcurrentDictionary<int, ProgressReportTask> dicTask = new ConcurrentDictionary<int, ProgressReportTask>();
+
+protected void Page_Load(object sender, EventArgs e)
+{
+    if (!IsUserAuthorized())
+    {
+        Response.StatusCode = 401;
+        Response.Write("0|Unauthorized access");
+        Response.End();
+        return;
+    }
+
+    string action = (Request["action"] + "").ToLower();
+
+    switch (action)
+    {
+        case "backup":
+            Backup();
+            break;
+        case "restore":
+            Restore();
+            break;
+        case "stoptask":
+            StopTask();
+            break;
+        case "gettaskstatus":
+            GetTaskStatus();
+            break;
+        default:
+            Response.StatusCode = 400;
+            Response.Write("0|Invalid action");
+            break;
+    }
+}
+
+bool IsUserAuthorized()
+{
+    // Implement your authentication logic here
+    // Check user login and backup permissions
+    return true; // Simplified for demo
+}
+```
+
+With this setup, the front end can access the api in 2 main ways
+
+Example 1: by using query string, simple direct:
+```
+/apiProgressReport?action=backup
+
+/apiProgressReport?action=restore
+
+/apiProgressReport?action=stoptask
+
+/apiProgressReport?action=gettaskstatus
+```
+
+Example 2: by using post request through fetchapi or xmlhttprequest
+in a nutshell, the javascript fetchapi will look something like this:
+```
+// Javascript
+
+// backup
+const formData = new FormData();
+formData.append('action', 'backup');
+const response = await fetch('/apiProgressReport', {
+    method: 'POST',
+    body: formData,
+    credentials: 'include'
+});
+
+// restore
+const formData = new FormData();
+formData.append('action', 'restore');
+// attach and send the file to server
+formData.append('fileRestore', fileRestore.files[0]); 
+const response = await fetch('/apiProgressReport', {
+    method: 'POST',
+    body: formData,
+    credentials: 'include'
+});
+```
+
+### Backup Implementation
+
+```csharp
+void Backup()
+{
+    var taskId = GetNewTaskId();
+    
+    // Start task asynchronously (fire and forget pattern)
+    _ = Task.Run(() => { BeginExport(taskId); });
+    
+    // Immediately return task ID to frontend
+    Response.Write(taskId.ToString());
+}
+
+int thisTaskId = 0;
+
+void BeginExport(int newTaskId)
+{
+    thisTaskId = newTaskId;
+
+    ProgressReportTask task = new ProgressReportTask()
+    {
+        TaskId = newTaskId,
+        TaskType = 1, // backup
+        TimeStart = DateTime.Now,
+        IsStarted = true
+    };
+
+    dicTask[newTaskId] = task;
+
     try
     {
-        // in this process, the Frontend will submit a SQL file
-        
-        // detect file submission
-        if (Request.Files.Count == 0 || Request.Files[0].ContentLength == 0)
-        {
-            Response.StatusCode = 400;
-            Response.Write("No file uploaded");
-            return;
-        }
-
-        // get the file
-        var file = Request.Files[0];
-        
-        // get the task id
-        int newTaskId = GetNewTaskId();
-
-        TaskInfo taskInfo = new TaskInfo();
-        taskInfo.TaskId = newTaskId;
-        taskInfo.TaskType = 2; // restore
-
-        // save the task info to global dictionary
-        dicTask[newTaskId] = taskInfo;
-
-        // Save and process uploaded file
         string folder = Server.MapPath("~/App_Data/backup");
         Directory.CreateDirectory(folder);
-        
-        string fileName = $"restore-{DateTime.Now:yyyyMMdd_HHmmss}.sql";
-        string filePath = Server.MapPath($"~/App_Data/backup/{fileName}");
 
-        file.SaveAs(filePath);
+        string fileName = $"backup-{DateTime.Now:yyyy-MM-dd_HHmmss}.sql";
+        string filePath = Path.Combine(folder, fileName);
 
-        // run the process in another separated thread
-        _ = Task.Run(() => BeginRestore(newTaskId, sqlFilePath));
-
-        // return task id immediately to Frontend
-        
-        // create an anonymous object
-        var result = new
+        using (var conn = config.GetNewConnection())
+        using (var cmd = conn.CreateCommand())
+        using (var mb = new MySqlBackup(cmd))
         {
-            TaskId = taskId
-        };
-
-        // convert it into JSON formatted string
-        var json = JsonSerializer.Serialize(result);
-        Response.ContentType = "application/json";
-        Response.Write(json);
+            conn.Open();
+            mb.ExportInfo.IntervalForProgressReport = 100;
+            mb.ExportProgressChanged += Mb_ExportProgressChanged;
+            mb.ExportToFile(filePath);
+        }
         
-        // by this point, the Frontend will capture the task id and 
-        // begin the progress status monitoring
+        // Handle cancellation or completion
+        if (task.RequestCancel)
+        {
+            task.IsCancelled = true;
+            try
+            {
+                if (File.Exists(filePath))
+                    File.Delete(filePath);
+            }
+            catch { }
+        }
+        else
+        {
+            // Successfully completed
+            task.FileName = fileName;
+            task.SHA256 = Sha256.Compute(filePath);
+        }
+        
+        task.TimeEnd = DateTime.Now;
+        task.TimeUsed = DateTime.Now - task.TimeStart;
+        task.IsCompleted = true;
     }
     catch (Exception ex)
     {
-        // HTTP Error 500 Internal Server Error
-        Response.StatusCode = 500;
-        Response.Write(ex.Message);
+        task.HasError = true;
+        task.ErrorMsg = ex.Message;
+        task.TimeEnd = DateTime.Now;
+        task.IsCompleted = true;
     }
 }
 
-// running in another thread
-void BeginRestore(int thisTaskId, string filePathSql)
+private void Mb_ExportProgressChanged(object sender, ExportProgressArgs e)
 {
-    if (dicTask.TryGetValue(thisTaskId, out TaskInfo taskInfo))
+    if (dicTask.TryGetValue(thisTaskId, out var task))
     {
-        try
-        {
-            using (var conn = config.GetNewConnection())
-            using (var cmd = conn.CreateCommand())
-            using (var mb = new MySqlBackup(cmd))
-            {
-                conn.Open();
-                
-                // better real-time accurancy for progress reporting
-                mb.ImportInfo.EnableParallelProcessing = false;
-                
-                // 250 milliseconds, report 4 times per second
-                mb.ImportInfo.IntervalForProgressReport = 250;
-                
-                // subscribe the progress change event, passing the task id to the event handler
-                mb.ImportProgressChanged += (sender, e) => Mb_ImportProgressChanged(sender, e, thisTaskId);
-                
-                mb.ImportFromFile(filePathSql);
-            }
+        // Update all progress information
+        task.CurrentTableName = e.CurrentTableName;
+        task.TotalTables = e.TotalTables;
+        task.CurrentTableIndex = e.CurrentTableIndex;
+        task.TotalRows = e.TotalRowsInAllTables;
+        task.CurrentRowIndex = e.CurrentRowIndexInAllTables;
+        task.TotalRowsCurrentTable = e.TotalRowsInCurrentTable;
+        task.CurrentRowCurrentTable = e.CurrentRowIndexInCurrentTable;
 
-            if (taskInfo.RequestCancel)
+        // Calculate percentage
+        if (e.CurrentRowIndexInAllTables > 0L && e.TotalRowsInAllTables > 0L)
+        {
+            if (e.CurrentRowIndexInAllTables >= e.TotalRowsInAllTables)
             {
-                taskInfo.IsCancelled = true;
+                task.PercentCompleted = 100;
+            }
+            else
+            {
+                task.PercentCompleted = (int)(e.CurrentRowIndexInAllTables * 100L / e.TotalRowsInAllTables);
             }
         }
-        catch (Exception ex)
+        else
         {
-            taskInfo.HasError = true;
-            taskInfo.ErrorMsg = ex.Message;
+            task.PercentCompleted = 0;
         }
 
-        string filename = Path.GetFileName(filePathSql);
-
-        taskInfo.FileDownloadWebPath = $"/downlaod-backup-file?filename={filename}";
-        taskInfo.IsCompleted = true;
-    }
-}
-
-void Mb_ImportProgressChanged(object sender, ImportProgressArgs e, int thisTaskId)
-{
-    // get the task info from global dictionary
-    if (dicTask.TryGetValue(thisTaskId, out var taskInfo))
-    {
-        taskInfo.TotalBytes = e.TotalBytes;
-        taskInfo.CurrentBytes = e.CurrentBytes;
-        taskInfo.PercentCompleted = CalculatePercent(e.TotalBytes, e.CurrentBytes);
-        
-        // detection of cancellation request
-        if (taskInfo.RequestCancel)
+        // Handle cancellation requests
+        if (task.RequestCancel)
         {
-            // receive signalling for termination, stop all process
             ((MySqlBackup)sender).StopAllProcess();
         }
     }
 }
 ```
 
-**Building the Frontend**
+### Restore Implementation
 
-In matching the available actions provided by the Backend, we can build at least four functions:
+```csharp
+void Restore()
+{
+    var taskId = GetNewTaskId();
 
-The Frontend JavaScript:
+    ProgressReportTask task = new ProgressReportTask()
+    {
+        TaskId = taskId,
+        TaskType = 2, // restore
+        TimeStart = DateTime.Now,
+        IsStarted = true
+    };
 
-```javascript
-// -------------------
-// main functions
-// -------------------
+    dicTask[taskId] = task;
 
-async function startBackup() {
+    // Validate uploaded file
+    if (Request.Files.Count == 0)
+    {
+        task.IsCompleted = true;
+        task.HasError = true;
+        task.ErrorMsg = "No file uploaded";
+        task.TimeEnd = DateTime.Now;
+        return;
+    }
 
+    string fileExtension = Request.Files[0].FileName.ToLower().Trim();
+    if (!fileExtension.EndsWith(".zip") && !fileExtension.EndsWith(".sql"))
+    {
+        task.IsCompleted = true;
+        task.HasError = true;
+        task.ErrorMsg = "Invalid file type. Only .zip or .sql files are supported.";
+        task.TimeEnd = DateTime.Now;
+        return;
+    }
+
+    // Save uploaded file
+    string folder = Server.MapPath("~/App_Data/backup");
+    Directory.CreateDirectory(folder);
+    string fileName = $"restore-{DateTime.Now:yyyy-MM-dd_HHmmss}";
+    string filePath = Path.Combine(folder, fileName + ".sql");
+
+    if (fileExtension.EndsWith(".zip"))
+    {
+        string zipPath = Path.Combine(folder, fileName + ".zip");
+        Request.Files[0].SaveAs(zipPath);
+        ZipHelper.ExtractFile(zipPath, filePath);
+        task.FileName = fileName + ".zip";
+    }
+    else
+    {
+        Request.Files[0].SaveAs(filePath);
+        task.FileName = fileName + ".sql";
+    }
+
+    // Start restore process asynchronously
+    _ = Task.Run(() => { BeginRestore(taskId, filePath); });
+    
+    Response.Write(taskId.ToString());
 }
 
-async function startRestore() {
+void BeginRestore(int newTaskId, string filePath)
+{
+    thisTaskId = newTaskId;
 
+    if (dicTask.TryGetValue(thisTaskId, out ProgressReportTask task))
+    {
+        try
+        {
+            task.FileName = Path.GetFileName(filePath);
+            task.SHA256 = Sha256.Compute(filePath);
+
+            using (var conn = config.GetNewConnection())
+            using (var cmd = conn.CreateCommand())
+            using (var mb = new MySqlBackup(cmd))
+            {
+                conn.Open();
+                mb.ImportInfo.IntervalForProgressReport = 100;
+                mb.ImportProgressChanged += Mb_ImportProgressChanged;
+                mb.ImportFromFile(filePath);
+            }
+            
+            if (task.RequestCancel)
+            {
+                task.IsCancelled = true;
+            }
+            
+            task.TimeEnd = DateTime.Now;
+            task.TimeUsed = DateTime.Now - task.TimeStart;
+            task.IsCompleted = true;
+        }
+        catch (Exception ex)
+        {
+            task.HasError = true;
+            task.ErrorMsg = ex.Message;
+            task.TimeEnd = DateTime.Now;
+            task.TimeUsed = DateTime.Now - task.TimeStart;
+            task.IsCompleted = true;
+        }
+    }
 }
 
-async function stopTask() {
+private void Mb_ImportProgressChanged(object sender, ImportProgressArgs e)
+{
+    if (dicTask.TryGetValue(thisTaskId, out var task))
+    {
+        task.TotalBytes = e.TotalBytes;
+        task.CurrentBytes = e.CurrentBytes;
 
-}
+        // Calculate percentage
+        if (e.CurrentBytes > 0L && e.TotalBytes > 0L)
+        {
+            if (e.CurrentBytes >= e.TotalBytes)
+            {
+                task.PercentCompleted = 100;
+            }
+            else
+            {
+                task.PercentCompleted = (int)(e.CurrentBytes * 100L / e.TotalBytes);
+            }
+        }
+        else
+        {
+            task.PercentCompleted = 0;
+        }
 
-async function getStatus() {
-
-}
-
-// -------------------
-// utility functions
-// -------------------
-
-function updateUiValues(jsonObject) {
-
-}
-
-function startProgressUpdateTimer() {
-    // start the interval timer to get the progress status from Backend
-}
-
-function stopProgressUpdateTimer() {
-    // stop the interval timer
+        // Handle cancellation requests
+        if (task.RequestCancel)
+        {
+            ((MySqlBackup)sender).StopAllProcess();
+        }
+    }
 }
 ```
 
-The first 3 functions can be binded into three HTML buttons such as:
+### Task Control Methods
 
-```html
-<button type="button" onclick="startBackup();">Backup</button>
-<button type="button" onclick="startRestore();">Restore</button>
-<button type="button" onclick="stopTask();">Stop</button>
+```csharp
+void StopTask()
+{
+    if (int.TryParse(Request["taskid"] + "", out int taskId))
+    {
+        if (dicTask.TryGetValue(taskId, out ProgressReportTask task))
+        {
+            task.RequestCancel = true;
+            Response.Write("1");
+        }
+        else
+        {
+            Response.Write("0|Task not found");
+        }
+    }
+    else
+    {
+        Response.Write("0|Invalid task ID");
+    }
+}
 
-Another input for uploading the SQL backup file to Backend for restore:
+void GetTaskStatus()
+{
+    if (int.TryParse(Request["apicallid"] + "", out int apiCallId))
+    {
+        if (int.TryParse(Request["taskid"] + "", out int taskId))
+        {
+            if (dicTask.TryGetValue(taskId, out ProgressReportTask task))
+            {
+                task.ApiCallIndex = apiCallId;
 
-<input type="file" id="fileRestore" />
+                string json = JsonSerializer.Serialize(task);
+                Response.Clear();
+                Response.ContentType = "application/json";
+                Response.Write(json);
+            }
+        }
+    }
+}
+
+int GetNewTaskId()
+{
+    // Use Guid to prevent collisions
+    return Math.Abs(Guid.NewGuid().GetHashCode());
+}
 ```
 
-Prepare the HTML UI containers to show the progress status values:
+## Handling Late Echo Responses
+
+The `apiCallId` system prevents UI corruption from network latency issues:
+
+**Normal scenario:**
+```
+Call 1 → Response 1: 5%
+Call 2 → Response 2: 10%
+Call 3 → Response 3: 15%
+```
+
+**Latency scenario:**
+```
+Call 1 → (delayed)
+Call 2 → Response 2: 10%
+Call 3 → Response 3: 15%
+        ↓
+Response 1: 5% (ignored due to old apiCallId)
+```
+
+## Building the Frontend
+
+### Basic Value Container
+
+You can use `<span>` as the container for the values:
 
 ```html
-<div class="div_progress_status">
+// data that is manually handled by user
+<span id="labelTaskId"></span>
+<span id="labelPercent">0</span>
+<span id="lableTimeStart"></span>
+<span id="lableTimeEnd"></span>
+<span id="lableTimeElapse"></span>
+<span id="labelSqlFilename"></span> // the download webpath for the generated sql dump file
+<span id="labelSha256"></span> // the SHA 256 checksum for the generate file
+
+// typical status: running, completed, error, cancelled
+<span id="labelTaskStatus"></span>
+
+// the following data fields provided by mysqlbackup.net during the progress change events:
+
+// fields for backup used
+<span id="labelCurTableName"></span>
+<span id="labelCurTableIndex"></span>
+<span id="labelTotalTables"></span>
+<span id="labelCurrentRowsAllTables"></span>
+<span id="labelTotalRowsAllTable">0</span>
+<span id="labelCurrentRowsCurrentTables"></span>
+<span id="labelTotalRowsCurrentTable">0</span>
+
+// fields for restore used
+<span id="labelCurrentBytes"></span>
+<span id="lableTotalBytes"></span>
+```
+
+### HTML Structure
+
+Example of a comprehensive progress display:
+
+```html
+<!-- Progress Bar -->
+<div id="progress_bar_container">
+    <div id="progress_bar_indicator">
+        <span id="labelPercent">0</span> %
+    </div>
+</div>
+
+<!-- Control Buttons -->
+<div class="controls">
+    <button type="button" onclick="backup();">Backup Database</button>
+    <button type="button" onclick="restore();">Restore Database</button>
+    <button type="button" onclick="stopTask();">Stop Current Task</button>
     
-    <h2>Task Status</h2>
-    Api Call Index:         <span id="span_ApiCallIndex"></span><br>
-    Task Id:                <span id="span_TaskId"></span><br>
-    Task Type:              <span id="span_TaskType"></span><br>
-    File Download Web Path: <span id="span_FileDownloadWebPath"></span><br>
-    Is Completed:           <span id="span_IsCompleted"></span><br>
-    Is Cancelled:           <span id="span_IsCancelled"></span><br>
-    Request Cancel:         <span id="span_RequestCancel"></span><br>
-    Has Error:              <span id="span_HasError"></span><br>
-    Error Msg:              <span id="span_ErrorMsg"></span><br>
-    
-    <h2>Main Progress</h2>
-    Percent Completed:      <span id="span_PercentCompleted"></span><br>
-    
-    <h2>Backup Progress Status</h2>
-    Total Tables:           <span id="span_TotalTables"></span><br>
-    Current Table Index:    <span id="span_CurrentTableIndex"></span><br>
-    Current Table Name:     <span id="span_CurrentTableName"></span><br>
-    Total Rows:             <span id="span_TotalRows"></span><br>
-    Current Rows:           <span id="span_CurrentRows"></span><br>
-    Total Rows Cur Table:   <span id="span_TotalRowsCurrentTable"></span><br>
-    Current Rows Cur Table: <span id="span_CurrentRowsCurrentTable"></span><br>
-    
-    <h2>Restore Progress Status</h2>
-    Total Bytes:            <span id="span_TotalBytes"></span><br>
-    Current Bytes:          <span id="span_CurrentBytes"></span><br>
-    
+    <label for="fileRestore">Select Restore File:</label>
+    <input type="file" id="fileRestore" accept=".sql,.zip" />
+</div>
+
+<!-- Detailed Status Display -->
+<div class="task-status">
+    <table>
+        <tr>
+            <td>Task ID</td>
+            <td><span id="labelTaskId">--</span></td>
+        </tr>
+        <tr>
+            <td>Status</td>
+            <td>
+                <span id="labelTaskStatus">Ready</span>
+                <span id="labelTaskMessage"></span>
+            </td>
+        </tr>
+        <tr>
+            <td>Time</td>
+            <td>
+                Start: <span id="labelTimeStart">--</span> |
+                End: <span id="labelTimeEnd">--</span> |
+                Duration: <span id="labelTimeElapsed">--</span>
+            </td>
+        </tr>
+        <tr>
+            <td>File</td>
+            <td>
+                <span id="labelSqlFilename">--</span><br>
+                SHA256: <span id="labelSha256">--</span>
+            </td>
+        </tr>
+        
+        <!-- Backup-specific fields -->
+        <tr class="backup-only">
+            <td>Current Table</td>
+            <td>
+                <span id="labelCurrentTableName">--</span>
+                (<span id="labelCurrentTableIndex">--</span> / <span id="labelTotalTables">--</span>)
+            </td>
+        </tr>
+        <tr class="backup-only">
+            <td>All Tables Progress</td>
+            <td>
+                <span id="labelCurrentRowsAllTables">--</span> / <span id="labelTotalRowsAllTables">--</span>
+            </td>
+        </tr>
+        <tr class="backup-only">
+            <td>Current Table Progress</td>
+            <td>
+                <span id="labelCurrentRowsCurrentTable">--</span> / <span id="labelTotalRowsCurrentTable">--</span>
+            </td>
+        </tr>
+        
+        <!-- Restore-specific fields -->
+        <tr class="restore-only">
+            <td>Progress</td>
+            <td>
+                <span id="labelCurrentBytes">--</span> / <span id="labelTotalBytes">--</span> bytes
+            </td>
+        </tr>
+    </table>
 </div>
 ```
 
-Write the JavaScript for the functions:
+### JavaScript Implementation
 
-Cache the container globally:
+#### Initialization and Variables
 
 ```javascript
-let span_ApiCallIndex = document.getElementById("span_ApiCallIndex");
-let span_TaskId = document.getElementById("span_TaskId");
-let span_TaskType = document.getElementById("span_TaskType");
-let span_FileDownloadWebPath = document.getElementById("span_FileDownloadWebPath");
-let span_IsCompleted = document.getElementById("span_IsCompleted");
-let span_IsCancelled = document.getElementById("span_IsCancelled");
-let span_RequestCancel = document.getElementById("span_RequestCancel");
-let span_HasError = document.getElementById("span_HasError");
-let span_ErrorMsg = document.getElementById("span_ErrorMsg");
-let span_PercentCompleted = document.getElementById("span_PercentCompleted");
-let span_TotalTables = document.getElementById("span_TotalTables");
-let span_CurrentTableIndex = document.getElementById("span_CurrentTableIndex");
-let span_CurrentTableName = document.getElementById("span_CurrentTableName");
-let span_TotalRows = document.getElementById("span_TotalRows");
-let span_CurrentRows = document.getElementById("span_CurrentRows");
-let span_TotalRowsCurrentTable = document.getElementById("span_TotalRowsCurrentTable");
-let span_CurrentRowsCurrentTable = document.getElementById("span_CurrentRowsCurrentTable");
-let span_TotalBytes = document.getElementById("span_TotalBytes");
-let span_CurrentBytes = document.getElementById("span_CurrentBytes");
+// Global variables
+let taskId = 0;
+let apiCallId = 0;
+let intervalTimer = null;
+let intervalMs = 1000;
 
-// initialize global task related variables
-const urlApi = "/apiBakcup";
-let currentTaskId = 0;
-let api_call_index = 0;
-let intervalTimer = null; // the timer
-let networkErrorCount = 0;
+// Cache DOM elements for better performance
+const elements = {
+    fileRestore: document.querySelector("#fileRestore"),
+    progressBar: document.querySelector("#progress_bar_indicator"),
+    labelPercent: document.querySelector("#labelPercent"),
+    labelTaskId: document.querySelector("#labelTaskId"),
+    labelTimeStart: document.querySelector("#labelTimeStart"),
+    labelTimeEnd: document.querySelector("#labelTimeEnd"),
+    labelTimeElapsed: document.querySelector("#labelTimeElapsed"),
+    labelTaskStatus: document.querySelector("#labelTaskStatus"),
+    labelTaskMessage: document.querySelector("#labelTaskMessage"),
+    labelSqlFilename: document.querySelector("#labelSqlFilename"),
+    labelSha256: document.querySelector("#labelSha256"),
+    
+    // Backup-specific elements
+    labelCurrentTableName: document.querySelector("#labelCurrentTableName"),
+    labelCurrentTableIndex: document.querySelector("#labelCurrentTableIndex"),
+    labelTotalTables: document.querySelector("#labelTotalTables"),
+    labelCurrentRowsAllTables: document.querySelector("#labelCurrentRowsAllTables"),
+    labelTotalRowsAllTables: document.querySelector("#labelTotalRowsAllTables"),
+    labelCurrentRowsCurrentTable: document.querySelector("#labelCurrentRowsCurrentTable"),
+    labelTotalRowsCurrentTable: document.querySelector("#labelTotalRowsCurrentTable"),
+    
+    // Restore-specific elements
+    labelCurrentBytes: document.querySelector("#labelCurrentBytes"),
+    labelTotalBytes: document.querySelector("#labelTotalBytes")
+};
 ```
 
-**Backup**
+#### Core Functions
+
+Backup, Restore, Stop
 
 ```javascript
-async function startBackup() {
+async function backup() {
+    resetUIValues();
 
-    try {
-        
-        // build the form data
-        const formData = new FormData();
-        formData.append("action", "start_backup");
+    const formData = new FormData();
+    formData.append('action', 'backup');
 
-        // send the form data to the Backend
-        const result = await fetch(urlApi, {
-            method: "POST",
-            body: formData,
-            credentials: "include"
-        });
-
-        // Backend returns the task id
-        if (result.ok) {
-        
-            // the Backend is designed to return JSON formatted string
-            // convert the string into JSON object in JavaScript
-            let jsonObject = await result.json();
-            
-            // save the task id globally
-            currentTaskId = jsonObject.TaskId;
-
-            // Call the timer to start updating the progress status
-            startProgressUpdateTimer();
-        }
-        else {
-            let errMsg = await result.text();
-            alert(errMsg);
-        }
-    }
-    catch (err) {
-        alert(err);
+    const result = await fetchData(formData);
+    
+    if (result.ok) {
+        taskId = result.thisTaskid;
+        intervalMs = 1000;
+        startIntervalTimer();
+        showSuccessMessage("Backup Started", "Database backup has begun successfully");
+    } else {
+        showErrorMessage("Backup Failed", result.errMsg);
+        stopIntervalTimer();
     }
 }
-```
 
-**Restore**
+async function restore() {
+    resetUIValues();
 
-```javascript
-async function startRestore() {
-    try {
-
-        // additional step to check the file before sending HTTP request
-        if (!fileRestore.files[0]) {
-            alert("Please select a file to restore");
-            return;
-        }
-        
-        // send/submit the request
-        const formData = new FormData();
-        formData.append("action", "start_restore");
-        formData.append("file_restore", fileRestore.files[0]);
-
-        const result = await fetch(urlApi, {
-            method: "POST",
-            body: formData,
-            credentials: "include"
-        });
-
-        if (result.ok) {
-        
-            let jsonObject = await result.json();
-            currentTaskId = jsonObject.TaskId;
-            
-            startProgressUpdateTimer();
-        }
-        else {
-            let errMsg = await result.text();
-            alert(errMsg);
-        }
+    if (!elements.fileRestore.files || elements.fileRestore.files.length === 0) {
+        showErrorMessage("No File Selected", "Please select a backup file to restore");
+        return;
     }
-    catch (err) {
-        alert(err);
+
+    const formData = new FormData();
+    formData.append('action', 'restore');
+    formData.append('fileRestore', elements.fileRestore.files[0]);
+
+    const result = await fetchData(formData);
+    
+    if (result.ok) {
+        taskId = result.thisTaskid;
+        intervalMs = 1000;
+        startIntervalTimer();
+        showSuccessMessage("Restore Started", "Database restore has begun successfully");
+    } else {
+        showErrorMessage("Restore Failed", result.errMsg);
+        stopIntervalTimer();
     }
 }
-```
 
-**Stop Task**
-
-```javascript
 async function stopTask() {
-    try {
-        if (!currentTaskId || currentTaskId == 0) {
-            alert("No active task to stop");
-            return;
-        }
-
-        const formData = new FormData();
-        formData.append("action", "stop_task");
-        formData.append("taskid", currentTaskId);
-
-        const result = await fetch(urlApi, {
-            method: "POST",
-            body: formData,
-            credentials: "include"
-        });
-
-        if (result.ok) {
-            showGoodMessage("Task is Stopping", "The task is being called to stop");
-        }
-        else {
-            let errMsg = await result.text();
-            console.log(errMsg);
-        }
+    if (!taskId || taskId === 0) {
+        showErrorMessage("No Active Task", "There is no running task to stop");
+        return;
     }
-    catch (err) {
-        console.log(err);
+
+    const formData = new FormData();
+    formData.append("action", "stoptask");
+    formData.append("taskid", taskId);
+
+    const result = await fetchData(formData);
+    
+    if (result.ok) {
+        showSuccessMessage("Stop Requested", "The task is being cancelled...");
+    } else {
+        showErrorMessage("Stop Failed", result.errMsg);
+        stopIntervalTimer();
     }
 }
 ```
 
-**Get Status**
+#### Progress Monitoring
 
 ```javascript
-function startProgressUpdateTimer() {
+async function fetchTaskStatus() {
+    apiCallId++;
 
-    // reset network error counter
-    networkErrorCount = 0;
+    const formData = new FormData();
+    formData.append('action', 'gettaskstatus');
+    formData.append('taskid', taskId);
+    formData.append('apicallid', apiCallId);
+
+    const result = await fetchData(formData);
     
-    // stop existing timer
-    stopProgressUpdateTimer();
-    
-    // start the interval timer here
-    intervalTimer = setInterval(
-        () => { getStatus() },
-        250);
+    if (result.ok) {
+        // Ignore late responses
+        if (result.jsonObject.ApiCallIndex !== apiCallId) {
+            return;
+        }
+        updateUIValues(result.jsonObject);
+    } else {
+        showErrorMessage("Status Fetch Failed", result.errMsg);
+        stopIntervalTimer();
+    }
 }
 
-function stopProgressUpdateTimer() {
+function updateUIValues(data) {
+    // Optimize update frequency when task starts
+    if (data.PercentCompleted > 0 && intervalMs === 1000) {
 
-    // if the timer is active
-    if (intervalTimer) {
+        // change the timer interval time
+        intervalMs = 100;
+        stopIntervalTimer();
+        setTimeout(startIntervalTimer, 500);
+    }
+
+    // Stop monitoring when task completes
+    if (data.IsCompleted || data.HasError || data.IsCancelled) {
+        stopIntervalTimer();
+    }
+
+    // Update basic information
+    elements.labelTaskId.textContent = data.TaskId || "--";
+    elements.labelTimeStart.textContent = data.TimeStartDisplay || "--";
+    elements.labelTimeEnd.textContent = data.TimeEndDisplay || "--";
+    elements.labelTimeElapsed.textContent = data.TimeUsedDisplay || "--";
+
+    // Update progress bar
+    const percent = data.PercentCompleted || 0;
+    elements.labelPercent.style.display = "block";
+    elements.labelPercent.textContent = percent;
+    elements.progressBar.style.width = percent + '%';
+
+    // Update status with visual indicators
+    const statusContainer = elements.labelTaskStatus.closest('td');
     
-        // stop and clear the timer
+    if (data.HasError) {
+        elements.labelTaskStatus.textContent = "Error";
+        elements.labelTaskMessage.textContent = data.ErrorMsg || "";
+        statusContainer.className = "status-error";
+        showErrorMessage("Task Failed", data.ErrorMsg || "Unknown error occurred");
+    } else if (data.IsCancelled) {
+        elements.labelTaskStatus.textContent = "Cancelled";
+        elements.labelTaskMessage.textContent = "";
+        statusContainer.className = "status-cancelled";
+        showWarningMessage("Task Cancelled", "The operation was cancelled by user request");
+    } else if (data.IsCompleted) {
+        elements.labelTaskStatus.textContent = "Completed";
+        elements.labelTaskMessage.textContent = "";
+        statusContainer.className = "status-complete";
+        showSuccessMessage("Task Completed", "Operation finished successfully!");
+    } else {
+        elements.labelTaskStatus.textContent = "Running";
+        elements.labelTaskMessage.textContent = "";
+        statusContainer.className = "status-running";
+    }
+
+    // Update file information
+    if (data.FileName && data.FileName.length > 0) {
+        elements.labelSqlFilename.innerHTML = 
+            `File: <a href='${data.FileDownloadUrl}' class='download-link' target='_blank'>Download ${data.FileName}</a>`;
+    } else {
+        elements.labelSqlFilename.textContent = data.FileName || "--";
+    }
+    elements.labelSha256.textContent = data.SHA256 || "--";
+
+    // Update backup-specific information
+    if (data.TaskType === 1) {
+        elements.labelCurrentTableName.textContent = data.CurrentTableName || "--";
+        elements.labelCurrentTableIndex.textContent = data.CurrentTableIndex || "--";
+        elements.labelTotalTables.textContent = data.TotalTables || "--";
+        elements.labelCurrentRowsAllTables.textContent = data.CurrentRowIndex || "--";
+        elements.labelTotalRowsAllTables.textContent = data.TotalRows || "--";
+        elements.labelCurrentRowsCurrentTable.textContent = data.CurrentRowCurrentTable || "--";
+        elements.labelTotalRowsCurrentTable.textContent = data.TotalRowsCurrentTable || "--";
+
+        // Hide restore-specific fields
+        elements.labelCurrentBytes.textContent = "--";
+        elements.labelTotalBytes.textContent = "--";
+    }
+
+    // Update restore-specific information
+    if (data.TaskType === 2) {
+        elements.labelCurrentBytes.textContent = formatBytes(data.CurrentBytes) || "--";
+        elements.labelTotalBytes.textContent = formatBytes(data.TotalBytes) || "--";
+
+        // Hide backup-specific fields
+        elements.labelCurrentTableName.textContent = "--";
+        elements.labelCurrentTableIndex.textContent = "--";
+        elements.labelTotalTables.textContent = "--";
+        elements.labelCurrentRowsAllTables.textContent = "--";
+        elements.labelTotalRowsAllTables.textContent = "--";
+        elements.labelCurrentRowsCurrentTable.textContent = "--";
+        elements.labelTotalRowsCurrentTable.textContent = "--";
+    }
+}
+```
+
+#### Utility Functions
+
+```javascript
+// Centralized API handler
+async function fetchData(formData) {
+    try {
+        let action = formData.get("action") || "";
+
+        const response = await fetch('/apiProgressReport', {
+            method: 'POST',
+            body: formData,
+            credentials: 'include'
+        });
+
+        if (response.ok) {
+            const responseText = await response.text();
+
+            if (responseText.startsWith("0|")) {
+                let err = responseText.substring(2);
+                return { ok: false, errMsg: err };
+            }
+            else {
+                if (!responseText || responseText.trim() === '') {
+                    let err = "Empty response from server";
+                    return { ok: false, errMsg: err };
+                }
+                else {
+                    // Success
+                    if (action == "backup" || action == "restore") {
+                        let _thisTaskid = parseInt(responseText);
+                        if (isNaN(_thisTaskid)) {
+                            let err = `Invalid Task ID: ${_thisTaskid}`;
+                            return { ok: false, errMsg: err };
+                        }
+                        else {
+                            return { ok: true, thisTaskid: _thisTaskid };
+                        }
+                    }
+                    else if (action == "stoptask") {
+                        if (responseText == "1") {
+                            return { ok: true };
+                        }
+                        else {
+                            let err = `Unable to stop task`;
+                            return { ok: false, errMsg: err };
+                        }
+                    }
+                    else if (action == "gettaskstatus") {
+                        try {
+                            let thisJsonObject = JSON.parse(responseText);
+                            return { ok: true, jsonObject: thisJsonObject };
+                        }
+                        catch (err) {
+                            return { ok: false, errMsg: err };
+                        }
+                    }
+                }
+            }
+        }
+        else {
+            const err = await response.text();
+            return { ok: false, errMsg: err };
+        }
+    }
+    catch (err) {
+        return { ok: false, errMsg: err };
+    }
+}
+
+function resetUIValues() {
+    // Reset all display elements
+    Object.values(elements).forEach(element => {
+        if (element && element.textContent !== undefined) {
+            element.textContent = "--";
+        }
+    });
+
+    // Reset progress bar
+    elements.progressBar.style.width = '0%';
+    elements.labelPercent.style.display = "none";
+    elements.labelPercent.textContent = "0";
+
+    // Reset status styling
+    const statusContainer = elements.labelTaskStatus.closest('td');
+    if (statusContainer) {
+        statusContainer.className = "";
+    }
+}
+
+function startIntervalTimer() {
+    stopIntervalTimer();
+    intervalTimer = setInterval(fetchTaskStatus, intervalMs);
+}
+
+function stopIntervalTimer() {
+    if (intervalTimer) {
         clearInterval(intervalTimer);
         intervalTimer = null;
     }
 }
 
-async function getStatus() {
-    try {
-        const formData = new FormData();
-        formData.append("action", "get_status");
-        formData.append("taskid", currentTaskId);
-
-        const result = await fetch(urlApi, {
-            method: "POST",
-            body: formData,
-            credentials: "include"
-        });
-
-        if (result.ok) {
-        
-            // the Backend is designed to return JSON formatted string
-            // convert the response into JSON object
-            
-            let jsonObject = await result.json();
-            
-            // pass the json object to another function for updating the UI
-            updateUiValues(jsonObject);
-        }
-        else {
-        
-            // increment the error counter
-            networkErrorCount++;
-            let errMsg = await result.text();
-            console.log(`Error: ${errMsg}`);
-        }
-    }
-    catch (err) {
+function formatBytes(bytes) {
+    if (!bytes || bytes === 0) return '0 Bytes';
     
-        // increment the error counter
-        networkErrorCount++;
-        mb_status.textContent += `Error: ${err}<br>`;
-        console.log(`Error: ${errMsg}`);
-    }
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(1024));
+    
+    return Math.round(bytes / Math.pow(1024, i) * 100) / 100 + ' ' + sizes[i];
+}
 
-    // stop the timer if connection to Backend server failed for maximum 3 times
-    if (networkErrorCount >= 3) {
-        stopProgressUpdateTimer();
-    }
+// Message display functions (implement based on your UI framework)
+function showSuccessMessage(title, message) {
+    console.log(`✅ ${title}: ${message}`);
+    // Implement your success notification here
+}
+
+function showErrorMessage(title, message) {
+    console.error(`❌ ${title}: ${message}`);
+    // Implement your error notification here
+}
+
+function showWarningMessage(title, message) {
+    console.warn(`⚠️ ${title}: ${message}`);
+    // Implement your warning notification here
 }
 ```
 
-**Update UI With Backend Provided Progress Status**
+## Styling Your Progress Interface
 
-```javascript
-function updateUiValues(jsonObject) {
-
-    // Task Control Properties
-    span_ApiCallIndex.textContent = jsonObject.ApiCallIndex;
-    span_TaskId.textContent = jsonObject.TaskId;
-    span_TaskType.textContent = jsonObject.TaskType;
-    span_FileDownloadWebPath.textContent = jsonObject.FileDownloadWebPath;
-    span_IsCompleted.textContent = jsonObject.IsCompleted;
-    span_IsCancelled.textContent = jsonObject.IsCancelled;
-    span_RequestCancel.textContent = jsonObject.RequestCancel;
-    span_HasError.textContent = jsonObject.HasError;
-    span_ErrorMsg.textContent = jsonObject.ErrorMsg;
-    
-    // Main Progress
-    span_PercentCompleted.textContent = jsonObject.PercentCompleted;
-    
-    // Backup Progress Status
-    span_TotalTables.textContent = jsonObject.TotalTables;
-    span_CurrentTableIndex.textContent = jsonObject.CurrentTableIndex;
-    span_CurrentTableName.textContent = jsonObject.CurrentTableName;
-    span_TotalRows.textContent = jsonObject.TotalRows;
-    span_CurrentRows.textContent = jsonObject.CurrentRows;
-    span_TotalRowsCurrentTable.textContent = jsonObject.TotalRowsCurrentTable;
-    span_CurrentRowsCurrentTable.textContent = jsonObject.CurrentRowsCurrentTable;
-    
-    // Restore Progress Status
-    span_TotalBytes.textContent = jsonObject.TotalBytes;
-    span_CurrentBytes.textContent = jsonObject.CurrentBytes;
-}
-```
-
-There we have complete the cycle and introduced the fundamental working mechanism of handling progress reporting using HTTP Request + API in Web Application, Vanilla ASP.NET Web Forms.
-
-Happy progress reporting! Cheers!
-
-----
-
-We have some demo to share. 
-
-A comprehensive and robust implementation of above elaborated principles of doing progress reporting, we have build a comprehensive UI + Backend handling for Backup and Restore of MySQL database with MySqlBackup.NET, and we have build some awesome beautiful UI Theme:
-
-The Backend API Demo:
-
-* [apiProgressReport2.aspx.cs](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/apiProgressReport2.aspx.cs)
-
-Frontend UI Demo:
-
-* Simple UI -  [ProgressReport2.aspx](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/ProgressReport2.aspx)
-
-Complex CSS Styled Themed Frontend (7 Themes/Styles):
-
-* [ProgressReport2-2.aspx](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/ProgressReport2-2.aspx)
-
-CSS styling will not be covered here, as that will be a very long topic. You may browse the CSS styling in the repository at:
-
-* [MySqlBackup-Progress-Widget-Theme](https://github.com/MySqlBackupNET/MySqlBackup.Net/tree/master/source%20code/TestDebugASPNET/cssjs/MySqlBackup-Progress-Widget-Theme)
+CSS styling will not be covered here, as that will be a very long topic. But however, we have already prepared 7 theme style demo in the repository.
 
 You can view our showcase (demo) of the UI theme at Youtube: [https://youtu.be/D34g7ZQC6Xo](https://youtu.be/D34g7ZQC6Xo)
 
@@ -1339,4 +1909,47 @@ Futuristic HUD:
 
 ![progress-report-ui-theme-futuristic-hud.png](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/wiki/progress-report-ui-theme-futuristic-hud.png)
 
-Again, happy progress reporting! Cheers!
+## Source Code and Demo
+
+The source code in this article is extracted from:
+
+Frontend:
+
+* https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/ProgressReport2-2.aspx
+
+Backend API:
+
+* https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/apiProgressReport2.aspx.cs
+
+## Conclusion
+
+Congratulations! You've now built a comprehensive, professional-grade progress reporting system for MySqlBackup.NET operations. This system provides:
+
+✅ **Real-time progress updates** with detailed information  
+✅ **Responsive, beautiful UI** with multiple theme options  
+✅ **Robust error handling** and recovery mechanisms  
+✅ **Scalable architecture** suitable for production use  
+✅ **Professional user experience** with smooth animations  
+
+### Key Takeaways
+
+1. **Two-thread architecture** is essential for responsive progress reporting
+2. **Proper error handling** prevents UI corruption and improves user experience
+3. **Optimized update frequencies** balance responsiveness with performance
+4. **Late echo protection** ensures data consistency in high-latency environments
+5. **Beautiful themes** create engaging user experiences
+
+The techniques demonstrated here can be easily adapted to other frameworks like WinForms, WPF, .NET Core, or any other platform where you need to implement progress reporting.
+
+### Next Steps
+
+- Explore the video demonstration to see all themes in action
+- Customize the themes to match your application's branding
+- Implement additional features like progress history or scheduled backups
+- Consider extending the system to support multiple concurrent operations
+
+Happy coding, and may your database operations always complete successfully! 🚀
+
+---
+
+*For more advanced features and updates, visit the [[MySqlBackup.NET GitHub repository](https://github.com/MySqlBackupNET/MySqlBackup.Net)](https://github.com/MySqlBackupNET/MySqlBackup.Net).*
