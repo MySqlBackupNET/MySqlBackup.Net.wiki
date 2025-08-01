@@ -1,5 +1,15 @@
 # Part 3: Progress Reporting in Web Application using Web Socket
 
+**Main Content:**
+
+* [Part 1: Introduction of Progress Reporting with MySqlBackup.NET in WinForms](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Introduction-of-Progress-Reporting-with-MySqlBackup.NET-in-WinForms) - July 31st, 2025
+* [Part 2: Progress Reporting in Web Application using HTTP Request/API Endpoint](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-in-Web-Application-using-HTTP-Request-API-Endpoint) - August 1st, 2025
+* [Part 3: Progress Reporting in Web Application using Web Socket/API Endpoint](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Web-Socket-to-Do-Real%E2%80%90Time-Progress-Report) - July 29th, 2025
+* [Part 4: Progress Reporting in Web Application using Server-Sent Events (SSE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-in-Web-Application-using-Server%E2%80%90Sent-Events-(SSE)) - August 1st, 2025
+* [Part 5: Building a Portable JavaScript Object for MySqlBackup.NET Progress Reporting Widget](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Building-a-Portable-JavaScript-Object-for-MySqlBackup.NET-Progress-Reporting-Widget) - July 23rd, 2025
+    
+----
+
 Web Socket establishes a single constant connection between the frontend and backend server. This allows a REAL-TIME and BI-DIRECTION communication. Both sides can initiate the message sending to the other side. This type of data transmission has lower lantency, cleaner and effortless for data exchanges. It works very well for this kind of constant interval communication between frontend and backend. Now, backend server (API) can pro-actively send the progress status updates to the frontend without just passively waiting for the frontend to do http request to get the updates.
 
 ## The Basics of Handling of Web Socket
