@@ -393,9 +393,9 @@ And just like that you have a simple, efficient and real-time progress reporting
 
 And that's it guys. I'll see you around and happy coding.
 
-We have developped a comprehensive and robust Server-Sent Events demo, you may view the source code the following files:
+We have developped a comprehensive and robust Server-Sent Events demo, you may view the source code at the following files:
 
-* Backend - [apiProgressReport4-ServerSentEvent.aspx](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/apiProgressReport4-ServerSentEvent.aspx.cs)
+* Backend - [apiProgressReport4-ServerSentEvent.aspx.cs](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/apiProgressReport4-ServerSentEvent.aspx.cs)
 * Frontend - [ProgressReport4.aspx](https://github.com/MySqlBackupNET/MySqlBackup.Net/blob/master/source%20code/TestDebugASPNET/pages/ProgressReport4.aspx)
 
 ## Reference
