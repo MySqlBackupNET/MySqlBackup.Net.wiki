@@ -368,15 +368,15 @@ public class TaskInfo
 
 How to store the Intermediary Data Caching class object.
 
-**Scenario 1: If the ASP.NET Web Forms application is running in a single Application Pool with single Worker Process:
+**Scenario 1:** If the ASP.NET Web Forms application is running in a single Application Pool with single Worker Process:
 
-* Use ConcurrentDictionary. A thread safe class object. Easy to manage. The ConcurrentDictionary will not survive a server restart or resource recycling of application pool, yes, but so do the task too will be terminated as well in such circumstances. In most cases, this is not much of a concern.
+* Use `ConcurrentDictionary`. A thread safe class object. Easy to manage. The ConcurrentDictionary will not survive a server restart or resource recycling of application pool, yes, but so do the task too will be terminated as well in such circumstances. In most cases, this is not much of a concern.
 
-**Scenario 2: If the application is running in "Web Garden", a single Application Pool but with more than one Worker Process:
+**Scenario 2:** If the application is running in "Web Garden", a single Application Pool but with more than one Worker Process:
 
 * Use SQLite, accessible by different isolated worker process session, that always points to the same physical file source.
 
-**Scenario 3: If the application is running in "Web Farms", deployed across multiple web servers, perhaps manage by a load balancer:
+**Scenario 3:** If the application is running in "Web Farms", deployed across multiple web servers, perhaps manage by a load balancer:
 
 * Use another separate dedicated MySQL Server, or another dedicated database within the same MySQL server.
 
