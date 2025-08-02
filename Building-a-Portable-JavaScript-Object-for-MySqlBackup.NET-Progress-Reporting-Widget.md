@@ -1,4 +1,4 @@
-# Building a Portable JavaScript Object for MySqlBackup.NET Progress Reporting Widget
+# Part 5: Building a Portable JavaScript Object for MySqlBackup.NET Progress Reporting Widget
 
 **Main Content:**
 
