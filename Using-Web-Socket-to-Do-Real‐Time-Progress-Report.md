@@ -867,7 +867,10 @@ void RestoreBegin(int thisTaskId, string filePathSql)
             using (var mb = new MySqlBackup(cmd))
             {
                 conn.Open();
-                
+
+                // better real-time accuracy experience for progress reporting
+                mb.ImportInfo.EnableParallelProcessing = false;
+
                 // report progress 5 times per second
                 mb.ImportInfo.IntervalForProgressReport = 200;
                 
