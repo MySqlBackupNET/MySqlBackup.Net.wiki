@@ -1,21 +1,19 @@
 # MySqlBackup.NET Guide
 
-*Last Updated: July 23rd, 2025*
-
 ## User Guides & Documentation
 *How to use MySqlBackup.NET effectively*
 
-* v2.6.4 - [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 14th, 2025
-* v2.6.4 - [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 14th, 2025
-* v2.6.4 - Progress Reporting
+* [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 14th, 2025
+* [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 14th, 2025
+* Progress Reporting
     * [Part 1: Introduction of Progress Reporting with MySqlBackup.NET in WinForms](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Introduction-of-Progress-Reporting-with-MySqlBackup.NET-in-WinForms) - July 31st, 2025
     * [Part 2: Progress Reporting in Web Application using HTTP Request/API Endpoint](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-in-Web-Application-using-HTTP-Request-API-Endpoint) - August 1st, 2025
     * [Part 3: Progress Reporting in Web Application using Web Socket/API Endpoint](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Web-Socket-to-Do-Real%E2%80%90Time-Progress-Report) - July 29th, 2025
     * [Part 4: Progress Reporting in Web Application using Server-Sent Events (SSE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-in-Web-Application-using-Server%E2%80%90Sent-Events-(SSE)) - August 1st, 2025
     * [Part 5: Building a Portable JavaScript Object for MySqlBackup.NET Progress Reporting Widget](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Building-a-Portable-JavaScript-Object-for-MySqlBackup.NET-Progress-Reporting-Widget) - July 23rd, 2025
-* v2.6.4 - [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET) - Updated: July 14th, 2025
-* v2.6 - [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table) - Updated: July 4th, 2025
-* v2.6 - [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
+* [Understanding Rows Counting Before Export Process in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Rows-Counting-Before-Export-Process-in-MySqlBackup.NET) - Updated: July 14th, 2025
+* [Conditional Rows Export for Each Table](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table) - Updated: July 4th, 2025
+* [Column Value Adjustment Feature](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value) - Updated: July 4th, 2025
 * [Packets larger than max_allowed_packet are not allowed](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Packets-larger-than-max_allowed_packet-are-not-allowed) - Updated: July 4th, 2025
 * [How to Add This Library into Your Project](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/How-to-Add-This-Library-into-Your-Project)
 * [Export Each Table As Separate SQL Backup File](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Export-Each-Table-As-Separate-SQL-Backup-File)
@@ -35,14 +33,14 @@ _Old documentation_
 ## Technical Deep Dives & Implementation Insights
 *Technical research articles documenting the making of MySqlBackup.NET*
 
-* v2.6.2 - [Converting .NET Date/Time Objects to MySQL-Compliant SQL](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Converting-.NET-Date-Time-Objects-to-MySQL%E2%80%90Compliant-SQL) - Updated: July 13th, 2025
-* v2.6 - [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
-* v2.6.2 - [Understanding the Parallel Import Mechanism in MySqlBackup.NET v2.6.2](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Import-Mechanism-in-MySqlBackup.NET-v2.6.2) - Updated: July 12th, 2025
-* v2.6 - [Understanding the Parallel Export Mechanism in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Export-Mechanism-in-MySqlBackup.NET) - Updated: July 7th, 2025
-* v2.6 - [Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)) - Updated: July 7th, 2025
-* v2.6 - [Understanding Escape Characters in MySQL and MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Escape-Characters-in-MySQL-and-MySqlBackup.NET) - Updated: July 6th, 2025
-* v2.6 - [Understanding Delimiters and Routine Creation in MySQLBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Delimiters-and-Routine-Creation-in-MySQLBackup.NET) - Updated: July 6th, 2025
-* v2.6 - [Understanding Headers and Footers in MySqlBackup.NET SQL Dump Files](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Headers-and-Footers-in-MySqlBackup.NET-SQL-Dump-Files) - Updated: July 6th, 2025
+* [Converting .NET Date/Time Objects to MySQL-Compliant SQL](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Converting-.NET-Date-Time-Objects-to-MySQL%E2%80%90Compliant-SQL) - Updated: July 13th, 2025
+* [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
+* [Understanding the Parallel Import Mechanism in MySqlBackup.NET v2.6.2](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Import-Mechanism-in-MySqlBackup.NET-v2.6.2) - Updated: July 12th, 2025
+* [Understanding the Parallel Export Mechanism in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Export-Mechanism-in-MySqlBackup.NET) - Updated: July 7th, 2025
+* [Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)) - Updated: July 7th, 2025
+* [Understanding Escape Characters in MySQL and MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Escape-Characters-in-MySQL-and-MySqlBackup.NET) - Updated: July 6th, 2025
+* [Understanding Delimiters and Routine Creation in MySQLBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Delimiters-and-Routine-Creation-in-MySQLBackup.NET) - Updated: July 6th, 2025
+* [Understanding Headers and Footers in MySqlBackup.NET SQL Dump Files](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Headers-and-Footers-in-MySqlBackup.NET-SQL-Dump-Files) - Updated: July 6th, 2025
 
 ## Other:
 
