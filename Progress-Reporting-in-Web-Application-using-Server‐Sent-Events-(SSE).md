@@ -16,9 +16,7 @@ Server-Sent Events (SSE), a single constant light weight connection that allows 
 
 We're presenting the tutorial in Vanilla ASP.NET Web Forms, and again, it's core logic and patterns can be easily migrated to other Web Applications, such as: MVC, .NET Core, etc...
 
-I would like the emphasis (again) about what is Vanilla ASP.NET Web Forms, thanks.
-
-> Vanilla ASP.NET Web Forms - Zero ViewState, No Server Control, No Custom User Control, No UpdatePanel, No GridView. Just pure HTML, JavaScript and CSS
+> *Vanilla ASP.NET Web Forms - Zero ViewState, No Server Control, No Custom User Control, No UpdatePanel, No GridView. Just pure HTML, JavaScript and CSS*
 
 As you have already approaching the part 4 of the series, to create an API page.... you know the drill...
 
