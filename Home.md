@@ -4,7 +4,7 @@
 *How to use MySqlBackup.NET effectively*
 
 * [Getting Started Guide: From Basics to Advanced](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Getting-Started-Guide:-From-Basics-to-Advanced) - Updated: July 14th, 2025
-* [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: July 14th, 2025
+* [Change Log](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Change-Log) - Updated: August 5th, 2025
 * Progress Reporting
     * [Part 1: Introduction of Progress Reporting with MySqlBackup.NET in WinForms](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Introduction-of-Progress-Reporting-with-MySqlBackup.NET-in-WinForms) - July 31st, 2025
     * [Part 2: Progress Reporting in Web Application using HTTP Request/API Endpoint](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-in-Web-Application-using-HTTP-Request-API-Endpoint) - August 1st, 2025
