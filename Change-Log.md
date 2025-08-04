@@ -1,3 +1,6 @@
+**V2.6.5 - August 5th, 2025**
+- Fixed a bug: During dispose, `timerReport` is not null checked before calling it to stop
+
 **V2.6.4 - July 14th, 2025**
 - The same conditions set in the document headers will be excuted before export begin to replicate the same environment as the import process.
 - Both headers and footers will be verified before export begin.
