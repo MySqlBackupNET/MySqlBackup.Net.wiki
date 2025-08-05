@@ -1,4 +1,4 @@
-# Part 1-2: Detailed WinForms Walkthrough - Progress Reporting with MySqlBackup.NET
+# Part 1-2: Complete WinForms Walkthrough - Progress Reporting with MySqlBackup.NET
 
 **Main Content:**
 
