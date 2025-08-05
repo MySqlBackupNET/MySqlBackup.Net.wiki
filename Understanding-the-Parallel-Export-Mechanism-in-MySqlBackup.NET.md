@@ -1,5 +1,3 @@
-![https://adriancs.com/wp-content/uploads/2025/07/pietro-mattia-zXqizKxnbBU-unsplash-2.jpg](https://adriancs.com/wp-content/uploads/2025/07/pietro-mattia-zXqizKxnbBU-unsplash-2.jpg)
-
 # Understanding the Parallel Export Mechanism in MySqlBackup.NET v2.6
 
 *Report Date: July 6, 2025*
@@ -99,7 +97,3 @@ The parallel export mechanism in MySqlBackup.NET v2.6 represents a significant s
 ----
 
 ![diagram2 - mysqlbackup.net - export parallel](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/diagram2-mysqlbackupnet-export-parallel.png)
-
-----
-
-_Feature image credit: Photo by [Pietro Mattia](https://unsplash.com/@pietromattia?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash) on [Unsplash](https://unsplash.com/photos/a-group-of-men-riding-on-the-backs-of-horses-zXqizKxnbBU?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash)_
