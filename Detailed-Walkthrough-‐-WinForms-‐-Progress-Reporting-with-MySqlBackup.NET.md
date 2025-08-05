@@ -1,4 +1,4 @@
-# Part 1-1: Detailed Walkthrough - WinForms - Progress Reporting with MySqlBackup.NET
+# Part 1-2: Detailed Walkthrough - WinForms - Progress Reporting with MySqlBackup.NET
 
 Let's build some more comprehensive UI controls on WinForms
 
