@@ -11,6 +11,12 @@
 
 ----
 
+| Communication Method | Description | Direction | Frontend to Backend | Backend to Frontend |
+|---------------------|-------------|-----------|-------------------|-------------------|
+| **HTTP Request / API Endpoint** | RESTful API, or simply just API | Request/Response | ✓ | ✓ |
+| **Web Socket** | A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast. | Bi-directional | ✓ | ✓ |
+| **Server-Sent Events (SSE)** | A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast. | One-way | ✗ | ✓ |
+
 Server-Sent Events (SSE), a single constant light weight connection that allows the Backend to have real-time communication with the Frontend. This is a one way communication, but it's very excellent and especially effective in dealing with this kind of progress reporting task that constantly provides updates status.
 
 ## Handling SSE at the Backend
