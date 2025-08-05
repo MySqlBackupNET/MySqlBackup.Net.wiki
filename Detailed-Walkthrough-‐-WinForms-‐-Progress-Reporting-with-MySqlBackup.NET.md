@@ -273,6 +273,8 @@ private void TimerUpdateProgress_Tick(object sender, EventArgs e)
 }
 ```
 
+The UI is being updated...
+
 ![WinForms MySqlBackup.NET Progress Reporting UI Updating](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/winform-progress-report-02.png)
 
 Next, the two main buttons that will begin the process in another background thread:
