@@ -313,6 +313,8 @@ private void btRestore_Click(object sender, EventArgs e)
 }
 ```
 
+Running the backup and restore task in background:
+
 ```csharp
 void BeginTask(int taskType, string constr, string sqlFile)
 {
