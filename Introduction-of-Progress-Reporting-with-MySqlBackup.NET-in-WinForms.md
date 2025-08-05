@@ -26,7 +26,7 @@ In this series, we will be documenting the making of progress reporting in vario
 | Application | Method | Initiation of<br>Communication<br> Direction | Frontend to<br>Backend | Backend to<br> Frontend |
 |-------------|--------|-----------------------------|------------------------|-------------------------|
 | Desktop Application<br>(WinForms/WPF/Console)<br>(Part 1: This article) | Multi-Threading | Bi-Direction | Yes | Yes |
-| Web Application (Part 2) | HTTP Request | One Way | Yes | No |
+| Web Application (Part 2) | HTTP Request | One Way | Yes<br>Active Initiates | No<br>Passive Response |
 | Web Application (Part 3) | Web Socket | Bi-Direction | Yes | Yes |
 | Web Application (Part 4) | Server Sent Event (SSE) | One Way | No | Yes |
 
