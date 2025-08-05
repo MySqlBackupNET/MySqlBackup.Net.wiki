@@ -1,3 +1,5 @@
+![https://adriancs.com/wp-content/uploads/2025/07/pietro-mattia-zXqizKxnbBU-unsplash-2.jpg](https://adriancs.com/wp-content/uploads/2025/07/pietro-mattia-zXqizKxnbBU-unsplash-2.jpg)
+
 # Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)
 
 ## Date: July 4th, 2025 - Based on v2.6/v2.6.1
@@ -302,3 +304,7 @@ Time(Avr)   Class - DLL
 1m 5s       MySqlCommand - Devart.Express.MySql.DLL
 1m 16s      MySqlScript  - MySql.Data.DLL
 ```
+
+----
+
+_Feature image credit: Photo by [Pietro Mattia](https://unsplash.com/@pietromattia?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash) on [Unsplash](https://unsplash.com/photos/a-group-of-men-riding-on-the-backs-of-horses-zXqizKxnbBU?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash)_
