@@ -23,7 +23,7 @@ There are a few ways of communication method between Frontend and Backend. The m
 
 | Communication Method | Description | Direction | Frontend to Backend | Backend to Frontend |
 |---------------------|-------------|-----------|-------------------|-------------------|
-| **HTTP Request / API Endpoint** | RESTful API, or simply just API | Request/Response | ✓ | ✓ |
+| **HTTP Request / API Endpoint** | RESTful API, or simply just API | Request/Response | Initiates | Passive Response |
 | **Web Socket** | A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast. | Bi-directional | ✓ | ✓ |
 | **Server-Sent Events (SSE)** | A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast. | One-way | ✗ | ✓ |
 
