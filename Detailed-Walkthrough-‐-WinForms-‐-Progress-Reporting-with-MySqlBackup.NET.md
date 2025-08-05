@@ -4,7 +4,7 @@ Let's build some more comprehensive UI controls on WinForms
 
 ![WinForms MySqlBackup.NET Progress Reporting UI Design](https://raw.githubusercontent.com/MySqlBackupNET/MySqlBackup.Net/refs/heads/master/wiki/winform-progress-report-01.png)
 
-Let's write the intermediary progress status caching layer class. This will store almost everything we'll need. Serves as the bridge between the main MySqlBackup.NET process and the UI.
+Let's write a slightly more comprehensive intermediary progress status caching layer class. This will store almost everything we'll need. Serves as the bridge between the main MySqlBackup.NET process and the UI.
 
 ```csharp
 class TaskResultProgressReport
