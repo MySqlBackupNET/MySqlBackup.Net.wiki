@@ -196,7 +196,7 @@ public partial class FormProgressReport : baseForm
     // global class level data caching
     volatile TaskResultProgressReport taskInfo = new TaskResultProgressReport();
     
-    // another thread for updating the progress values
+    // a global timer serves as another thread for updating the progress values
     Timer timerUpdateProgress = new Timer();
     
     public FormProgressReport()
