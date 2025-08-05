@@ -11,6 +11,12 @@
     
 ----
 
+| Communication Method | Description | Direction | Frontend to Backend | Backend to Frontend |
+|---------------------|-------------|-----------|-------------------|-------------------|
+| **HTTP Request / API Endpoint** | RESTful API, or simply just API | Request/Response | ✓ | ✓ |
+| **Web Socket** | A single constant connection that enables bi-direction communication between Frontend and Backend. Real-time updates, fast. | Bi-directional | ✓ | ✓ |
+| **Server-Sent Events (SSE)** | A single constant connection from Backend to Frontend. One-way communication, Backend to Frontend only. Lightweight, real-time updates, fast. | One-way | ✗ | ✓ |
+
 Web Socket establishes a single constant connection between the frontend and backend server. This allows a REAL-TIME and BI-DIRECTION communication. Both sides can initiate the message sending to the other side. This type of data transmission has lower lantency, cleaner and effortless for data exchanges. It works very well for this kind of constant interval communication between frontend and backend. Now, backend server (API) can pro-actively send the progress status updates to the frontend without just passively waiting for the frontend to do http request to get the updates.
 
 ## The Basics of Handling of Web Socket
