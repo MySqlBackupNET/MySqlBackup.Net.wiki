@@ -131,7 +131,8 @@ void Restore()
     {
         conn.Open();
         
-        mb.ImportInfo.* *[(old doc) Progress Reporting with MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Progress-Reporting-with-MySqlBackup.NET)*= false;
+        // for better real-time accuracy
+        mb.ImportInfo.EnableParallelProcessing = false;
 
         // 200ms - report progress status 5 times per second
         mb.ImportInfo.IntervalForProgressReport = 200;
