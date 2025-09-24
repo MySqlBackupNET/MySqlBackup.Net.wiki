@@ -75,7 +75,7 @@ void Backup()
     
     string sqlFile = Server.MapPath("~/backup.sql");
     
-    using (var conn = config.GetNewConnection())
+    using (var conn = new MySqlConnection(connStr))
     using (var cmd = conn.CreateCommand())
     using (var mb = new MySqlBackup(cmd))
     {
@@ -125,7 +125,7 @@ void Restore()
     
     string sqlFile = Server.MapPath("~/backup.sql");
     
-    using (var conn = config.GetNewConnection())
+    using (var conn = new MySqlConnection(connStr))
     using (var cmd = conn.CreateCommand())
     using (var mb = new MySqlBackup(cmd))
     {
