@@ -1,1 +1,1 @@
-[Home](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki)
+[Home - Main Menu](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki)
