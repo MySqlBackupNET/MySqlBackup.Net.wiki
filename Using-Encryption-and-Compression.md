@@ -1,7 +1,3 @@
-## Overview
-
-MySqlBackup.NET provides powerful capabilities for creating secure database backups with optional compression and encryption. This guide demonstrates how to implement robust backup and restore functionality using MemoryStream operations, which offer better memory management and flexibility compared to direct file operations.
-
 ## Core Components
 
 ### 1. Database Export with MemoryStream
