@@ -23,6 +23,7 @@
 * [Frequently Asked Questions (FAQ) Commonly Seen Error](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Frequently-Asked-Questions-(FAQ)---Commonly-Seen-Error)
 * [Table or Column's name wrapped with double quotes in stead of single quote](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Table-or-Column's-name-wrapped-with-double-quotes-in-stead-of-single-quote)
 * [Running in CentOS (Linux)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Running-in-CentOS-(Linux))
+* [Strategy ‐ Backup and Restore Large Database On a Production Server](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Strategy-%E2%80%90-Backup-and-Restore-Large-Database-On-a-Production-Server) - Updated: March 21st, 2026
 
 _Old documentation_
 
