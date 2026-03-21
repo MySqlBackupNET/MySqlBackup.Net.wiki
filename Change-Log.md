@@ -1,3 +1,8 @@
+**V2.7 - March 21st, 2026**
+- Bug: Fixed parallel export not handling `Update` and `OnDuplicateKeyUpdate` export modes — these now produce correct output when `EnableParallelProcessing` is enabled
+- Bug: Fixed `StopAllProcess` potentially throwing exceptions during error cleanup by adding guard checks on `BlockingCollection` and wrapping cancel/stop calls in try-catch
+- Hardened `Dispose` to be safely callable multiple times — each resource cleanup is now individually wrapped in try-catch to prevent any single failure from skipping remaining cleanup
+
 **V2.6.5 - August 5th, 2025**
 - Fixed a bug: During dispose, `timerReport` is not null checked before calling it to stop
 
