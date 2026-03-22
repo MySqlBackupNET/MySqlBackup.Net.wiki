@@ -35,7 +35,6 @@ Stop MySQL server of the replica.
 
 ## Other Alternative Solutions
 
-- Close Navicat (or any other GUI client) during backup/restore
 - Enable table locking during export/import to prevent interference:
   `mb.ExportInfo.EnableLockTablesWrite = true;`
 - Use the `LOAD DATA INFILE` statement in MySQL: Faster than SQL row by row INSERTs.
