@@ -31,7 +31,7 @@ Stop MySQL server of the replica.
 
 (a) Run the backup process targeting the replica. With this you can perform the backup process without the need to take down the main application.
 
-(b) Copy the raw physical files: Copy InnoDB data files (ibdata*, .ibd files) directly. And since you're copying the raw files, restoring it means just copy/paste it to a new location. **The fatest method of them all**.
+(b) Copy the raw physical files: Copy InnoDB data files (ibdata*, .ibd files) directly. And since you're copying the raw files, restoring it means just copy/paste it to a new location. **The fatest simplest method of them all**.
 
 ## Other Alternative Solutions
 
