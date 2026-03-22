@@ -38,3 +38,173 @@ Stop MySQL server of the replica.
 - Enable table locking during export/import to prevent interference:
   `mb.ExportInfo.EnableLockTablesWrite = true;`
 - Use the `LOAD DATA INFILE` statement in MySQL: Faster than SQL row by row INSERTs.
+
+Here's a step-by-step guide. I'll write it as a wiki article since this is for MySqlBackup.NET's wiki — want me to tailor the format differently?
+
+---
+
+## Transferring a Database Using InnoDB Transportable Tablespaces
+
+This method lets you physically copy raw `.ibd` files from one MySQL server (or backup) to another, which is significantly faster than logical SQL import for large databases.
+
+### Prerequisites
+
+- Both source and destination must run the **same MySQL major version** (e.g., both 8.0.x)
+- Both must use the same `innodb_page_size` (default 16K)
+- `innodb_file_per_table` must be ON (default since MySQL 5.6)
+- The destination must have enough disk space
+
+### Step 1 — On the Source: Export the Tablespaces
+
+```sql
+-- Connect to the source MySQL server
+USE mydb;
+
+-- This flushes all tables and produces .cfg metadata files
+-- The database will be READ LOCKED until you UNLOCK
+FLUSH TABLES FOR EXPORT;
+```
+
+**Don't close this session.** The lock is released when the session ends.
+
+### Step 2 — Copy the Files from Source
+
+While the lock is held, copy all `.ibd` and `.cfg` files from the source database folder.
+
+On Linux:
+```bash
+cp /var/lib/mysql/mydb/*.ibd /tmp/mydb_transport/
+cp /var/lib/mysql/mydb/*.cfg /tmp/mydb_transport/
+```
+
+On Windows:
+```
+xcopy "C:\ProgramData\MySQL\MySQL Server 8.0\Data\mydb\*.ibd" "C:\temp\mydb_transport\"
+xcopy "C:\ProgramData\MySQL\MySQL Server 8.0\Data\mydb\*.cfg" "C:\temp\mydb_transport\"
+```
+
+### Step 3 — On the Source: Release the Lock
+
+Go back to the session from Step 1:
+
+```sql
+UNLOCK TABLES;
+```
+
+The source server is now fully operational again.
+
+### Step 4 — On the Destination: Create the Database and Tables
+
+You need identical table structures on the destination. The easiest way is to get the schema from the source first:
+
+```bash
+mysqldump --no-data -u root -p mydb > mydb_schema.sql
+```
+
+Then on the destination:
+
+```sql
+CREATE DATABASE mydb_new;
+```
+
+```bash
+mysql -u root -p mydb_new < mydb_schema.sql
+```
+
+Now `mydb_new` has all the tables with zero rows.
+
+### Step 5 — On the Destination: Discard All Tablespaces
+
+You need to run `ALTER TABLE ... DISCARD TABLESPACE` for every table. Generate the statements dynamically:
+
+```sql
+SELECT CONCAT('ALTER TABLE `', TABLE_NAME, '` DISCARD TABLESPACE;')
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'mydb_new'
+  AND TABLE_TYPE = 'BASE TABLE'
+  AND ENGINE = 'InnoDB';
+```
+
+Copy the output and execute all the statements. After this, the `.ibd` files for those tables are deleted — the tables exist in the dictionary but have no physical data files.
+
+### Step 6 — Copy the Files to the Destination
+
+Copy the `.ibd` and `.cfg` files from Step 2 into the destination database folder.
+
+On Linux:
+```bash
+cp /tmp/mydb_transport/*.ibd /var/lib/mysql/mydb_new/
+cp /tmp/mydb_transport/*.cfg /var/lib/mysql/mydb_new/
+
+# Critical: fix ownership
+chown mysql:mysql /var/lib/mysql/mydb_new/*.ibd
+chown mysql:mysql /var/lib/mysql/mydb_new/*.cfg
+```
+
+On Windows, just copy them into the data folder. The MySQL service account typically has access already.
+
+### Step 7 — On the Destination: Import All Tablespaces
+
+Generate and run the import statements:
+
+```sql
+SELECT CONCAT('ALTER TABLE `', TABLE_NAME, '` IMPORT TABLESPACE;')
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'mydb_new'
+  AND TABLE_TYPE = 'BASE TABLE'
+  AND ENGINE = 'InnoDB';
+```
+
+Copy the output and execute. MySQL will read each `.ibd` file, validate it, and register the tablespace. The `.cfg` files are consumed and deleted automatically.
+
+### Step 8 — Verify
+
+```sql
+USE mydb_new;
+
+-- Check row counts
+SELECT TABLE_NAME, TABLE_ROWS
+FROM information_schema.TABLES
+WHERE TABLE_SCHEMA = 'mydb_new';
+
+-- Spot check a few tables
+SELECT COUNT(*) FROM some_important_table;
+```
+
+### Step 9 — Switch Your Application
+
+Update your connection string from `mydb` to `mydb_new` and resume operations. Same blue-green swap strategy described earlier.
+
+---
+
+### Automating Steps 5 and 7
+
+If you have dozens of tables, here's a quick bash one-liner to do the discard/import in bulk:
+
+```bash
+# Discard all
+mysql -u root -p -N -e \
+  "SELECT CONCAT('ALTER TABLE \`', TABLE_NAME, '\` DISCARD TABLESPACE;') 
+   FROM information_schema.TABLES 
+   WHERE TABLE_SCHEMA='mydb_new' AND ENGINE='InnoDB'" \
+  | mysql -u root -p mydb_new
+
+# (copy files here)
+
+# Import all
+mysql -u root -p -N -e \
+  "SELECT CONCAT('ALTER TABLE \`', TABLE_NAME, '\` IMPORT TABLESPACE;') 
+   FROM information_schema.TABLES 
+   WHERE TABLE_SCHEMA='mydb_new' AND ENGINE='InnoDB'" \
+  | mysql -u root -p mydb_new
+```
+
+### Things That Can Go Wrong
+
+- **File ownership on Linux** — if the copied files are owned by `root` instead of `mysql`, the import will fail. Always `chown mysql:mysql`.
+- **Schema mismatch** — if the table definition on the destination differs in any way (different column order, different index, different ROW_FORMAT), the import will fail.
+- **Foreign keys** — `IMPORT TABLESPACE` doesn't validate foreign key relationships. The data will import fine, but you should run consistency checks afterward if referential integrity matters.
+- **Partitioned tables** — each partition is a separate tablespace. You need to discard/import each partition individually, which makes this approach more tedious.
+- **Views, routines, triggers, events** — these are not stored in `.ibd` files. The `mysqldump --no-data` in Step 4 captures them as part of the schema, so they should already be on the destination.
+
+For a 50GB database, the bottleneck is literally just the file copy speed — the SQL overhead of the DISCARD/IMPORT statements is negligible.
