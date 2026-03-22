@@ -52,7 +52,7 @@ This method lets you physically copy raw `.ibd` files from one MySQL server (or 
 - `innodb_file_per_table` must be ON (default since MySQL 5.6)
 - The destination must have enough disk space
 
-### Step 1 — On the Source: Export the Tablespaces
+### Step 1: On the Source: Export the Tablespaces
 
 ```sql
 -- Connect to the source MySQL server
@@ -65,7 +65,7 @@ FLUSH TABLES FOR EXPORT;
 
 **Don't close this session.** The lock is released when the session ends.
 
-### Step 2 — Copy the Files from Source
+### Step 2: Copy the Files from Source
 
 While the lock is held, copy all `.ibd` and `.cfg` files from the source database folder.
 
@@ -81,7 +81,7 @@ xcopy "C:\ProgramData\MySQL\MySQL Server 8.0\Data\mydb\*.ibd" "C:\temp\mydb_tran
 xcopy "C:\ProgramData\MySQL\MySQL Server 8.0\Data\mydb\*.cfg" "C:\temp\mydb_transport\"
 ```
 
-### Step 3 — On the Source: Release the Lock
+### Step 3: On the Source: Release the Lock
 
 Go back to the session from Step 1:
 
@@ -91,7 +91,7 @@ UNLOCK TABLES;
 
 The source server is now fully operational again.
 
-### Step 4 — On the Destination: Create the Database and Tables
+### Step 4: On the Destination: Create the Database and Tables
 
 You need identical table structures on the destination. The easiest way is to get the schema from the source first:
 
@@ -111,7 +111,7 @@ mysql -u root -p mydb_new < mydb_schema.sql
 
 Now `mydb_new` has all the tables with zero rows.
 
-### Step 5 — On the Destination: Discard All Tablespaces
+### Step 5: On the Destination: Discard All Tablespaces
 
 You need to run `ALTER TABLE ... DISCARD TABLESPACE` for every table. Generate the statements dynamically:
 
@@ -141,7 +141,7 @@ chown mysql:mysql /var/lib/mysql/mydb_new/*.cfg
 
 On Windows, just copy them into the data folder. The MySQL service account typically has access already.
 
-### Step 7 — On the Destination: Import All Tablespaces
+### Step 7: On the Destination: Import All Tablespaces
 
 Generate and run the import statements:
 
@@ -155,7 +155,7 @@ WHERE TABLE_SCHEMA = 'mydb_new'
 
 Copy the output and execute. MySQL will read each `.ibd` file, validate it, and register the tablespace. The `.cfg` files are consumed and deleted automatically.
 
-### Step 8 — Verify
+### Step 8: Verify
 
 ```sql
 USE mydb_new;
@@ -169,7 +169,7 @@ WHERE TABLE_SCHEMA = 'mydb_new';
 SELECT COUNT(*) FROM some_important_table;
 ```
 
-### Step 9 — Switch Your Application
+### Step 9: Switch Your Application
 
 Update your connection string from `mydb` to `mydb_new` and resume operations. Same blue-green swap strategy described earlier.
 
