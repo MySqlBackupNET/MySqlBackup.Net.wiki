@@ -29,7 +29,7 @@ START REPLICA;   -- resume replication
 ```
 (a) Run the backup process targeting the replica. With this you can perform the backup process without the need to take down the main application.
 
-(b) Copy the raw physical files: InnoDB data files (ibdata*, .ibd files) directly. And since you're copying the raw files, restoring it mean just copy/paste it to a new location. The fatest method of them all.
+(b) Copy the raw physical files: Copy InnoDB data files (ibdata*, .ibd files) directly. And since you're copying the raw files, restoring it means just copy/paste it to a new location. The fatest method of them all.
 
 ## Other Alternative Solutions
 
@@ -38,3 +38,4 @@ START REPLICA;   -- resume replication
 - Use a dedicated MySQL connection/user for backup that isn't shared with Navicat
 - Enable table locking during export/import to prevent interference:
   `mb.ExportInfo.EnableLockTablesWrite = true;`
+- Use the `LOAD DATA INFILE` statement in MySQL: Faster than SQL row by row INSERTs.
