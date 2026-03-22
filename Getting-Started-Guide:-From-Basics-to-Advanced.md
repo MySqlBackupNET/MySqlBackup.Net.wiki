@@ -40,9 +40,9 @@ Let's start with something simple and satisfying - exporting your entire databas
 string constr = "server=localhost;user=root;pwd=1234;database=test1;convertzerodatetime=true;";
 string filePath = @"C:\backup.sql";
 
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     conn.Open();
     mb.ExportToFile(filePath);
@@ -61,9 +61,9 @@ Restoring from a backup is just as straightforward:
 string constr = "server=localhost;user=root;pwd=1234;database=test1;convertzerodatetime=true;";
 string filePath = @"C:\backup.sql";
 
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     conn.Open();
     mb.ImportFromFile(filePath);
@@ -136,9 +136,9 @@ The `ImportInfo` property offers these customization options:
 Perfect for creating database schemas without data:
 
 ```csharp
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     conn.Open();
     
@@ -159,9 +159,9 @@ using (var mb = new MySqlBackup(cmd))
 When you only need the data without structure:
 
 ```csharp
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     conn.Open();
     
@@ -183,9 +183,9 @@ using (var mb = new MySqlBackup(cmd))
 Export only specific tables with custom queries. Read more: [Conditional Rows Export](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Conditional-Rows-Export-for-Each-Table)
 
 ```csharp
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     conn.Open();
     
@@ -206,9 +206,9 @@ using (var mb = new MySqlBackup(cmd))
 Handle potential import issues gracefully:
 
 ```csharp
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     conn.Open();
     
@@ -234,9 +234,9 @@ using (var mb = new MySqlBackup(cmd))
 Monitor your backup progress in real-time. Read more: [Using Progress Report](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Using-Progress-Report-With-Export-Backup)
 
 ```csharp
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     // Subscribe to progress events
     mb.ExportProgressChanged += (sender, e) =>
@@ -260,9 +260,9 @@ using (var mb = new MySqlBackup(cmd))
 Transform data during export using the new v2.6 feature. Read more: [Adjust Column Value](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Adjust-Column-Value)
 
 ```csharp
-using (var conn = new MySqlConnection(constr))
-using (var cmd = conn.CreateCommand())
-using (var mb = new MySqlBackup(cmd))
+using (MySqlConnection conn = new MySqlConnection(constr))
+using (MySqlCommand cmd = conn.CreateCommand())
+using (MySqlBackup mb = new MySqlBackup(cmd))
 {
     conn.Open();
     
