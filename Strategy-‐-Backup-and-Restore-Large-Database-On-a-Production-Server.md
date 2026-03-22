@@ -39,8 +39,6 @@ Stop MySQL server of the replica.
   `mb.ExportInfo.EnableLockTablesWrite = true;`
 - Use the `LOAD DATA INFILE` statement in MySQL: Faster than SQL row by row INSERTs.
 
-Here's a step-by-step guide. I'll write it as a wiki article since this is for MySqlBackup.NET's wiki — want me to tailor the format differently?
-
 ---
 
 ## Transferring a Database Using InnoDB Transportable Tablespaces
