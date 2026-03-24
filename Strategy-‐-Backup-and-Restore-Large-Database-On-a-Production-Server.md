@@ -31,7 +31,7 @@ START REPLICA;   -- resume replication
 
 ### Logical Backup
 
-- Run the backup process targeting the replica.
+- Run the backup process targeting the replica (MySqlBackup.NET, mysqldump, etc)
 - With this you can perform the backup process without the need to take down the main application.
 
 ### Physical Backup
