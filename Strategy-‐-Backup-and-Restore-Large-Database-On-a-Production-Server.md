@@ -13,6 +13,7 @@ Resume the application for production.
 
 Restoring to a new database is always faster than restoring to existing production database. Reasons:
 
+- **Zero risk to production data** - Ff the restore fails partway through (corrupted backup, disk full, process crash), your original database is completely untouched. There's no "nuked the production database" scenario. You can simply drop the failed restore and try again.
 - **Efficient disk space usage** - A fresh database writes data sequentially on disk, whereas an existing production database accumulates fragmentation over time from updates, deletes, and row movements. So restoring to a new database effectively gives you a defragmented, compacted copy of your data.
 - **No existing data to deal with** — no need to drop/truncate tables, no foreign key checks to resolve, no index rebuilds on existing rows
 - **No contention** — no other connections reading/writing to the database during restore
