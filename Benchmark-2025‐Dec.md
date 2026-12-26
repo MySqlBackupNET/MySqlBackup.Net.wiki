@@ -1,4 +1,5 @@
-Date: July 4th, 2025 - Based on v2.6/v2.6.1<br>
+Date: July 4th, 2025 - Based on v2.6/v2.6.1
+
 For latest report please visit: [https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE))
 
 # Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)
