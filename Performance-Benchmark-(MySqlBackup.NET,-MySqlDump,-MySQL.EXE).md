@@ -101,10 +101,3 @@ MySqlBackup.NET [.NET 4.8]  (Single Thread) | ███████████�
        mb.ExportToFile(@"D:\backup.sql");
    }
    ```
-
----
-
-### Choosing Between `MySqlBackup.NET` and `mysqldump.exe`
-
-- **Use `MySqlBackup.NET.MySqlConnector` (v2.7.1+) on `.NET 8 / 9 / 10`:** Faster than `mysqldump.exe` on export, zero external binary dependencies, full programmatic control (streaming to memory/zip/cloud, progress events, cancellation), and works in restricted hosting environments.
-- **Use `mysqldump.exe` / `mysql.exe`:** Better suited when running on legacy `.NET Framework 4.8` against complex multi-type schemas, when you need MySQL-native DBA/replication flags (`--source-data`, GTID coordinates), or for standalone shell/cron scripts outside `.NET`.
