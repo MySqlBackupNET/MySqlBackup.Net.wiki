@@ -39,7 +39,7 @@ _Old documentation_
 * [Understanding MySQL TIMESTAMP Timezone Handling in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-MySQL-TIMESTAMP-Timezone-Handling-in-MySqlBackup.NET) - Updated: July 6th, 2025
 * [Understanding the Parallel Export Mechanism in MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Export-Mechanism-in-MySqlBackup.NET) - Updated: July 7th, 2025
 * [Understanding the Parallel Import Mechanism in MySqlBackup.NET v2.6.2](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-the-Parallel-Import-Mechanism-in-MySqlBackup.NET-v2.6.2) - Updated: July 12th, 2025
-* [Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)) - Updated: July 7th, 2025
+* [Performance Benchmark (MySqlBackup.NET, MySqlDump, MySQL.EXE)](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Performance-Benchmark-(MySqlBackup.NET,-MySqlDump,-MySQL.EXE)) - Updated: Dec 27th, 2026
 * [Understanding Escape Characters in MySQL and MySqlBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Escape-Characters-in-MySQL-and-MySqlBackup.NET) - Updated: July 6th, 2025
 * [Understanding Delimiters and Routine Creation in MySQLBackup.NET](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Delimiters-and-Routine-Creation-in-MySQLBackup.NET) - Updated: July 6th, 2025
 * [Understanding Headers and Footers in MySqlBackup.NET SQL Dump Files](https://github.com/MySqlBackupNET/MySqlBackup.Net/wiki/Understanding-Headers-and-Footers-in-MySqlBackup.NET-SQL-Dump-Files) - Updated: July 6th, 2025
